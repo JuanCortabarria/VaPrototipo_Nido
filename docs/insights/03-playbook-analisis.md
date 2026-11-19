@@ -4,19 +4,22 @@ Para cada pregunta de [00-analisis](00-analisis.md#2-preguntas-de-investigación
 
 > **Los resultados son direccionales.** La muestra se autoselecciona (llega quien recibe el link y tiene ganas de tocar). Sirven para decidir qué probar después, no para afirmar qué piensa la población.
 
-## 0 · Una sola vez, en el proyecto de PostHog
+## 0 · Configuración del proyecto (ya hecha el 18/11/2026)
 
-1. **Settings → Project → IP data capture:** activá *Discard client IP data*. No necesitamos la IP para nada.
-2. **Replay → Settings:** activá la grabación. En el grupo «Record all sessions», poné *Minimum duration* en 5 s, así no se gastan grabaciones en rebotes. Si te acercás a las 5.000 grabaciones del mes, bajá el *Sample rate* acá o `REPLAY_SAMPLE` en `analytics.config.js`.
-3. **Settings → Heatmaps:** activalo si querés usar los mapas de calor de la barra de herramientas.
-4. **Data management → Path cleaning rules:** agregá la regla regex `.*#/` con alias `/`. Así los caminos muestran `/app/hoy` en vez de la URL completa con `?src=…`.
-5. **Filtro base para todo:** creá en *Data management → Filters* (o guardá como filtro de prueba) estas dos condiciones y aplicalas en cada insight:
-   - `entorno` = `produccion`
-   - `interno` ≠ `true`
+Proyecto **Default project** (id 748412), región US. Dashboard: **[Nido · Insights](https://us.posthog.com/project/748412/dashboard/2377860)**.
+
+| Qué | Dónde | Estado |
+|---|---|---|
+| Descartar la IP de cada evento | Settings → Project → Privacy → *Discard client IP data* | Activado. El país se sigue calculando antes de descartarla |
+| Grabación de sesiones | Settings → Session replay → *Record user sessions* | Activada, 100 % de las sesiones, mínimo 5 s, campos de texto enmascarados |
+| Sacar el tráfico interno y los previews | Settings → Product analytics → *Filter out internal and test users* | Filtros `entorno = produccion` e `interno ≠ true`, **activados por defecto** en cada gráfico nuevo (el interruptor «Filter out internal and test users» de cada insight) |
+| Caminos limpios | — | No hace falta regla de limpieza (es paga en el plan gratuito): el `$current_url` de cada pantalla ya va sin `?src=…`, por ejemplo `https://nido-prototipo-iphone.vercel.app/#/app/hoy` |
+
+Si te acercás a las 5.000 grabaciones del mes, bajá el *Sampling* en Settings → Session replay, o `REPLAY_SAMPLE` en `analytics.config.js`.
 
 **Sesión válida** (para sacar rebotes y bots): la que tiene un `sesion_resumen` con `duracion_activa_s` ≥ 15 **o** `clics` ≥ 3. En las consultas SQL está como subconsulta; en los insights de la interfaz, sumá ese filtro con una cohorte o mirá la diferencia con y sin él.
 
-En SQL (*Product analytics → New insight → SQL*) usamos siempre esta condición base. Reemplazá `<BASE>` por:
+En SQL (*Product analytics → New insight → SQL*) el filtro interno no se aplica solo. Reemplazá `<BASE>` por:
 
 ```sql
 timestamp > now() - INTERVAL 60 DAY
@@ -24,7 +27,7 @@ AND properties.entorno = 'produccion'
 AND toString(properties.interno) != 'true'
 ```
 
-Las propiedades booleanas se comparan como texto (`toString(...) = 'true'`) para no depender del tipo que PostHog les asigne. **Las consultas SQL no se probaron contra un proyecto real** (no había key): si alguna falla, el editor marca la línea, y casi siempre se resuelve con un ajuste de tipo (`toString`, `toFloat`).
+Las propiedades booleanas se comparan como texto (`toString(...) = 'true'`) para no depender del tipo que PostHog les asigne. **Todas las consultas de este documento se probaron contra el proyecto real** el 18/11/2026.
 
 ## P1 · Ranking de conceptos
 
@@ -150,7 +153,7 @@ Complementos:
 
 ## P4 · Exploración libre: las 10 secuencias más comunes
 
-**Paths** · *Page views* · *Starting at* `/app/hoy` (con la regla de limpieza del paso 0) · filtro `modo = libre` · 6 pasos.
+**Paths** · *Page views* · *Starting at* `https://nido-prototipo-iphone.vercel.app/#/app/hoy` · filtro `modo = libre` · 6 pasos (es el gráfico 15 del dashboard).
 
 O en SQL, las secuencias exactas de las primeras 6 pantallas:
 
@@ -301,25 +304,26 @@ Otros umbrales para empezar:
 
 ## Dashboard «Nido · Insights»
 
-Sin una *personal API key* no se puede crear por API, así que va a mano (unos 30 minutos). En **Dashboards → New dashboard → Blank**, nombre «Nido · Insights», y agregá estos insights. En cada uno aplicá el filtro base del paso 0.
+Ya está creado, fijado en *Dashboards*: **[abrir](https://us.posthog.com/project/748412/dashboard/2377860)**. Cada gráfico tiene una descripción que dice qué es y cómo leerlo. Todos excluyen el tráfico interno y los previews (en los de SQL, por la condición `<BASE>`; en el resto, por el filtro del proyecto).
 
-| # | Insight | Tipo | Configuración |
-|---|---|---|---|
-| 1 | Sesiones y entrada a la app | Trends | `$pageview` *Unique sessions* + `entrada_app` *Unique sessions*, por día |
-| 2 | Canales | Trends | `entrada_app` *Unique sessions*, desglose `src`, barras |
-| 3 | Rol declarado | Trends | `rol_declarado` desglose `rol` + `rol_salteado`, torta |
-| 4 | Panorama de conceptos | SQL | Consulta P1 a |
-| 5 | CTR corregido por posición | SQL | Consulta P1 b |
-| 6 | Valor declarado por rol | SQL | Consulta P1 c (primera) |
-| 7 | Respuestas por concepto | Trends | `concepto_encuesta` desglose `concepto` y `respuesta`, barras apiladas |
-| 8–12 | Funnel R1 … R5 | Funnel | Pasos de P2, desglose `viewport` |
-| 13 | Pestañas usadas | Trends | `nav` con `via = tab-bar`, desglose `to` |
-| 14 | Opciones del ＋ | Trends | `plus_opcion` desglose `opcion`, torta |
-| 15 | Caminos en modo libre | Paths | P4 |
-| 16 | Medicación: camino y tiempo | SQL | Consulta P6 |
-| 17 | Misiones | SQL | Consulta de misiones (P6) |
-| 18 | Deslizar vs. botón | Trends | `card_action` con `accion = completar`, desglose `via` |
-| 19 | Top de clics muertos | SQL | Consulta P8 con `dead_click` |
-| 20 | Calidad de las sesiones | Trends | `sesion_resumen` con `final = true`, *median* de `duracion_activa_s`, y `rebote = true` *Unique sessions* |
+| # | Gráfico | Responde |
+|---|---|---|
+| 01 | Sesiones y entradas a la app, por día | ¿Cuánta gente llega y cuánta entra? |
+| 02 | Canales (`src`) | ¿Qué canal trae más gente? |
+| 03 | Rol declarado | ¿Quién es la muestra? |
+| 04 | Conceptos: interés, uso y valor (SQL) | P1 |
+| 05 | CTR de conceptos corregido por posición (SQL) | P1 sin sesgo de posición |
+| 06 | Encuesta de conceptos por rol (SQL) | P1 y P7: el criterio de decisión |
+| 07 | Comentarios de la encuesta (SQL) | El porqué |
+| 08–12 | Funnels R1 a R5, por `viewport` | P2 |
+| 13 | Pestañas usadas | P3 |
+| 14 | Opciones del ＋ | P3 |
+| 15 | Caminos en modo libre | P4 |
+| 16 | Medicación: por dónde llegan y cuánto tardan (SQL) | P6 |
+| 17 | Misiones: éxito y tiempo (SQL) | P6 |
+| 18 | Completar: deslizar vs. botón vs. detalle | P5 |
+| 19 | Top de clics muertos por pantalla (SQL) | P8 |
+| 20 | Top de clics por pantalla (SQL) | P3, P8 |
+| 21 | Calidad de las sesiones | Curiosos vs. uso real |
 
-Si después me pasás una *personal API key* (Settings → Personal API keys, con permiso de escritura en insights y dashboards), lo armo por API y dejo el script en `scripts/`.
+Para agregar un gráfico propio: **Product analytics → New insight**, armalo, **Save** y **Add to dashboard**. Dejá prendido «Filter out internal and test users».

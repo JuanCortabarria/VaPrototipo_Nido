@@ -123,10 +123,12 @@
   }
 
   // Pantalla virtual: cambia solo el #hash (el prototipo no lee la URL) y manda $pageview.
+  // $current_url va sin ?src=…&utm_… (ya viajan como propiedades): así los caminos de PostHog salen limpios
+  // sin reglas de limpieza, que en el plan gratuito no están disponibles.
   function pageview(path, props) {
     var hash = '#/' + path;
     try { if (location.hash !== hash && window.history && history.replaceState) history.replaceState(history.state, '', location.pathname + location.search + hash); } catch (_) {}
-    track('$pageview', assign({ $current_url: location.origin + location.pathname + location.search + hash, $pathname: '/' + path }, props || {}));
+    track('$pageview', assign({ $current_url: location.origin + location.pathname + hash, $pathname: '/' + path }, props || {}));
   }
 
   function setContext(patch) {

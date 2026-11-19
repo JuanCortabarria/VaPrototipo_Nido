@@ -117,7 +117,7 @@ El prototipo mide de forma anónima cómo se usa, con **PostHog Cloud** (plan gr
 2. Copiá la *Project API key* (empieza con `phc_`) desde **Settings → Project → General**. Es pública: puede ir en el navegador.
 3. Pegala en `analytics.config.js`, en `POSTHOG_KEY`. Si tu proyecto es EU, cambiá `POSTHOG_HOST` a `https://eu.i.posthog.com` y, en `vercel.json`, los tres destinos de `/nx` de `us` a `eu`.
 4. Hacé el deploy. Los eventos pasan por `/nx` (un proxy de Vercel hacia PostHog), así los bloqueadores de anuncios no cortan los datos.
-5. En PostHog: prendé *Session replay* y *Discard client IP data*. El resto está en [`03-playbook-analisis.md`](../docs/insights/03-playbook-analisis.md#0--una-sola-vez-en-el-proyecto-de-posthog).
+5. En PostHog: prendé *Session replay*, *Discard client IP data* y el filtro de tráfico interno. En el proyecto actual ya está hecho, junto con el dashboard «Nido · Insights»: ver [`03-playbook-analisis.md`](../docs/insights/03-playbook-analisis.md#0--configuración-del-proyecto-ya-hecha-el-18112026).
 
 Mientras `POSTHOG_KEY` tenga el texto de ejemplo, no se manda nada.
 

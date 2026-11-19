@@ -16,6 +16,7 @@ test.describe('Navegación y clics', () => {
     await esperarEvento(page, 'nav', { tipo: 'pantalla', from: 'hoy', to: 'personas', via: 'tab-bar' });
     const pv = await esperarEvento(page, '$pageview', { pantalla: 'personas' });
     expect(pv.$current_url).toMatch(/#\/app\/personas$/);
+    expect(pv.$current_url).not.toContain('?'); // sin ?debug=1&analytics=1: los caminos salen limpios
     expect(pv.$pathname).toBe('/app/personas');
     expect(new URL(page.url()).hash).toBe('#/app/personas');
 
