@@ -1,5 +1,10 @@
 {
   "cleanUrls": true,
+  "rewrites": [
+    { "source": "/nx/static/:path(.*)", "destination": "https://us-assets.i.posthog.com/static/:path" },
+    { "source": "/nx/array/:path(.*)", "destination": "https://us-assets.i.posthog.com/array/:path" },
+    { "source": "/nx/:path(.*)", "destination": "https://us.i.posthog.com/:path" }
+  ],
   "headers": [
     {
       "source": "/vendor/(.*)",

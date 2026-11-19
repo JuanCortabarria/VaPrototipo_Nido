@@ -1,0 +1,13 @@
+{
+  "name": "nido-prototipo-tests",
+  "private": true,
+  "description": "Tests de Playwright del instrumental de analytics. No forman parte del sitio publicado (Vercel publica solo prototype/).",
+  "scripts": {
+    "test": "playwright test",
+    "test:iphone": "playwright test --project=iphone",
+    "test:desktop": "playwright test --project=desktop"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1"
+  }
+}

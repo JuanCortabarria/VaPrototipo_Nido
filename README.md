@@ -6,7 +6,9 @@ Prototipo de gestión de salud familiar para iPhone, desarrollado como proyecto 
 
 - [IDEA.md](IDEA.md): problema, usuarios, propuesta de valor y alcance del producto.
 - [CONTEXT.md](CONTEXT.md): decisiones vigentes, investigación, pendientes y guía técnica.
-- [prototype/](prototype/): prototipo web, configuración de publicación y pruebas.
+- [prototype/](prototype/): prototipo web, configuración de publicación y analytics (sección «Analytics» de su README).
+- [docs/insights/](docs/insights/): qué medimos del prototipo, cómo difundirlo y cómo leer los resultados en PostHog.
+- [tests/](tests/): tests de Playwright del instrumental de analytics (no se publican).
 
 ## Probar
 

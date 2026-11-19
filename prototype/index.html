@@ -6,6 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./vendor/react.production.min.js"></script>
 <script src="./vendor/react-dom.production.min.js"></script>
+<script src="./analytics.config.js"></script>
+<script src="./analytics.js"></script>
+<script src="./insights.js"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -36,14 +39,16 @@ input,textarea{font-family:inherit}
   <p style="font-size:clamp(20px,3vw,26px);line-height:1.3;max-width:640px;margin:16px 0 0;text-wrap:pretty;">Que nadie en casa se olvide del próximo paso de salud: qué hay que hacer, para quién, cuándo y quién lo hace.</p>
   <p style="font-size:16px;line-height:1.5;color:#6A655D;max-width:640px;margin:12px 0 0;text-wrap:pretty;">Nido organiza indicaciones, estudios, recetas y tomas de una familia. Complementa al prestador de salud: los documentos los sube la familia y la IA solo ordena y propone tareas; no interpreta resultados ni recomienda tratamientos.</p>
   <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;">
-    <button onClick="{{ go.r1 }}" style="min-height:52px;padding:0 26px;border-radius:14px;background:#B5482A;color:#fff;font-size:17px;font-weight:600;">Entrar a la app</button>
-    <button onClick="{{ toSistema }}" style="min-height:52px;padding:0 22px;border-radius:14px;background:#fff;color:#1E1C19;font-size:17px;font-weight:600;display:flex;align-items:center;text-decoration:none;">Sistema visual y notificaciones</button>
+    <button onClick="{{ go.r1 }}" data-track="entrar" style="min-height:52px;padding:0 26px;border-radius:14px;background:#B5482A;color:#fff;font-size:17px;font-weight:600;">Entrar a la app</button>
+    <button onClick="{{ toSistema }}" data-track="sistema" style="min-height:52px;padding:0 22px;border-radius:14px;background:#fff;color:#1E1C19;font-size:17px;font-weight:600;display:flex;align-items:center;text-decoration:none;">Sistema visual y notificaciones</button>
   </div>
+  <sc-if value="{{ ia.priv.on }}" hint-placeholder-val="{{ true }}"><p data-zone="privacidad" style="font-size:13px;line-height:1.5;color:#6A655D;max-width:640px;margin:16px 0 0;">Medimos de forma anónima cómo se usa este prototipo para mejorarlo. <button onClick="{{ ia.priv.salir }}" data-track="no-participar" style="background:none;padding:0;color:#B5482A;font-size:13px;font-weight:600;text-decoration:underline;">No quiero participar</button></p></sc-if>
+  <sc-if value="{{ ia.priv.off }}" hint-placeholder-val="{{ false }}"><p data-zone="privacidad" style="font-size:13px;line-height:1.5;color:#6A655D;max-width:640px;margin:16px 0 0;">Listo: en este navegador no medimos cómo usás el prototipo. <button onClick="{{ ia.priv.volver }}" data-track="participar" style="background:none;padding:0;color:#B5482A;font-size:13px;font-weight:600;text-decoration:underline;">Volver a participar</button></p></sc-if>
 
-  <h2 style="font-size:22px;margin:52px 0 14px;letter-spacing:-.01em;">Perfiles disponibles</h2>
+  <h2 data-section="perfiles" style="font-size:22px;margin:52px 0 14px;letter-spacing:-.01em;">Perfiles disponibles</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
     <sc-for list="{{ profiles }}" as="p" hint-placeholder-count="4">
-      <button onClick="{{ p.on }}" style="text-align:left;background:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;">
+      <button onClick="{{ p.on }}" data-track="perfil" data-id="{{ p.n }}" style="text-align:left;background:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;">
         <div style="width:48px;height:48px;border-radius:50%;background:{{ p.c }};color:#fff;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;">{{ p.ini }}</div>
         <div style="font-size:18px;font-weight:700;color:#1E1C19;">{{ p.n }}</div>
         <div style="font-size:14px;line-height:1.4;color:#6A655D;">{{ p.desc }}</div>
@@ -52,10 +57,10 @@ input,textarea{font-family:inherit}
     </sc-for>
   </div>
 
-  <h2 style="font-size:22px;margin:52px 0 14px;letter-spacing:-.01em;">Cinco recorridos para probar</h2>
+  <h2 data-section="recorridos" style="font-size:22px;margin:52px 0 14px;letter-spacing:-.01em;">Cinco recorridos para probar</h2>
   <div style="background:#fff;border-radius:16px;overflow:hidden;">
     <sc-for list="{{ tours }}" as="t" hint-placeholder-count="5">
-      <button onClick="{{ t.on }}" style="width:100%;text-align:left;background:none;display:flex;align-items:center;gap:16px;padding:16px 18px;border-top:{{ t.bt }};">
+      <button onClick="{{ t.on }}" data-track="recorrido" data-id="{{ t.k }}" style="width:100%;text-align:left;background:none;display:flex;align-items:center;gap:16px;padding:16px 18px;border-top:{{ t.bt }};">
         <div style="flex:none;width:44px;height:44px;border-radius:12px;background:#F7E6DE;color:#B5482A;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;">{{ t.k }}</div>
         <div style="flex:1;min-width:0;">
           <div style="font-size:17px;font-weight:600;color:#1E1C19;">{{ t.t }}</div>
@@ -65,12 +70,13 @@ input,textarea{font-family:inherit}
       </button>
     </sc-for>
   </div>
+  <sc-if value="{{ ia.on }}" hint-placeholder-val="{{ true }}"><button onClick="{{ ia.entrarMision }}" data-track="mision" style="display:flex;align-items:center;gap:8px;margin-top:12px;background:none;padding:0 4px;min-height:44px;color:#B5482A;font-size:15px;font-weight:600;text-align:left;"><i class="ph ph-compass" style="font-size:20px;"></i>Probá encontrar cosas sin ayuda · 4 misiones cortas</button></sc-if>
 
-  <h2 style="font-size:22px;margin:52px 0 6px;letter-spacing:-.01em;">Conceptos</h2>
+  <h2 data-section="conceptos" style="font-size:22px;margin:52px 0 6px;letter-spacing:-.01em;">Conceptos</h2>
   <p style="font-size:14px;color:#6A655D;margin:0 0 14px;">Muestran la idea; no hay un servicio real detrás.</p>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
     <sc-for list="{{ concepts }}" as="t" hint-placeholder-count="4">
-      <button onClick="{{ t.on }}" style="text-align:left;background:#fff;border-radius:16px;padding:16px 18px;">
+      <button onClick="{{ t.on }}" data-track="concepto" data-id="{{ t.k }}" style="text-align:left;background:#fff;border-radius:16px;padding:16px 18px;">
         <div style="font-size:12px;font-weight:700;color:#6A4BB0;letter-spacing:.04em;text-transform:uppercase;">{{ t.k }} · Concepto</div>
         <div style="font-size:17px;font-weight:600;color:#1E1C19;margin-top:6px;">{{ t.t }}</div>
         <div style="font-size:14px;line-height:1.4;color:#6A655D;margin-top:2px;">{{ t.d }}</div>
@@ -273,31 +279,45 @@ input,textarea{font-family:inherit}
 <sc-if value="{{ isApp }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;align-items:center;gap:{{ m.gap }};padding:{{ m.pad }};">
   <sc-if value="{{ m.on }}" hint-placeholder-val="{{ false }}">
-  <div style="width:100%;height:48px;display:flex;align-items:center;gap:8px;padding:0 6px 0 4px;border-bottom:1.5px dashed rgba(60,50,40,.35);">
-    <button onClick="{{ toIntro }}" style="flex:none;background:none;min-height:44px;padding:0 6px;font-size:13px;font-weight:600;color:#6A655D;display:flex;align-items:center;gap:2px;"><i class="ph ph-caret-left"></i>Guía</button>
+  <div data-zone="demo-bar" style="position:relative;width:100%;height:48px;display:flex;align-items:center;gap:8px;padding:0 6px 0 4px;border-bottom:1.5px dashed rgba(60,50,40,.35);">
+    <button onClick="{{ toIntro }}" data-track="guia" style="flex:none;background:none;min-height:44px;padding:0 6px;font-size:13px;font-weight:600;color:#6A655D;display:flex;align-items:center;gap:2px;"><i class="ph ph-caret-left"></i>Guía</button>
     <span style="flex:1;text-align:right;font-size:12px;font-weight:600;color:#1E1C19;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Demo · ver como</span>
     <sc-for list="{{ vw }}" as="p" hint-placeholder-count="4">
-      <button onClick="{{ p.on }}" aria-label="Ver como {{ p.n }}" style="flex:none;width:34px;height:34px;border-radius:50%;padding:0;background:{{ p.c }};color:#fff;font-size:14px;font-weight:700;box-shadow:0 0 0 2px #E8E3DA,0 0 0 4px {{ p.ring }};">{{ p.ini }}</button>
+      <button onClick="{{ p.on }}" data-track="ver-como" data-id="{{ p.n }}" aria-label="Ver como {{ p.n }}" style="flex:none;width:34px;height:34px;border-radius:50%;padding:0;background:{{ p.c }};color:#fff;font-size:14px;font-weight:700;box-shadow:0 0 0 2px #E8E3DA,0 0 0 4px {{ p.ring }};">{{ p.ini }}</button>
     </sc-for>
-    <button onClick="{{ reset }}" aria-label="Reiniciar los datos de la demo" style="flex:none;background:none;width:40px;height:44px;color:#6A655D;"><i class="ph ph-arrow-counter-clockwise" style="font-size:19px;"></i></button>
+    <button onClick="{{ reset }}" data-track="reiniciar" aria-label="Reiniciar los datos de la demo" style="flex:none;background:none;width:40px;height:44px;color:#6A655D;"><i class="ph ph-arrow-counter-clockwise" style="font-size:19px;"></i></button>
+    <sc-if value="{{ ia.ms.on }}" hint-placeholder-val="{{ false }}">
+    <div data-zone="mision" style="position:absolute;inset:0;background:#E8E3DA;display:flex;align-items:center;gap:6px;padding:0 6px 0 0;">
+      <button onClick="{{ toIntro }}" data-track="guia" aria-label="Volver a la guía" style="flex:none;background:none;width:36px;height:44px;color:#6A655D;"><i class="ph ph-caret-left" style="font-size:16px;"></i></button>
+      <b style="flex:none;font-size:12px;color:{{ ia.ms.kc }};">{{ ia.ms.k }}</b>
+      <span style="flex:1;min-width:0;font-size:12px;line-height:1.2;font-weight:600;color:#1E1C19;text-wrap:pretty;">{{ ia.ms.txt }}</span>
+      <sc-if value="{{ ia.ms.hasBtn }}" hint-placeholder-val="{{ true }}"><button onClick="{{ ia.ms.onBtn }}" data-track="{{ ia.ms.track }}" style="flex:none;min-height:36px;padding:0 10px;border-radius:999px;background:{{ ia.ms.btnBg }};color:{{ ia.ms.btnFg }};font-size:12px;font-weight:600;white-space:nowrap;">{{ ia.ms.btn }}</button></sc-if>
+    </div>
+    </sc-if>
   </div>
   </sc-if>
   <sc-if value="{{ m.off }}" hint-placeholder-val="{{ true }}">
   <div data-nido-chrome="" style="display:flex;flex-direction:column;align-items:center;gap:6px;max-width:100%;">
-  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;border:1.5px dashed rgba(60,50,40,.35);border-radius:999px;padding:6px 8px 6px 14px;">
-    <button onClick="{{ toIntro }}" style="background:none;min-height:36px;font-size:13px;font-weight:600;color:#6A655D;display:flex;align-items:center;gap:4px;"><i class="ph ph-caret-left"></i>Guía</button>
+  <div data-zone="demo-bar" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;border:1.5px dashed rgba(60,50,40,.35);border-radius:999px;padding:6px 8px 6px 14px;">
+    <button onClick="{{ toIntro }}" data-track="guia" style="background:none;min-height:36px;font-size:13px;font-weight:600;color:#6A655D;display:flex;align-items:center;gap:4px;"><i class="ph ph-caret-left"></i>Guía</button>
     <span style="font-size:13px;font-weight:600;color:#1E1C19;">Demo · ver como…</span>
     <sc-for list="{{ vw }}" as="p" hint-placeholder-count="4">
-      <button onClick="{{ p.on }}" aria-label="Ver como {{ p.n }}" style="display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px 0 5px;border-radius:999px;background:{{ p.bg }};color:{{ p.fg }};font-size:13px;font-weight:600;">
+      <button onClick="{{ p.on }}" data-track="ver-como" data-id="{{ p.n }}" aria-label="Ver como {{ p.n }}" style="display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px 0 5px;border-radius:999px;background:{{ p.bg }};color:{{ p.fg }};font-size:13px;font-weight:600;">
         <span style="width:26px;height:26px;border-radius:50%;background:{{ p.c }};color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;">{{ p.ini }}</span>{{ p.n }}
       </button>
     </sc-for>
-    <button onClick="{{ reset }}" title="Reiniciar los datos de la demo" style="background:none;min-height:36px;padding:0 8px;font-size:13px;font-weight:600;color:#6A655D;display:flex;align-items:center;gap:4px;"><i class="ph ph-arrow-counter-clockwise"></i>Reiniciar</button>
+    <button onClick="{{ reset }}" data-track="reiniciar" title="Reiniciar los datos de la demo" style="background:none;min-height:36px;padding:0 8px;font-size:13px;font-weight:600;color:#6A655D;display:flex;align-items:center;gap:4px;"><i class="ph ph-arrow-counter-clockwise"></i>Reiniciar</button>
   </div>
   <sc-if value="{{ hasHint }}" hint-placeholder-val="{{ false }}">
-    <div style="display:flex;align-items:center;gap:8px;max-width:600px;padding:0 0 0 10px;font-size:13px;line-height:1.35;color:#6A655D;">
+    <div data-zone="demo-bar" style="display:flex;align-items:center;gap:8px;max-width:600px;padding:0 0 0 10px;font-size:13px;line-height:1.35;color:#6A655D;">
       <b style="flex:none;color:#B5482A;">{{ hint.k }}</b><span style="flex:1;text-wrap:pretty;">{{ hint.d }}</span>
-      <button onClick="{{ hintOff }}" aria-label="Ocultar los pasos" style="flex:none;background:none;width:36px;height:36px;color:#6A655D;"><i class="ph ph-x" style="font-size:14px;"></i></button>
+      <button onClick="{{ hintOff }}" data-track="ocultar-pasos" aria-label="Ocultar los pasos" style="flex:none;background:none;width:36px;height:36px;color:#6A655D;"><i class="ph ph-x" style="font-size:14px;"></i></button>
+    </div>
+  </sc-if>
+  <sc-if value="{{ ia.ms.on }}" hint-placeholder-val="{{ false }}">
+    <div data-zone="mision" style="display:flex;align-items:center;gap:8px;max-width:600px;padding:0 0 0 10px;font-size:13px;line-height:1.35;color:#1E1C19;">
+      <b style="flex:none;color:{{ ia.ms.kc }};">{{ ia.ms.k }}</b><span style="flex:1;font-weight:600;text-wrap:pretty;">{{ ia.ms.txt }}</span>
+      <sc-if value="{{ ia.ms.hasBtn }}" hint-placeholder-val="{{ true }}"><button onClick="{{ ia.ms.onBtn }}" data-track="{{ ia.ms.track }}" style="flex:none;min-height:36px;padding:0 14px;border-radius:999px;background:{{ ia.ms.btnBg }};color:{{ ia.ms.btnFg }};font-size:13px;font-weight:600;white-space:nowrap;">{{ ia.ms.btn }}</button></sc-if>
     </div>
   </sc-if>
   </div>
@@ -325,7 +345,7 @@ input,textarea{font-family:inherit}
   </sc-if>
 
   <sc-for list="{{ medsHoy }}" as="mh" hint-placeholder-count="1">
-    <button onClick="{{ mh.on }}" style="display:block;width:calc(100% - 32px);margin:12px 16px 0;background:#fff;border-radius:18px;padding:14px 14px 14px 16px;text-align:left;color:#1E1C19;">
+    <button onClick="{{ mh.on }}" data-track="med-card" style="display:block;width:calc(100% - 32px);margin:12px 16px 0;background:#fff;border-radius:18px;padding:14px 14px 14px 16px;text-align:left;color:#1E1C19;">
       <span style="display:flex;align-items:center;gap:12px;">
         <span style="flex:none;width:44px;height:44px;border-radius:12px;background:#F7E6DE;color:#B5482A;display:flex;align-items:center;justify-content:center;"><i class="ph ph-pill" style="font-size:24px;"></i></span>
         <span style="flex:1;min-width:0;"><span style="display:block;font-size:18px;font-weight:700;letter-spacing:-.01em;">{{ mh.t }}</span><span style="display:block;font-size:14px;color:#6A655D;">{{ mh.sub }}</span></span>
@@ -352,7 +372,7 @@ input,textarea{font-family:inherit}
     <div style="position:relative;margin:0 16px 10px;border-radius:18px;overflow:hidden;">
       <sc-if value="{{ c.swR }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background:#2F7D4F;color:#fff;display:flex;align-items:center;gap:8px;padding-left:22px;font-size:17px;font-weight:600;"><i class="ph ph-check" style="font-size:24px;"></i>{{ c.swLbl }}</div></sc-if>
       <sc-if value="{{ c.swL }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background:#5B564F;color:#fff;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-right:18px;font-size:15px;font-weight:600;text-align:right;"><span>Posponer<br>o No puedo</span><i class="ph ph-clock-clockwise" style="font-size:24px;"></i></div></sc-if>
-      <div onClick="{{ c.onOpen }}" onPointerDown="{{ c.down }}" onPointerMove="{{ c.move }}" onPointerUp="{{ c.end }}" onPointerLeave="{{ c.end }}" style="position:relative;background:#fff;border-radius:18px;padding:16px;transform:{{ c.tx }};transition:{{ c.trans }};touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer;">
+      <div onClick="{{ c.onOpen }}" data-track="card" data-id="{{ c.id }}" onPointerDown="{{ c.down }}" onPointerMove="{{ c.move }}" onPointerUp="{{ c.end }}" onPointerLeave="{{ c.end }}" style="position:relative;background:#fff;border-radius:18px;padding:16px;transform:{{ c.tx }};transition:{{ c.trans }};touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer;">
         <div style="display:flex;align-items:center;gap:12px;">
           <div style="flex:none;width:48px;height:48px;border-radius:50%;background:{{ c.c }};color:#fff;font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center;">{{ c.ini }}</div>
           <div style="flex:1;min-width:0;">
@@ -364,7 +384,7 @@ input,textarea{font-family:inherit}
         <div style="font-size:19px;font-weight:600;line-height:1.25;margin-top:12px;text-wrap:pretty;">{{ c.title }}</div>
         <div style="font-size:15px;color:#6A655D;margin-top:3px;">{{ c.by }}</div>
         <sc-if value="{{ c.hasStatus }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:6px;margin-top:10px;padding:8px 10px;border-radius:10px;background:#FBF1DC;color:#7A4A00;font-size:14px;font-weight:600;"><i class="{{ c.stIc }}" style="font-size:17px;"></i>{{ c.status }}</div></sc-if>
-        <sc-if value="{{ c.hasCta }}" hint-placeholder-val="{{ true }}"><button onClick="{{ c.onCta }}" style="width:100%;min-height:48px;margin-top:14px;border-radius:13px;background:{{ c.ctaBg }};color:{{ c.ctaFg }};font-size:17px;font-weight:600;">{{ c.cta }}</button></sc-if>
+        <sc-if value="{{ c.hasCta }}" hint-placeholder-val="{{ true }}"><button onClick="{{ c.onCta }}" data-track="card-cta" data-id="{{ c.id }}" style="width:100%;min-height:48px;margin-top:14px;border-radius:13px;background:{{ c.ctaBg }};color:{{ c.ctaFg }};font-size:17px;font-weight:600;">{{ c.cta }}</button></sc-if>
       </div>
     </div>
   </sc-for>
@@ -373,7 +393,7 @@ input,textarea{font-family:inherit}
     <div style="font-size:22px;font-weight:700;letter-spacing:-.01em;padding:22px 20px 10px;">Esta semana</div>
     <div style="margin:0 16px;background:#fff;border-radius:14px;overflow:hidden;">
       <sc-for list="{{ weekList }}" as="w" hint-placeholder-count="2">
-        <button onClick="{{ w.on }}" style="width:100%;background:none;text-align:left;display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:76px;border-top:{{ w.bt }};">
+        <button onClick="{{ w.on }}" data-track="semana" style="width:100%;background:none;text-align:left;display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:76px;border-top:{{ w.bt }};">
           <span style="flex:none;width:44px;height:44px;border-radius:50%;background:{{ w.c }};color:#fff;font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;">{{ w.ini }}</span>
           <span style="flex:1;min-width:0;">
             <span style="display:flex;align-items:center;gap:5px;font-size:14px;color:#6A655D;"><b style="font-size:16px;color:#1E1C19;">{{ w.para }}</b> · <i class="{{ w.ic }}" style="font-size:15px;"></i><b style="color:#1E1C19;font-weight:600;">{{ w.when }}</b></span>
@@ -391,7 +411,7 @@ input,textarea{font-family:inherit}
     <div style="font-size:22px;font-weight:700;letter-spacing:-.01em;padding:22px 20px 10px;">Para tener en cuenta</div>
     <div style="margin:0 16px;background:#fff;border-radius:14px;overflow:hidden;">
       <sc-for list="{{ notices }}" as="n" hint-placeholder-count="3">
-        <button onClick="{{ n.on }}" style="width:100%;background:none;text-align:left;display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:60px;border-top:{{ n.bt }};">
+        <button onClick="{{ n.on }}" data-track="aviso" style="width:100%;background:none;text-align:left;display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:60px;border-top:{{ n.bt }};">
           <span style="flex:none;width:36px;height:36px;border-radius:50%;background:{{ n.c }};color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;">{{ n.ini }}</span>
           <span style="flex:1;min-width:0;"><span style="display:block;font-size:16px;font-weight:600;color:#1E1C19;">{{ n.t }}</span><span style="display:flex;align-items:center;gap:5px;font-size:14px;color:#6A655D;margin-top:1px;"><i class="{{ n.ic }}" style="font-size:15px;"></i>{{ n.sub }}</span></span>
           <i class="ph ph-caret-right" style="font-size:16px;color:#A39D93;"></i>
@@ -527,8 +547,8 @@ input,textarea{font-family:inherit}
 
       <sc-if value="{{ hasStack }}" hint-placeholder-val="{{ false }}">
         <div style="position:absolute;top:0;left:0;right:0;bottom:{{ m.tab }};background:#F3F0EA;display:flex;flex-direction:column;padding-top:{{ m.top }};">
-          <div style="flex:none;height:44px;display:flex;align-items:center;position:relative;">
-            <button onClick="{{ back }}" style="background:none;min-height:44px;padding:0 12px 0 8px;display:flex;align-items:center;gap:2px;color:#B5482A;font-size:17px;max-width:150px;z-index:1;"><i class="ph ph-caret-left" style="font-size:22px;"></i><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ backLbl }}</span></button>
+          <div data-zone="nav" style="flex:none;height:44px;display:flex;align-items:center;position:relative;">
+            <button onClick="{{ back }}" data-track="back" style="background:none;min-height:44px;padding:0 12px 0 8px;display:flex;align-items:center;gap:2px;color:#B5482A;font-size:17px;max-width:150px;z-index:1;"><i class="ph ph-caret-left" style="font-size:22px;"></i><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ backLbl }}</span></button>
             <div style="position:absolute;left:120px;right:120px;text-align:center;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ navTitle }}</div>
           </div>
           <div style="flex:1;overflow-y:auto;animation:nidoPush .22s ease-out;position:relative;">
@@ -561,7 +581,7 @@ input,textarea{font-family:inherit}
   <sc-if value="{{ act.isToma }}" hint-placeholder-val="{{ false }}">
     <div style="font-size:13px;color:#6A655D;padding:8px 16px 0;">Dosis copiada de la indicación que cargó la familia.</div>
     <sc-if value="{{ act.hasMedLink }}" hint-placeholder-val="{{ true }}">
-      <button onClick="{{ act.toMed }}" style="width:100%;text-align:left;background:#fff;border-radius:14px;display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:60px;margin-top:12px;">
+      <button onClick="{{ act.toMed }}" data-track="ver-medicacion" style="width:100%;text-align:left;background:#fff;border-radius:14px;display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:60px;margin-top:12px;">
         <i class="ph ph-pill" style="font-size:24px;color:#B5482A;"></i>
         <span style="flex:1;min-width:0;"><span style="display:block;font-size:17px;font-weight:600;color:#1E1C19;">Ver en Medicación</span><span style="display:block;font-size:14px;color:{{ act.medLinkC }};font-weight:{{ act.medLinkW }};">{{ act.medLinkD }}</span></span>
         <i class="ph ph-caret-right" style="font-size:16px;color:#A39D93;"></i>
@@ -1046,7 +1066,7 @@ input,textarea{font-family:inherit}
         <polyline points="{{ vl.lineB }}" fill="none" stroke="#8A847B" stroke-width="2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"></polyline>
       </svg>
       <sc-for list="{{ vl.pts }}" as="p" hint-placeholder-count="5">
-        <button onClick="{{ p.on }}" aria-label="{{ p.f }}" style="position:absolute;left:{{ p.x }};top:0;width:44px;height:170px;margin-left:-22px;background:{{ p.bg }};border-radius:10px;padding:0;">
+        <button onClick="{{ p.on }}" data-track="c4-punto" data-id="{{ p.f }}" aria-label="{{ p.f }}" style="position:absolute;left:{{ p.x }};top:0;width:44px;height:170px;margin-left:-22px;background:{{ p.bg }};border-radius:10px;padding:0;">
           <span style="position:absolute;left:50%;top:{{ p.ya }};width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#1E1C19;box-shadow:0 0 0 3px #fff;"></span>
           <span style="position:absolute;left:50%;top:{{ p.yb }};width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;border:2px solid #8A847B;display:{{ p.bDisp }};"></span>
         </button>
@@ -1057,7 +1077,7 @@ input,textarea{font-family:inherit}
   <div style="font-size:13px;font-weight:600;color:#6A655D;text-transform:uppercase;letter-spacing:.03em;padding:20px 16px 6px;">Cada registro y su fuente</div>
   <div style="background:#fff;border-radius:14px;overflow:hidden;">
     <sc-for list="{{ vl.rows }}" as="r" hint-placeholder-count="4">
-      <div style="display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:56px;border-top:{{ r.bt }};"><span style="flex:1;"><span style="display:block;font-size:16px;font-weight:600;">{{ r.v }}</span><span style="display:block;font-size:14px;color:#6A655D;">{{ r.s }}</span></span><span style="font-size:14px;color:#6A655D;">{{ r.f }}</span></div>
+      <div data-track="c4-registro" style="display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:56px;border-top:{{ r.bt }};"><span style="flex:1;"><span style="display:block;font-size:16px;font-weight:600;">{{ r.v }}</span><span style="display:block;font-size:14px;color:#6A655D;">{{ r.s }}</span></span><span style="font-size:14px;color:#6A655D;">{{ r.f }}</span></div>
     </sc-for>
   </div>
   <div style="display:flex;gap:6px;justify-content:center;font-size:13px;color:#6A655D;padding:14px 16px 0;text-align:center;"><i class="ph ph-info" style="font-size:15px;"></i>Nido muestra lo registrado: no marca rangos ni saca conclusiones.</div>
@@ -1187,14 +1207,14 @@ input,textarea{font-family:inherit}
 </div>
 </sc-if>
           </div>
-          <div onPointerDown="{{ edge.down }}" onPointerUp="{{ edge.up }}" title="Deslizá para volver" style="position:absolute;left:0;top:{{ m.edge }};bottom:0;width:16px;touch-action:none;"></div>
+          <div onPointerDown="{{ edge.down }}" onPointerUp="{{ edge.up }}" data-track="edge" data-zone="nav" title="Deslizá para volver" style="position:absolute;left:0;top:{{ m.edge }};bottom:0;width:16px;touch-action:none;"></div>
         </div>
       </sc-if>
 
-      <div style="position:absolute;left:0;right:0;bottom:0;height:{{ m.tab }};background:rgba(250,248,244,.96);border-top:.5px solid rgba(60,50,40,.2);display:flex;align-items:flex-start;justify-content:space-around;padding:6px 6px 0;">
+      <div data-zone="tab-bar" style="position:absolute;left:0;right:0;bottom:0;height:{{ m.tab }};background:rgba(250,248,244,.96);border-top:.5px solid rgba(60,50,40,.2);display:flex;align-items:flex-start;justify-content:space-around;padding:6px 6px 0;">
         <button onClick="{{ toTab.hoy }}" style="background:none;width:68px;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:2px;color:{{ tabC.hoy }};font-size:10px;font-weight:600;"><i class="ph-fill ph-sun-horizon" style="font-size:26px;"></i>Hoy</button>
         <button onClick="{{ toTab.cal }}" style="background:none;width:68px;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:2px;color:{{ tabC.cal }};font-size:10px;font-weight:600;"><i class="ph-fill ph-calendar-blank" style="font-size:26px;"></i>Calendario</button>
-        <button onClick="{{ openPlus }}" aria-label="Agregar" style="width:52px;height:52px;margin-top:-4px;border-radius:50%;background:#B5482A;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px -4px rgba(181,72,42,.6);"><i class="ph ph-plus" style="font-size:26px;font-weight:700;"></i></button>
+        <button onClick="{{ openPlus }}" data-track="plus" aria-label="Agregar" style="width:52px;height:52px;margin-top:-4px;border-radius:50%;background:#B5482A;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px -4px rgba(181,72,42,.6);"><i class="ph ph-plus" style="font-size:26px;font-weight:700;"></i></button>
         <button onClick="{{ toTab.personas }}" style="background:none;width:68px;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:2px;color:{{ tabC.personas }};font-size:10px;font-weight:600;"><i class="ph-fill ph-users" style="font-size:26px;"></i>Personas</button>
         <button onClick="{{ toTab.asistente }}" style="background:none;width:68px;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:2px;color:{{ tabC.asistente }};font-size:10px;font-weight:600;"><i class="ph-fill ph-sparkle" style="font-size:26px;"></i>Asistente</button>
       </div>
@@ -1240,20 +1260,20 @@ input,textarea{font-family:inherit}
 </div></sc-if>
 
     <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
-      <div role="status" style="position:absolute;left:12px;right:12px;bottom:{{ toastBottom }};background:#2A2622;color:#fff;border-radius:14px;padding:6px 6px 6px 16px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;box-shadow:0 10px 24px -8px rgba(0,0,0,.4);animation:nidoUp .2s ease-out;z-index:30;">
+      <div role="status" data-zone="toast" style="position:absolute;left:12px;right:12px;bottom:{{ toastBottom }};background:#2A2622;color:#fff;border-radius:14px;padding:6px 6px 6px 16px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;box-shadow:0 10px 24px -8px rgba(0,0,0,.4);animation:nidoUp .2s ease-out;z-index:30;">
         <i class="ph-fill ph-check-circle" style="font-size:20px;color:#9BD8B4;"></i>
         <span style="flex:1;">{{ toastMsg }}</span>
-        <sc-if value="{{ toastUndo }}" hint-placeholder-val="{{ true }}"><button onClick="{{ undo }}" style="background:none;min-height:44px;padding:0 12px;color:#FFC4AE;font-size:15px;font-weight:700;">Deshacer</button></sc-if>
+        <sc-if value="{{ toastUndo }}" hint-placeholder-val="{{ true }}"><button onClick="{{ undo }}" data-track="deshacer" style="background:none;min-height:44px;padding:0 12px;color:#FFC4AE;font-size:15px;font-weight:700;">Deshacer</button></sc-if>
       </div>
     </sc-if>
 
     <sc-if value="{{ hasSheet }}" hint-placeholder-val="{{ false }}">
-      <div onClick="{{ closeSheet }}" style="position:absolute;inset:0;background:rgba(20,15,10,.36);animation:nidoFade .2s;z-index:40;"></div>
-      <div style="position:absolute;left:0;right:0;bottom:0;max-height:{{ m.sheet }};background:#F3F0EA;border-radius:18px 18px 0 0;display:flex;flex-direction:column;animation:nidoUp .25s ease-out;z-index:41;">
+      <div onClick="{{ closeSheet }}" data-track="sheet-overlay" style="position:absolute;inset:0;background:rgba(20,15,10,.36);animation:nidoFade .2s;z-index:40;"></div>
+      <div data-zone="sheet" style="position:absolute;left:0;right:0;bottom:0;max-height:{{ m.sheet }};background:#F3F0EA;border-radius:18px 18px 0 0;display:flex;flex-direction:column;animation:nidoUp .25s ease-out;z-index:41;">
         <div style="flex:none;padding:6px 0 0;display:flex;justify-content:center;"><div style="width:36px;height:5px;border-radius:3px;background:rgba(60,50,40,.25);"></div></div>
         <div style="flex:none;display:flex;align-items:center;padding:6px 8px 4px 20px;">
           <div style="flex:1;font-size:20px;font-weight:700;letter-spacing:-.01em;">{{ sheetTitle }}</div>
-          <button onClick="{{ closeSheet }}" aria-label="Cerrar" style="background:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;"><span style="width:30px;height:30px;border-radius:50%;background:rgba(60,50,40,.1);display:flex;align-items:center;justify-content:center;color:#6A655D;"><i class="ph ph-x" style="font-size:15px;font-weight:700;"></i></span></button>
+          <button onClick="{{ closeSheet }}" data-track="sheet-close" aria-label="Cerrar" style="background:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;"><span style="width:30px;height:30px;border-radius:50%;background:rgba(60,50,40,.1);display:flex;align-items:center;justify-content:center;color:#6A655D;"><i class="ph ph-x" style="font-size:15px;font-weight:700;"></i></span></button>
         </div>
         <div style="flex:1;overflow-y:auto;padding:4px 16px 44px;"><sc-if value="{{ sh.plus }}" hint-placeholder-val="{{ false }}">
   <div style="background:#fff;border-radius:14px;overflow:hidden;">
@@ -1421,11 +1441,46 @@ input,textarea{font-family:inherit}
   <div style="font-size:24px;line-height:1.3;padding:4px 4px 18px;text-wrap:pretty;">Les vamos a avisar a <b>Sofía</b> y a <b>Rosa</b> que necesitás ayuda.</div>
   <button onClick="{{ sx.yes }}" style="width:100%;min-height:72px;border-radius:18px;background:#B5482A;color:#fff;font-size:26px;font-weight:700;">Sí, avisar</button>
   <button onClick="{{ closeSheet }}" style="width:100%;min-height:64px;margin-top:12px;border-radius:18px;background:#E7E1D7;color:#1E1C19;font-size:24px;font-weight:600;">No, gracias</button>
+</sc-if>
+
+<sc-if value="{{ sh.sv }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;align-items:center;gap:8px;padding:0 4px 14px;"><span style="flex:none;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6A4BB0;background:#ECE6F8;padding:3px 7px;border-radius:6px;">Concepto</span><span style="font-size:15px;color:#6A655D;">{{ ia.sv.nombre }}</span></div>
+  <sc-if value="{{ ia.sv.step1 }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;gap:10px;">
+      <sc-for list="{{ ia.sv.opts }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.on }}" data-track="encuesta" data-id="{{ o.v }}" style="flex:1;min-height:64px;border-radius:14px;background:#fff;color:#1E1C19;font-size:18px;font-weight:600;">{{ o.l }}</button></sc-for>
+    </div>
+    <div style="font-size:13px;color:#6A655D;padding:10px 4px 0;">Es una sola pregunta y es anónima. Si no querés responder, cerrala.</div>
+  </sc-if>
+  <sc-if value="{{ ia.sv.step2 }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:#E3EFE7;color:#1F4D35;font-size:15px;font-weight:600;"><i class="ph-fill ph-check-circle" style="font-size:19px;"></i>Respondiste: {{ ia.sv.respLbl }}</div>
+    <div style="font-size:13px;font-weight:600;color:#6A655D;text-transform:uppercase;letter-spacing:.03em;padding:16px 16px 6px;">¿Por qué? (opcional)</div>
+    <textarea value="{{ ia.sv.txt }}" onChange="{{ ia.sv.onTxt }}" rows="3" placeholder="Contalo en pocas palabras. No pongas datos personales." style="width:100%;border:0;outline:0;border-radius:14px;background:#fff;padding:12px 16px;font-size:17px;line-height:1.35;color:#1E1C19;resize:none;"></textarea>
+    <button onClick="{{ ia.sv.enviar }}" data-track="encuesta-enviar" disabled="{{ ia.sv.noTxt }}" style="width:100%;min-height:52px;margin-top:16px;border-radius:14px;background:#B5482A;color:#fff;font-size:17px;font-weight:600;opacity:{{ ia.sv.op }};">Enviar</button>
+    <button onClick="{{ ia.sv.saltear }}" data-track="encuesta-saltear" style="width:100%;background:none;min-height:44px;margin-top:6px;color:#B5482A;font-size:16px;font-weight:600;">Saltear</button>
+  </sc-if>
+</sc-if>
+
+<sc-if value="{{ sh.rol }}" hint-placeholder-val="{{ false }}">
+  <div style="font-size:17px;font-weight:600;padding:0 4px 12px;">¿Cuál se parece más a vos?</div>
+  <div style="background:#fff;border-radius:14px;overflow:hidden;">
+    <sc-for list="{{ ia.rol.opts }}" as="r" hint-placeholder-count="4"><button onClick="{{ r.on }}" data-track="rol" data-id="{{ r.v }}" style="width:100%;background:none;text-align:left;display:flex;align-items:center;gap:12px;padding:0 12px 0 16px;min-height:56px;border-top:{{ r.bt }};font-size:17px;color:#1E1C19;"><i class="{{ r.ic }}" style="flex:none;font-size:22px;color:#B5482A;"></i><span style="flex:1;">{{ r.l }}</span><i class="ph ph-caret-right" style="font-size:16px;color:#A39D93;"></i></button></sc-for>
+  </div>
+  <button onClick="{{ ia.rol.saltear }}" data-track="rol-saltear" style="width:100%;background:none;min-height:44px;margin-top:8px;color:#B5482A;font-size:16px;font-weight:600;">Saltear</button>
+  <div style="font-size:13px;color:#6A655D;text-align:center;padding:2px 16px 0;">Es anónimo. Nos ayuda a entender lo que vemos.</div>
+</sc-if>
+
+<sc-if value="{{ sh.msi }}" hint-placeholder-val="{{ false }}">
+  <div style="font-size:17px;line-height:1.4;padding:0 4px 14px;text-wrap:pretty;">Te vamos a pedir que encuentres 4 cosas en la app, sin ayuda. No hay respuestas incorrectas: si no lo encontrás, tocá «No lo encuentro».</div>
+  <div style="display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:12px 16px;"><i class="ph ph-compass" style="flex:none;font-size:24px;color:#B5482A;"></i><span style="flex:1;font-size:15px;color:#6A655D;text-wrap:pretty;">La consigna aparece arriba. Usá la app como si fuera tuya.</span></div>
+  <sc-if value="{{ ia.msi.priv }}" hint-placeholder-val="{{ true }}"><div style="font-size:13px;line-height:1.5;color:#6A655D;padding:12px 4px 0;">Medimos de forma anónima cómo se usa este prototipo para mejorarlo. <button onClick="{{ ia.msi.salir }}" data-track="no-participar" style="background:none;padding:0;color:#B5482A;font-size:13px;font-weight:600;text-decoration:underline;">No quiero participar</button></div></sc-if>
+  <sc-if value="{{ ia.msi.off }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;line-height:1.5;color:#6A655D;padding:12px 4px 0;">En este navegador no medimos cómo usás el prototipo.</div></sc-if>
+  <button onClick="{{ ia.msi.empezar }}" data-track="mision-empezar" style="width:100%;min-height:52px;margin-top:16px;border-radius:14px;background:#B5482A;color:#fff;font-size:17px;font-weight:600;">Empezar</button>
+  <button onClick="{{ ia.msi.ahoraNo }}" data-track="mision-ahora-no" style="width:100%;background:none;min-height:44px;margin-top:6px;color:#B5482A;font-size:16px;font-weight:600;">Ahora no</button>
 </sc-if></div>
       </div>
     </sc-if>
 
-    <sc-if value="{{ lock }}" hint-placeholder-val="{{ false }}"><div data-screen-label="Pantalla bloqueada" style="position:absolute;inset:0;background:#3B4A4F;color:#fff;z-index:50;display:flex;flex-direction:column;padding:{{ m.lock }};">
+    <sc-if value="{{ lock }}" hint-placeholder-val="{{ false }}"><div data-screen-label="Pantalla bloqueada" data-zone="lock" style="position:absolute;inset:0;background:#3B4A4F;color:#fff;z-index:50;display:flex;flex-direction:column;padding:{{ m.lock }};">
   <div style="text-align:center;font-size:20px;font-weight:500;">jueves 12 de noviembre</div>
   <div style="text-align:center;font-size:92px;font-weight:600;letter-spacing:-.03em;line-height:1;">15:30</div>
   <div style="flex:1;"></div>
@@ -1532,9 +1587,13 @@ class Component extends DCLogic {
       else { const el = document.querySelector('[data-nido-chrome]'), ch = el ? el.offsetHeight : 52; this._ch = ch;
         this.setState({mobile:false, scale: Math.min(1, Math.max(.5, (h - ch - 46) / 868), (w - 16) / 414)}); } };
     window.addEventListener('resize', this._fit); this._fit();
+    this.ins('update');
   }
+  // Medición (analytics.js e insights.js). Si esos archivos no cargan, ev() e ins() no hacen nada.
+  ev(name, props) { try { if (window.NidoAnalytics) window.NidoAnalytics.track(name, props); } catch (_) {} }
+  ins(fn, arg) { const I = window.NidoInsights; if (!I || !I[fn]) return undefined; try { return I[fn](this, arg); } catch (e) { if (window.NIDO_ANALYTICS_CONFIG && window.NIDO_ANALYTICS_CONFIG.DEBUG) console.warn('[nido]', e); return undefined; } }
   // El control de la demo cambia de alto (pasos del recorrido, dos renglones en ventanas angostas): el teléfono se reajusta para no generar scroll.
-  componentDidUpdate() { const s = this.state; if (s.page !== 'app' || s.mobile) return; const el = document.querySelector('[data-nido-chrome]'); if (el && el.offsetHeight !== this._ch) this._fit(); }
+  componentDidUpdate() { this.ins('update'); const s = this.state; if (s.page !== 'app' || s.mobile) return; const el = document.querySelector('[data-nido-chrome]'); if (el && el.offsetHeight !== this._ch) this._fit(); }
   componentWillUnmount() { window.removeEventListener('resize', this._fit); clearTimeout(this._tt); }
 
   go(o) { const was = this.state.page; this.setState(Object.assign({page:'app',sheet:null,lock:false,stack:[],tab:'hoy',filt:'all'}, o)); if (was !== 'app') window.scrollTo(0, 0); }
@@ -1542,8 +1601,8 @@ class Component extends DCLogic {
   back = () => this.setState(st => ({stack: st.stack.slice(0, -1)}));
   top() { const k = this.state.stack; return k[k.length - 1] || {}; }
   sheet(k, x) { this.setState({sheet: Object.assign({k}, x || {})}); }
-  toast(msg, undo) { clearTimeout(this._tt); this.setState({toast:{msg, undo: undo || null}}); this._tt = setTimeout(() => this.setState({toast:null}), 6500); }
-  undo = () => { const t = this.state.toast; if (t && t.undo) this.setState(Object.assign({toast:null}, t.undo)); };
+  toast(msg, undo, ev) { clearTimeout(this._tt); this.setState({toast:{msg, undo: undo || null, ev: ev || null}}); this._tt = setTimeout(() => this.setState({toast:null}), 6500); }
+  undo = () => { const t = this.state.toast; if (t && t.undo) { this.setState(Object.assign({toast:null}, t.undo)); const e = t.ev || {accion:'otra'}; this.ev('deshacer', Object.assign({via:'toast'}, e)); if (e.accion === 'toma') this.ev('toma_deshecha', {act_id:e.act_id, via:'toast'}); } };
   snap() { const s = this.state; return {acts:s.acts, meds:s.meds, medOrder:s.medOrder, hist:s.hist, perms:s.perms, permLog:s.permLog, pastDocs:s.pastDocs || null}; }
 
   perm(pid, who, k) { const r = (this.state.perms[pid] || []).find(x => x.p === who && !x.pending); return !!(r && r[k]); }
@@ -1557,7 +1616,7 @@ class Component extends DCLogic {
   act(id) { return this.state.acts.find(a => a.id === id); }
   days(m) { return m.per ? Math.floor(m.stock / m.per) : null; }
 
-  complete(id, st, motivo) {
+  complete(id, st, motivo, via) {
     const s = this.state, a = this.act(id); if (!a) return;
     const undo = this.snap(); undo.stack = s.stack;
     const acts = s.acts.map(x => x.id === id ? Object.assign({}, x, {st: st || 'done'}) : x);
@@ -1568,19 +1627,25 @@ class Component extends DCLogic {
       else { meds = Object.assign({}, s.meds, {[a.med]: Object.assign({}, m, {stock: Math.max(0, m.stock - 1)})}); msg = 'Registrado · quedan ' + meds[a.med].stock; text = 'Tomada: ' + m.name; }
     }
     this.setState({acts, meds, hist: this.log(a.para, text, a.t, {aid:id}), stack: s.stack.filter(x => x.id !== id), sheet:null, drag:null});
-    this.toast(msg, undo);
+    const mot = {'Se sentía mal':'se_sentia_mal','No estaba en casa':'no_estaba','No quedaban':'no_quedaban','Otro':'otro'}[motivo];
+    if (a.t === 'toma') this.ev('toma_registrada', {act_id:id, med:a.med, resultado: st === 'omit' ? 'omitida' : 'tomada', motivo:mot, via: via || 'otro'});
+    else this.ev('actividad_completada', {act_id:id, tipo:a.t, via: via || 'otro'});
+    if (via === 'swipe' || via === 'boton' || via === 'detalle') this.ev('card_action', {accion: st === 'omit' ? 'omitir' : 'completar', via, act_id:id, tipo:a.t});
+    this.toast(msg, undo, {accion: a.t === 'toma' ? 'toma' : 'actividad', act_id:id});
   }
   snooze(id, min) {
     const a = this.act(id), undo = this.snap();
     const [hh, mm] = a.h.split(':').map(Number), t = hh * 60 + mm + min;
     const h = String(Math.floor(t / 60) % 24).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
     this.setState({acts: this.state.acts.map(x => x.id === id ? Object.assign({}, x, {h, snz:a.snz || a.h}) : x), sheet:null});
-    this.toast('Pospuesta ' + (min === 60 ? '1 h' : min + ' min') + ' · el aviso se movió solo', undo);
+    this.ev('posponer', {act_id:id, tipo:a.t, minutos:min});
+    this.toast('Pospuesta ' + (min === 60 ? '1 h' : min + ' min') + ' · el aviso se movió solo', undo, {accion:'posponer', act_id:id});
   }
   open(a) { if (Date.now() - (this._sw2 || 0) < 350) return; this.push('act', {id:a.id}); }
   swipe(a) {
     const end = () => { const w = this._sw; this._sw = null; const d = this.state.drag; if (!w || !d) return; this._sw2 = Date.now();
-      if (d.dx > 90) this.complete(a.id); else { this.setState({drag:null}); if (d.dx < -90) this.sheet('mas', {id:a.id}); } };
+      this.ev('card_swipe', {act_id:a.id, tipo:a.t, direccion: d.dx > 0 ? 'derecha' : 'izquierda', resultado: d.dx > 90 ? 'completar' : d.dx < -90 ? 'posponer_o_no_puedo' : 'cancelado', dx:Math.round(d.dx)});
+      if (d.dx > 90) this.complete(a.id, null, null, 'swipe'); else { this.setState({drag:null}); if (d.dx < -90) { this.ev('card_action', {accion:'menu_posponer', via:'swipe', act_id:a.id, tipo:a.t}); this.sheet('mas', {id:a.id, via:'swipe'}); } } };
     return {
       down: e => { this._sw = {id:a.id, x:e.clientX}; },
       move: e => { const w = this._sw; if (!w || w.id !== a.id) return; const dx = e.clientX - w.x; if (Math.abs(dx) > 10) this.setState({drag:{id:a.id, dx: Math.max(-150, Math.min(150, dx))}}); },
@@ -1606,7 +1671,7 @@ class Component extends DCLogic {
       by:this.whoLine(a), status: st ? st.t : '', stIc: st ? st.ic : '', hasStatus:!!st,
       cta: prep ? (canPrep ? 'Ver preparación' : 'Ver detalle') : T.cta, hasCta: !!big || (canPrep && a.d === 12),
       ctaBg: strong ? '#B5482A' : '#F7E6DE', ctaFg: strong ? '#fff' : '#9A3A1E',
-      onOpen: () => this.open(a), onCta: e => { e.stopPropagation(); prep ? this.open(a) : this.complete(a.id); },
+      onOpen: () => this.open(a), onCta: e => { e.stopPropagation(); prep ? this.open(a) : this.complete(a.id, null, null, 'boton'); },
       down:sw.down, move:sw.move, end:sw.end, tx:'translateX(' + dx + 'px)', trans: dx ? 'none' : 'transform .2s',
       swR: dx > 0, swL: dx < 0, swLbl: a.t === 'toma' ? 'Tomada' : 'Hecho'};
   }
@@ -1639,7 +1704,8 @@ class Component extends DCLogic {
       sheetTitle: s.sheet ? ({plus:'Agregar', mas:'Posponer o avisar', np: s.sheet.step === 2 ? '¿Qué hacemos?' : 'No puedo', omit:'Omitir toma', resumen:'Resumen de medicación', adj:'Adjuntar desde documentos', addp:'Agregar persona', nota:'Nota de cuidado', day:s.sheet.title, ayuda:'Necesito ayuda', paste:'Pegar mensaje del turno', files:'Subir desde archivos'})[s.sheet.k] || '' : '',
       openPlus: () => this.sheet('plus'), lock:s.lock, clock: s.lock ? '15:30' : '8:05', sbColor: s.lock ? '#fff' : '#1E1C19',
       hasHint: !!s.hint, hint: s.hint || {}, hintOff: () => this.setState({hint:null}),
-      toIntro: () => { this.setState({page:'intro', hint:null}); window.scrollTo(0, 0); }, reset: () => { this.setState(Object.assign({prep:null, r2:null, docs:null, notas:null, chats:null, pastDocs:null, consMode:null, help:false, aq:'', farm:null, tras:null, wa:null, nv:null, cal:null, qv:'', simple:null, df:null, vals:null}, this.seed(), {page:'app', scale:s.scale, mobile:s.mobile, vh:s.vh})); },
+      // Antes de volver a la portada, insights.js puede mostrar la encuesta del concepto; cerrarla sigue el camino.
+      toIntro: () => { const leave = () => { this.setState({page:'intro', hint:null}); window.scrollTo(0, 0); }; if (!this.ins('antesDeSalir', leave)) leave(); }, reset: () => { this.setState(Object.assign({prep:null, r2:null, docs:null, notas:null, chats:null, pastDocs:null, consMode:null, help:false, aq:'', farm:null, tras:null, wa:null, nv:null, cal:null, qv:'', simple:null, df:null, vals:null}, this.seed(), {page:'app', scale:s.scale, mobile:s.mobile, vh:s.vh})); },
       vw: prof.map(([k]) => ({n:P[k].n, c:P[k].c, ini:P[k].n[0], on:setV(k), bg: s.viewer === k ? '#1E1C19' : 'transparent', fg: s.viewer === k ? '#fff' : '#1E1C19', ring: s.viewer === k ? '#1E1C19' : 'transparent'})),
       profiles: prof.map(([k, desc]) => ({n:P[k].n, c:P[k].c, ini:P[k].n[0], desc, on:setV(k)})),
       go:{r1: () => this.go({hint:null})},
@@ -1650,12 +1716,13 @@ class Component extends DCLogic {
         tour('R4','Permisos y representante','Personas → Antonio → Quién ve su información. Cambiá un permiso de Rosa y después tocá «Rosa» en «ver como».',{tab:'personas',stack:[{s:'persona',pid:'antonio'},{s:'perms',pid:'antonio'}]}),
         tour('R5','Preparar una consulta','Consulta de Antonio · Hoy 10:30 → en «Antes de ir» falta un estudio: adjuntalo → compartí el resumen de medicación.',{stack:[{s:'act',id:'a2'}]})
       ],
-      concepts:[
+      // El orden de los conceptos se sortea en cada sesión (insights.js) para separar el interés real del sesgo de posición.
+      concepts:(cs => this.ins('ordenConceptos', cs) || cs)([
         tour('C1','Pedir a la farmacia','Editá la lista de reposición y enviala a una farmacia ficticia.',{tab:'personas',stack:[{s:'persona',pid:'antonio'},{s:'meds'},{s:'farm'}]}),
         tour('C2','Traslado con acompañante','Alguien lleva a Antonio, espera con él y lo trae de vuelta.',{stack:[{s:'act',id:'a2'},{s:'tras',id:'a2'}]}),
         tour('C3','Nido por WhatsApp','Rosa confirma una toma respondiendo un mensaje.',{tab:'personas',stack:[{s:'persona',pid:'antonio'},{s:'wa'}]}),
         tour('C4','Valores en el tiempo','La presión registrada de Antonio, con la fuente de cada punto.',{tab:'personas',stack:[{s:'persona',pid:'antonio'},{s:'vals',pid:'antonio'}]})
-      ]
+      ])
     };
   }
   notices(pid) {
@@ -1714,7 +1781,7 @@ class Component extends DCLogic {
     const isC = a.t === 'consulta', showPrep = isC && this.sees(a.para, 'salud'), hasMeds = a.para === 'antonio' && this.sees('antonio', 'med');
     const who = a.by === s.viewer ? 'Vos' : P[a.by].n;
     const avis = {toma:'A la hora · se repite a los 15 y 30 min', consulta:'1 día antes · 2 horas antes', estudio:'1 día antes · 2 horas antes', gestion:'El mismo día, a la mañana', cuidado:'30 minutos antes', vacuna:'1 día antes'}[a.t];
-    const addQ = () => { const t = (s.qv || '').trim(); if (!t) return; this.setPrep(a.id, {q: pr.q.concat([t])}); this.setState({qv:''}); };
+    const addQ = () => { const t = (s.qv || '').trim(); if (!t) return; this.setPrep(a.id, {q: pr.q.concat([t])}); this.setState({qv:''}); this.ev('pregunta_medico_agregada', {act_id:a.id, desde:'consulta'}); };
     const miss = pr.est.filter(e => !e.doc), stK = (this.status(a) || {}).k;
     if (stK === 'est') c.hasStatus = false; // en el detalle se dice con nombre y apellido, bajo «Antes de ir»
     return {act: Object.assign(c, {
@@ -1733,7 +1800,7 @@ class Component extends DCLogic {
       qv: s.qv || '', onQv: e => this.setState({qv:e.target.value}), onQk: e => { if (e.key === 'Enter') addQ(); }, addQ,
       aut: this.swv(pr.aut), onAut: () => this.setPrep(a.id, {aut:!pr.aut}),
       tras: pr.tras || (a.para === 'antonio' ? 'En auto · salir 10:00' : 'En auto'), acomp: pr.acomp || who,
-      onDone: () => this.complete(a.id), onOmit: () => this.sheet('omit', {id:a.id, motivo:''}), onMas: () => this.sheet('mas', {id:a.id}), onNp: () => this.sheet('np', {id:a.id, step:1, motivo:'', modo:null, who:null}),
+      onDone: () => this.complete(a.id, null, null, 'detalle'), onOmit: () => this.sheet('omit', {id:a.id, motivo:''}), onMas: () => this.sheet('mas', {id:a.id, via:'detalle'}), onNp: () => this.sheet('np', {id:a.id, step:1, motivo:'', modo:null, who:null, origen:'detalle'}),
       onResumen: () => this.sheet('resumen'), onTras: () => this.push('tras', {id:a.id}), onCargar: () => this.startR2(a.para, a.id)
     })};
   }
@@ -1764,11 +1831,14 @@ class Component extends DCLogic {
       msg = 'Gestión creada para hoy'; text = me + ' avisó «No puedo» (' + sh.motivo + ') y creó la gestión: ' + g.title;
     }
     this.setState({acts, hist:this.log(a.para, text, 'gestion'), sheet:null});
-    this.toast(msg, undo);
+    this.ev('no_puedo', {act_id:a.id, tipo:a.t, modo: sh.modo === 'ask' ? 'pedir' : 'reprogramar', a_quien: sh.modo === 'ask' ? sh.who : undefined, origen: sh.origen || 'detalle',
+      motivo: {'Se me superpone con otra cosa':'superpone','Estoy lejos':'lejos','No me siento bien':'no_me_siento_bien'}[sh.motivo] || 'otro'});
+    this.toast(msg, undo, {accion:'no_puedo', act_id:a.id});
   }
   askReply(id, ok) {
     const s = this.state, P = this.P, a = this.act(id); if (!a || !a.ask) return;
     const undo = this.snap(), who = a.ask;
+    this.ev('pedido_respuesta_simulada', {act_id:id, acepto:!!ok});
     if (ok) {
       this.setState({acts: s.acts.map(x => x.id === id ? Object.assign({}, x, {by:who, ask:null, askBy:null}) : x), hist:[{para:a.para, text:P[who].n + ' aceptó: ' + a.title, by:who, at:'08:06', day:'Hoy · jueves 12 nov', k:'gestion'}].concat(s.hist)});
       this.toast(P[who].n + ' aceptó · ya no te toca a vos', undo);
@@ -1794,30 +1864,30 @@ class Component extends DCLogic {
     }
     if (sh.k === 'mas' && a) {
       sx.canSnooze = !!a.h; sx.snz = [[10,'10 min'],[30,'30 min'],[60,'1 h']].map(([m, l]) => ({l, on: () => this.snooze(a.id, m)}));
-      sx.onNp = () => this.sheet('np', {id:a.id, step:1, motivo:'', modo:null, who:null});
+      sx.onNp = () => this.sheet('np', {id:a.id, step:1, motivo:'', modo:null, who:null, origen: sh.via === 'swipe' ? 'swipe' : 'posponer'});
     }
     if (sh.k === 'np' && a) {
       const ms = ['Se me superpone con otra cosa','Estoy lejos','No me siento bien'], cs = this.cands(a), other = ms.indexOf(sh.motivo) < 0 ? sh.motivo : '';
       Object.assign(sx, {step1: sh.step === 1, step2: sh.step === 2, motivo: sh.motivo,
         motivos: ms.map(l => ({l, on: () => upd({motivo:l, step:2})})), otro:other, onOtro: e => upd({motivo:e.target.value}),
         hasOtro: !!other.trim(), next: () => upd({step:2}), onOtroK: e => { if (e.key === 'Enter' && other.trim()) upd({step:2}); }, prev: () => upd({step:1}),
-        cands: cs.map(k => ({n:P[k].n, rol:P[k].rol, c:P[k].c, ini:P[k].n[0], on: () => this.confirmNp(a, {modo:'ask', who:k, motivo:sh.motivo})})), noCands: !cs.length,
-        canRepro: a.t !== 'toma', reproT: this.reproTitle(a), pickRepro: () => this.confirmNp(a, {modo:'repro', motivo:sh.motivo})});
+        cands: cs.map(k => ({n:P[k].n, rol:P[k].rol, c:P[k].c, ini:P[k].n[0], on: () => this.confirmNp(a, {modo:'ask', who:k, motivo:sh.motivo, origen:sh.origen})})), noCands: !cs.length,
+        canRepro: a.t !== 'toma', reproT: this.reproTitle(a), pickRepro: () => this.confirmNp(a, {modo:'repro', motivo:sh.motivo, origen:sh.origen})});
     }
     if (sh.k === 'omit' && a) {
       sx.motivos = ['Se sentía mal','No estaba en casa','No quedaban','Otro'].map(l => ({l, bg: sh.motivo === l ? '#1E1C19' : '#fff', fg: sh.motivo === l ? '#fff' : '#1E1C19', on: () => upd({motivo: sh.motivo === l ? '' : l})}));
-      sx.confirm = () => this.complete(a.id, 'omit', sh.motivo);
+      sx.confirm = () => this.complete(a.id, 'omit', sh.motivo, 'detalle');
     }
     if (sh.k === 'adj' && a) {
       const pr = this.getPrep(a.id);
       sx.title = pr.est[sh.i].n;
       const used = pr.est.map(e => e.doc).filter(Boolean), want = pr.est[sh.i].n.toLowerCase(), hit = d => d.t.toLowerCase() === want ? 1 : 0;
-      sx.docs = this.docs().filter(d => d.para === a.para && d.tipo === 'Resultados' && used.indexOf(d.id) < 0).sort((x, y) => hit(y) - hit(x)).map((d, i) => ({t:d.t, sub:(hit(d) ? 'Sugerido · ' : '') + d.f, bt: i ? sep : 'none', on: () => { this.setPrep(a.id, {est: pr.est.map((e, j) => j === sh.i ? Object.assign({}, e, {doc:d.id}) : e)}); this.setState({sheet:null}); this.toast('Adjuntado: ' + d.t); }}));
+      sx.docs = this.docs().filter(d => d.para === a.para && d.tipo === 'Resultados' && used.indexOf(d.id) < 0).sort((x, y) => hit(y) - hit(x)).map((d, i) => ({t:d.t, sub:(hit(d) ? 'Sugerido · ' : '') + d.f, bt: i ? sep : 'none', on: () => { this.setPrep(a.id, {est: pr.est.map((e, j) => j === sh.i ? Object.assign({}, e, {doc:d.id}) : e)}); this.setState({sheet:null}); this.ev('adjunto_agregado', {act_id:a.id, doc_id:d.id, sugerido: hit(d) === 1}); this.toast('Adjuntado: ' + d.t); }}));
       sx.noDocs = !sx.docs.length;
     }
     if (sh.k === 'resumen') {
       sx.plan = s.medOrder.map(k => ({name:s.meds[k].name, sub:s.meds[k].dose + ' · ' + s.meds[k].sched}));
-      sx.share = () => { this.setState({sheet:null}); this.toast('Resumen compartido (simulado)'); };
+      sx.share = () => { const desde = this.top().s === 'act' ? 'consulta' : 'medicacion'; this.setState({sheet:null}); this.ev('resumen_compartido', {desde}); this.toast('Resumen compartido (simulado)'); };
     }
     return Object.assign({sx}, this.vSheets2 ? this.vSheets2(sh, sx, upd) : {});
   }
@@ -1833,7 +1903,8 @@ class Component extends DCLogic {
     const docs = [{id:'d' + n, t:'Indicación: ' + r.med, tipo:'Indicaciones y recetas', para:r.para, f:'12 nov 2026', link:'Plan de ' + r.med}].concat(s.docs || this.docs0);
     const pd = s.pastDocs || {}, pastDocs = r.from ? Object.assign({}, pd, {[r.from]:(pd[r.from] || []).concat(['d' + n])}) : (s.pastDocs || null);
     this.setState({pastDocs, meds, medOrder:s.medOrder.concat([id]), acts:s.acts.concat(add), docs, hist:this.log(r.para, 'Plan creado desde una indicación: ' + r.med, 'doc'), tab:'personas', stack:[{s:'persona', pid:r.para}, {s:'meds', pid:r.para}], r2:null});
-    this.toast('Plan creado · ' + (add.length + 1) + ' ítems', undo);
+    this.ev('plan_creado', {para:r.para, items:add.length + 1, tomas:!!r.pT, compra:!!r.pC, receta:!!(r.pR && r.receta), a_mano:!!r.manual, desde_consulta:!!r.from, sin_fecha_fin:!!r.sinFin, datos_editados: !r.manual && r.med !== 'Omeprazol 20 mg'});
+    this.toast('Plan creado · ' + (add.length + 1) + ' ítems', undo, {accion:'plan'});
   }
   vR2() {
     const s = this.state, r = s.r2, P = this.P;
@@ -1864,10 +1935,10 @@ class Component extends DCLogic {
   vMeds() {
     const s = this.state, P = this.P, top = this.top(), pid = top.pid || 'antonio', p = P[pid], sep = '.5px solid rgba(60,50,40,.14)';
     const keys = s.medOrder.filter(k => (s.meds[k].para || 'antonio') === pid);
-    const adj = (k, n) => () => this.setState({meds:Object.assign({}, s.meds, {[k]:Object.assign({}, s.meds[k], {stock:Math.max(0, s.meds[k].stock + n)})})});
+    const adj = (k, n) => () => { this.setState({meds:Object.assign({}, s.meds, {[k]:Object.assign({}, s.meds[k], {stock:Math.max(0, s.meds[k].stock + n)})})}); this.ev('stock_ajustado', {med:k, delta:n}); };
     const list = keys.map(k => { const m = s.meds[k], d = this.days(m), low = d !== null && d <= s.repDays;
       return {name:m.name, sub:m.dose + ' · ' + m.sched, stock:m.stock, unit:m.unit, minus:adj(k, -1), plus:adj(k, 1), hasDays: d !== null, days: d === 0 ? 'Sin stock' : 'Faltan ~' + d + ' días', dBg: low ? '#FBF1DC' : '#F3F0EA', dFg: low ? '#7A4A00' : '#6A655D', dIc: low ? 'ph ph-warning' : 'ph ph-calendar-check',
-        prn:!!m.prn, reg: () => { const undo = this.snap(); this.setState({meds:Object.assign({}, s.meds, {[k]:Object.assign({}, m, {stock:Math.max(0, m.stock - 1)})}), hist:this.log(pid, 'Tomada (si hace falta): ' + m.name, 'toma')}); this.toast('Registrado · quedan ' + Math.max(0, m.stock - 1), undo); },
+        prn:!!m.prn, reg: () => { const undo = this.snap(); this.setState({meds:Object.assign({}, s.meds, {[k]:Object.assign({}, m, {stock:Math.max(0, m.stock - 1)})}), hist:this.log(pid, 'Tomada (si hace falta): ' + m.name, 'toma')}); this.ev('toma_registrada', {med:k, resultado:'tomada', via:'medicacion_si_hace_falta'}); this.toast('Registrado · quedan ' + Math.max(0, m.stock - 1), undo, {accion:'toma_si_hace_falta'}); },
         vence:m.vence.replace(/^Vence/, 'vence'), receta:m.receta, rFg: m.recWarn ? '#7A4A00' : '#6A655D', rW: m.recWarn ? 600 : 400}; });
     const f = s.farm || {items:{}, sent:false};
     const fi = keys.map((k, i) => { const m = s.meds[k], d = this.days(m), def = d !== null && d <= s.repDays ? 1 : 0, q = f.items[k] === undefined ? def : f.items[k];
@@ -1875,8 +1946,8 @@ class Component extends DCLogic {
       return {name:m.name, sub: d === null ? 'Sin horario · quedan ' + m.stock : 'Quedan ~' + d + ' días', on: q > 0, q, qty: q + (q === 1 ? ' caja' : ' cajas'), ic: q > 0 ? 'ph-fill ph-check-circle' : 'ph ph-circle', col: q > 0 ? '#B5482A' : '#6A655D', bt: i ? sep : 'none', tog:setQ(q > 0 ? 0 : 1), minus:setQ(q - 1), plus:setQ(q + 1)}; });
     const tot = fi.filter(x => x.on);
     return {
-      md:{title:'Medicación', c:p.c, ini:p.n[0], list, empty:!list.length, hasList: list.length > 0, rep:s.repDays, repMinus: () => this.setState({repDays:Math.max(1, s.repDays - 1)}), repPlus: () => this.setState({repDays:Math.min(30, s.repDays + 1)}), toFarm: () => { this.setState({farm:Object.assign({}, f, {sent:false})}); this.push('farm', {pid}); }, resumen: () => this.sheet('resumen')},
-      fa:{editing:!f.sent, sent:!!f.sent, items:fi, none:!tot.length, sendOp: tot.length ? 1 : .4, send: () => this.setState({farm:Object.assign({}, f, {sent:true})}), summary: tot.map(x => x.name + ' × ' + x.q).join(', ')}
+      md:{title:'Medicación', c:p.c, ini:p.n[0], list, empty:!list.length, hasList: list.length > 0, rep:s.repDays, repMinus: () => { this.setState({repDays:Math.max(1, s.repDays - 1)}); this.ev('aviso_reposicion_cambiado', {dias:Math.max(1, s.repDays - 1)}); }, repPlus: () => { this.setState({repDays:Math.min(30, s.repDays + 1)}); this.ev('aviso_reposicion_cambiado', {dias:Math.min(30, s.repDays + 1)}); }, toFarm: () => { this.setState({farm:Object.assign({}, f, {sent:false})}); this.push('farm', {pid}); }, resumen: () => this.sheet('resumen')},
+      fa:{editing:!f.sent, sent:!!f.sent, items:fi, none:!tot.length, sendOp: tot.length ? 1 : .4, send: () => { this.setState({farm:Object.assign({}, f, {sent:true})}); this.ev('pedido_enviado', {medicamentos:tot.length, cajas:tot.reduce((n, x) => n + x.q, 0), lista_editada: Object.keys(f.items).length > 0}); }, summary: tot.map(x => x.name + ' × ' + x.q).join(', ')}
     };
   }
   isRepOf(pid) { const v = this.state.viewer; return v !== pid && (this.state.perms[pid] || []).some(x => x.p === v && x.rep); }
@@ -1887,6 +1958,7 @@ class Component extends DCLogic {
     const actor = s.viewer === pid ? P[pid].n : P[s.viewer].n + ' (en nombre de ' + P[pid].n + ')';
     this.setState({perms:Object.assign({}, s.perms, {[pid]: s.perms[pid].map(x => x.p === who ? Object.assign({}, x, {[k]:val}) : x)}),
       permLog:[{pid, text:actor + (val ? ' activó «' : ' desactivó «') + label + '» para ' + P[who].n, when:'Hoy · 08:05'}].concat(s.permLog)});
+    this.ev('permiso_cambiado', {accion:'cambiar', de:pid, para:who, permiso:k, valor:val, en_nombre_de: s.viewer !== pid});
   }
   vPersona() {
     const s = this.state, P = this.P, v = s.viewer, top = this.top(), sep = '.5px solid rgba(60,50,40,.14)', bt = (x, i) => Object.assign(x, {bt: i ? sep : 'none'});
@@ -1922,16 +1994,16 @@ class Component extends DCLogic {
       const list = s.perms[pid] || [], canEdit = own ? pid !== 'lucia' : rep, minor = pid === 'lucia' || pid === 'mateo';
       const L = [['agenda','Ver agenda','Cuándo, dónde y con quién','Agenda'],['salud','Ver información de salud','Indicaciones, estudios, documentos y medicación','Salud'],['med','Registrar y administrar medicación','Marcar tomas y ajustar el stock','Medicación']];
       const av = (s.avisos || {})[pid] || {};
-      const setAv = (who, k) => () => { const cur = Object.assign({tomas:true, consultas:true, venc:true}, av[who]); this.setState({avisos:Object.assign({}, s.avisos, {[pid]:Object.assign({}, av, {[who]:Object.assign(cur, {[k]:!cur[k]})})})}); };
+      const setAv = (who, k) => () => { const cur = Object.assign({tomas:true, consultas:true, venc:true}, av[who]); this.setState({avisos:Object.assign({}, s.avisos, {[pid]:Object.assign({}, av, {[who]:Object.assign(cur, {[k]:!cur[k]})})})}); this.ev('aviso_cambiado', {de:pid, para:who, tipo:k, valor:cur[k]}); };
       out.pm = {
         title: own ? 'Quién ve mi información' : 'Quién ve la información de ' + p.n, isRep:rep && !minor,
         repNote:'Sos representante de ' + p.n + ': actuás en su nombre y cada cambio queda registrado con tu nombre y la hora.',
         empty:!list.length, canEdit, ro:!canEdit,
         list: list.map(r => ({n:P[r.p].n, c:P[r.p].c, ini:P[r.p].n[0], sub: r.rep ? (minor ? 'Responsable de ' + p.n : 'Representante de ' + p.n) : P[r.p].rol, pending:!!r.pending,
-          accept: () => this.setState({perms:Object.assign({}, s.perms, {[pid]:list.map(x => x.p === r.p ? Object.assign({}, x, {pending:false}) : x)}), permLog:[{pid, text:P[r.p].n + ' aceptó la invitación', when:'Hoy · 08:05'}].concat(s.permLog)}),
+          accept: () => { this.setState({perms:Object.assign({}, s.perms, {[pid]:list.map(x => x.p === r.p ? Object.assign({}, x, {pending:false}) : x)}), permLog:[{pid, text:P[r.p].n + ' aceptó la invitación', when:'Hoy · 08:05'}].concat(s.permLog)}); this.ev('permiso_cambiado', {accion:'invitacion_aceptada_simulada', de:pid, para:r.p}); },
           isRep:!!r.rep, levels: L.map(([k, t, d, sh2]) => ({t, d, s:sh2, sw:this.swv(r[k]), dis:!canEdit, op: canEdit ? 1 : .55, on: () => this.setPerm(pid, r.p, k, t)})),
           get rows() { return this.isRep ? [] : this.levels; },
-          canRemove: canEdit && !r.rep, remove: () => { const undo = this.snap(); this.setState({perms:Object.assign({}, s.perms, {[pid]:list.filter(x => x.p !== r.p)}), permLog:[{pid, text:P[v].n + (own ? '' : ' (en nombre de ' + p.n + ')') + ' le quitó el acceso a ' + P[r.p].n, when:'Hoy · 08:05'}].concat(s.permLog)}); this.toast('Acceso quitado', undo); }})),
+          canRemove: canEdit && !r.rep, remove: () => { const undo = this.snap(); this.setState({perms:Object.assign({}, s.perms, {[pid]:list.filter(x => x.p !== r.p)}), permLog:[{pid, text:P[v].n + (own ? '' : ' (en nombre de ' + p.n + ')') + ' le quitó el acceso a ' + P[r.p].n, when:'Hoy · 08:05'}].concat(s.permLog)}); this.ev('permiso_cambiado', {accion:'quitar', de:pid, para:r.p, en_nombre_de: v !== pid}); this.toast('Acceso quitado', undo, {accion:'acceso_quitado'}); }})),
         add: () => this.sheet('addp', {pid, who:null, agenda:true, salud:false, med:false}),
         hasAvisos: list.some(x => !x.pending), avTitle:'Quién recibe los avisos de ' + p.n,
         avisos: list.filter(x => !x.pending).map((r, i) => { const cur = Object.assign({tomas:true, consultas:true, venc:true}, av[r.p]);
@@ -1961,7 +2033,7 @@ class Component extends DCLogic {
       if (d) { const own = d.para === v, rep = this.isRepOf(d.para);
         out.dd = {t:d.t, priv:!!d.priv, rows:this.rows([['Tipo', d.tipo], ['Para', P[d.para].n], ['Fecha', d.f], ['Lo subió', d.para === 'lucia' || d.para === 'mateo' || d.para === 'antonio' ? 'Sofía' : P[d.para].n]]),
           link: d.link || 'Sin tareas vinculadas', linkFg: d.link ? '#1E1C19' : '#6A655D', canPriv: own || rep, privT: own ? 'Solo yo' : 'Solo ' + P[d.para].n + ' y vos', sw:this.swv(d.priv),
-          togPriv: () => this.setState({docs:(s.docs || this.docs0).map(x => x.id === d.id ? Object.assign({}, x, {priv:!x.priv}) : x), hist:this.log(d.para, (d.priv ? 'Dejó de ser privado: ' : 'Marcado como privado: ') + d.t, 'doc')})}; }
+          togPriv: () => { this.setState({docs:(s.docs || this.docs0).map(x => x.id === d.id ? Object.assign({}, x, {priv:!x.priv}) : x), hist:this.log(d.para, (d.priv ? 'Dejó de ser privado: ' : 'Marcado como privado: ') + d.t, 'doc')}); this.ev('documento_privado_cambiado', {doc_id:d.id, privado:!d.priv}); }}; }
     }
     if (top.s === 'hist') {
       const pid = top.pid, hs = this.histFor(pid), groups = [];
@@ -1969,7 +2041,9 @@ class Component extends DCLogic {
         const a = h.aid ? this.act(h.aid) : null, can = !!(a && a.st !== 'pend');
         g.items.push({text:h.text, by:P[h.by].n, at:h.at, bt: g.items.length ? sep : 'none', canUndo:can, undo: () => {
           const meds = a.t === 'toma' && a.st === 'done' ? Object.assign({}, s.meds, {[a.med]:Object.assign({}, s.meds[a.med], {stock:s.meds[a.med].stock + 1})}) : s.meds;
-          this.setState({acts:s.acts.map(x => x.id === a.id ? Object.assign({}, x, {st:'pend'}) : x), meds, hist:s.hist.filter(x => x !== h)}); this.toast('Volvió a pendientes'); }}); });
+          this.setState({acts:s.acts.map(x => x.id === a.id ? Object.assign({}, x, {st:'pend'}) : x), meds, hist:s.hist.filter(x => x !== h)});
+          this.ev('deshacer', {accion: a.t === 'toma' ? 'toma' : 'actividad', act_id:a.id, via:'historial'}); if (a.t === 'toma') this.ev('toma_deshecha', {act_id:a.id, via:'historial'});
+          this.toast('Volvió a pendientes'); }}); });
       out.hs = {title:'Historial de ' + P[pid].n, groups, empty:!groups.length};
     }
     return out;
@@ -2016,21 +2090,21 @@ class Component extends DCLogic {
       out.vl = {title:d.title, sub:'De ' + P[top.pid].n + ' · tocá un punto para ver su fuente', unit:d.unit, legend:d.legend, first:pts[0][0], last:pts[n - 1][0],
         selF:pts[sel][0], selV:fmt(pts[sel]), selS:pts[sel][3],
         lineA: pts.map((p, i) => x(i) + ',' + y(p[1])).join(' '), lineB: two ? pts.map((p, i) => x(i) + ',' + y(p[2])).join(' ') : '',
-        pts: pts.map((p, i) => ({f:p[0], x:'calc(8px + (100% - 16px) * ' + (i / (n - 1)) + ')', ya:(10 + y(p[1])) + 'px', yb:(10 + y(two ? p[2] : p[1])) + 'px', bDisp: two ? 'block' : 'none', bg: i === sel ? 'rgba(181,72,42,.12)' : 'transparent', on: () => this.setState({vals:i})})),
+        pts: pts.map((p, i) => ({f:p[0], x:'calc(8px + (100% - 16px) * ' + (i / (n - 1)) + ')', ya:(10 + y(p[1])) + 'px', yb:(10 + y(two ? p[2] : p[1])) + 'px', bDisp: two ? 'block' : 'none', bg: i === sel ? 'rgba(181,72,42,.12)' : 'transparent', on: () => { this.setState({vals:i}); this.ev('valor_consultado', {persona_de:top.pid, indice:i, es_ultimo: i === n - 1}); }})),
         rows: pts.slice().reverse().map((p, i) => ({v:fmt(p) + ' ' + d.unit, s:p[3], f:p[0], bt: i ? sep : 'none'}))};
     }
     if (top.s === 'tras') {
       const a = this.act(top.id) || this.act('a2'), t = s.tras || {h:'09:45', notes:'Usa bastón. Llevar la carpeta azul con los estudios.', sent:false}, up = x => this.setState({tras:Object.assign({}, t, x)});
       out.tr = {editing:!t.sent, sent:!!t.sent, sub:'Para ' + P[a.para].n + ' · ' + a.title + ' · ' + this.when(a), notes:t.notes, onNotes: e => up({notes:e.target.value}),
         hs:['09:30','09:45','10:00'].map(h => ({l:h, bg: t.h === h ? '#1E1C19' : '#fff', fg: t.h === h ? '#fff' : '#1E1C19', on: () => up({h})})),
-        send: () => { up({sent:true}); this.setPrep(a.id, {acomp:'Solicitado (simulado) · ' + t.h}); }, summary:'Pasan a buscar a ' + P[a.para].n + ' a las ' + t.h + '.'};
+        send: () => { up({sent:true}); this.setPrep(a.id, {acomp:'Solicitado (simulado) · ' + t.h}); this.ev('acompanante_solicitado', {act_id:a.id, hora:t.h, notas_editadas: t.notes !== 'Usa bastón. Llevar la carpeta azul con los estudios.'}); }, summary:'Pasan a buscar a ' + P[a.para].n + ' a las ' + t.h + '.'};
     }
     if (top.s === 'wa') {
       const w = s.wa || 'ask', a1 = this.act('a1');
       out.wa = {ask: w === 'ask', answered: w !== 'ask', done: w === 'yes', reply: w === 'yes' ? 'Sí' : 'Todavía no',
         conf: w === 'yes' ? 'Listo, quedó registrada a las 08:05. Quedan ' + s.meds.los.stock + ' comprimidos.' : 'Dale. Te vuelvo a avisar en 15 minutos.',
-        no: () => this.setState({wa:'no'}), reset: () => this.setState({wa:'ask'}), toHist: () => this.push('hist', {pid:'antonio'}),
-        yes: () => { const x = {wa:'yes'};
+        no: () => { this.setState({wa:'no'}); this.ev('whatsapp_respuesta', {respuesta:'todavia_no'}); }, reset: () => { this.setState({wa:'ask'}); this.ev('whatsapp_reiniciado', {}); }, toHist: () => this.push('hist', {pid:'antonio'}),
+        yes: () => { const x = {wa:'yes'}; this.ev('whatsapp_respuesta', {respuesta:'si', registro_toma: !!(a1 && a1.st === 'pend')}); if (a1 && a1.st === 'pend') this.ev('toma_registrada', {act_id:'a1', med:'los', resultado:'tomada', via:'whatsapp'});
           if (a1 && a1.st === 'pend') { x.acts = s.acts.map(q => q.id === 'a1' ? Object.assign({}, q, {st:'done'}) : q); x.meds = Object.assign({}, s.meds, {los:Object.assign({}, s.meds.los, {stock:s.meds.los.stock - 1})}); x.hist = [{para:'antonio', text:'Tomada: Losartán 50 mg · por WhatsApp', by:'rosa', at:'08:05', day:'Hoy · jueves 12 nov', k:'toma', aid:'a1'}].concat(s.hist); }
           this.setState(x); }};
     }
@@ -2046,10 +2120,11 @@ class Component extends DCLogic {
         levels: L.map(([k, t, d]) => ({t, d, sw:this.swv(sh[k]), on: () => upd({[k]:!sh[k]})})), noPick:!sh.who, confOp: sh.who ? 1 : .4,
         send: () => { const undo = this.snap(), lv = L.filter(([k]) => sh[k]).map(x => x[1].toLowerCase()).join(', ') || 'sin niveles activos';
           this.setState({perms:Object.assign({}, s.perms, {[pid]:list.concat([{p:sh.who, agenda:sh.agenda, salud:sh.salud, med:sh.med, pending:true}])}), permLog:[{pid, text:P[v].n + (v === pid ? '' : ' (en nombre de ' + P[pid].n + ')') + ' invitó a ' + P[sh.who].n + ': ' + lv, when:'Hoy · 08:05'}].concat(s.permLog), sheet:null});
-          this.toast('Invitación enviada (simulada)', undo); }});
+          this.ev('permiso_cambiado', {accion:'invitar', de:pid, para:sh.who, agenda:!!sh.agenda, salud:!!sh.salud, med:!!sh.med, en_nombre_de: v !== pid});
+          this.toast('Invitación enviada (simulada)', undo, {accion:'invitacion'}); }});
     }
     if (sh.k === 'nota') Object.assign(sx, {que:sh.que, hizo:sh.hizo, onQue: e => upd({que:e.target.value}), onHizo: e => upd({hizo:e.target.value}), foto:this.swv(sh.foto), onFoto: () => upd({foto:!sh.foto}), noPick:!sh.que.trim(), confOp: sh.que.trim() ? 1 : .4,
-      save: () => { const prev = s.notas || null; this.setState({notas:[{when:'Hoy · 08:05', que:sh.que, hizo:sh.hizo || 'Sin acciones registradas.', by:v, foto:sh.foto}].concat(s.notas || this.notas0), hist:this.log('antonio', 'Nota de cuidado: ' + sh.que, 'cuidado'), sheet:null}); this.toast('Nota guardada', {notas:prev, hist:s.hist}); }});
+      save: () => { const prev = s.notas || null; this.setState({notas:[{when:'Hoy · 08:05', que:sh.que, hizo:sh.hizo || 'Sin acciones registradas.', by:v, foto:sh.foto}].concat(s.notas || this.notas0), hist:this.log('antonio', 'Nota de cuidado: ' + sh.que, 'cuidado'), sheet:null}); this.ev('nota_guardada', {foto:!!sh.foto, con_que_se_hizo:!!(sh.hizo || '').trim()}); this.toast('Nota guardada', {notas:prev, hist:s.hist}, {accion:'nota'}); }});
     return this.vSheets3 ? this.vSheets3(sh, sx, upd) : {};
   }
   dayItems(d) {
@@ -2100,17 +2175,21 @@ class Component extends DCLogic {
         tipoLbl:this.T[nv.t].l.toLowerCase(), avisos: ['A la hora','15 min antes','1 hora antes','2 horas antes','1 día antes'].map(l => { const on = av.indexOf(l) >= 0; return chip(l, on, () => upn({av: on ? av.filter(x => x !== l) : av.concat([l])}), {ic: on ? 'ph-fill ph-bell-ringing' : 'ph ph-bell-slash', bg: on ? '#1E1C19' : '#EFEAE1', fg: on ? '#fff' : '#6A655D'}); }),
         noTitle:!nv.title.trim(), op: nv.title.trim() ? 1 : .4,
         create: () => { const undo = this.snap(); undo.stack = s.stack; const a = {id:'n' + Date.now(), t:nv.t, para:nv.para, title:nv.title.trim(), d:nv.d, h: nv.nh ? '' : nv.h, due: nv.d === 12 ? 'Hoy' : nv.d === 13 ? 'Mañana' : 'Para el ' + this.dow(nv.d).toLowerCase() + ' ' + nv.d, by:nv.by, verb:'Lo hace', place:nv.place, st:'pend'};
-          this.setState({acts:s.acts.concat([a]), stack:s.stack.slice(0, -1), nv:null, hist:this.log(nv.para, 'Actividad creada: ' + a.title, 'gestion')}); this.toast('Actividad creada · ' + this.when(a), undo); }}
+          this.setState({acts:s.acts.concat([a]), stack:s.stack.slice(0, -1), nv:null, hist:this.log(nv.para, 'Actividad creada: ' + a.title, 'gestion')});
+          this.ev('actividad_creada', {tipo:nv.t, para:nv.para, desde_mensaje:!!nv.pasted, repetir:nv.rep, con_hora:!nv.nh, avisos:av.length, lo_hace_otro: nv.by !== v});
+          this.toast('Actividad creada · ' + this.when(a), undo, {accion:'actividad_creada'}); }}
     };
   }
   vAsis() {
     const s = this.state, P = this.P, v = s.viewer, chat = (s.chats || {})[v] || [], full = v === 'sofia';
-    const ask = text => { const t = text.toLowerCase(); let k = 'fb';
+    // sug: true si vino de una sugerencia. El texto libre se cuenta pero nunca se guarda.
+    const ask = (text, sug) => { const t = text.toLowerCase(); let k = 'fb';
       if (/signific|interpret|normal|bien|grave|mal/.test(t)) k = 'no'; else if (full && /radiograf/.test(t) && /d[óo]nde|[úu]ltima/.test(t)) k = 'rx'; else if (full && /martes|17/.test(t)) k = 'plan'; else if (/hoy/.test(t)) k = 'hoy';
-      this.setState({chats:Object.assign({}, s.chats, {[v]:chat.concat([{me:true, text}, {k}])}), aq:''}); };
+      this.setState({chats:Object.assign({}, s.chats, {[v]:chat.concat([{me:true, text}, {k}])}), aq:''});
+      this.ev('pregunta_asistente', sug ? {tipo:'sugerencia', texto:text, respuesta:k, n_pregunta: chat.length / 2 + 1} : {tipo:'libre', largo:text.length, respuesta:k, n_pregunta: chat.length / 2 + 1}); };
     const addAct = (key, title) => { const id = 'as_' + key, added = s.acts.some(a => a.id === id);
       return {hasBtn:true, added, btn: added ? 'Agregado' : 'Agregar a mi día', ic: added ? 'ph ph-check' : 'ph ph-plus', bg: added ? '#E3EFE7' : '#F7E6DE', fg: added ? '#1F6B43' : '#9A3A1E',
-        on: () => { const undo = this.snap(); this.setState({acts:s.acts.concat([{id, t:'gestion', para:'antonio', title, d:17, h:'', due:'Mar 17', by:'sofia', verb:'Lo hace', st:'pend', sens:true}])}); this.toast('Agregado al martes 17', undo); }}; };
+        on: () => { const undo = this.snap(); this.setState({acts:s.acts.concat([{id, t:'gestion', para:'antonio', title, d:17, h:'', due:'Mar 17', by:'sofia', verb:'Lo hace', st:'pend', sens:true}])}); this.ev('asistente_item_agregado', {item:key}); this.toast('Agregado al martes 17', undo, {accion:'asistente_agregado'}); }}; };
     const build = m => {
       if (m.me) return {me:true, bot:false, text:m.text};
       const b = {me:false, bot:true, items:[], hasSrc:false, srcGo:false, onSrc: () => {}};
@@ -2127,26 +2206,26 @@ class Component extends DCLogic {
       return b;
     };
     const sugs = (full ? ['¿Qué tengo que hacer el martes 17 cuando lleve a papá a la radiografía?', '¿Dónde está la última radiografía de papá?', '¿Qué significa el resultado?'] : []).concat(['¿Qué hay para hoy?']);
-    return {as:{msgs:chat.map(build), empty:!chat.length, hasMsgs: chat.length > 0, sugs:sugs.map((l, i) => ({l, bt: i ? '.5px solid rgba(60,50,40,.14)' : 'none', on: () => ask(l)})), q:s.aq || '', onQ: e => this.setState({aq:e.target.value}), onK: e => { if (e.key === 'Enter' && (s.aq || '').trim()) ask(s.aq.trim()); }, send: () => { if ((s.aq || '').trim()) ask(s.aq.trim()); }}};
+    return {as:{msgs:chat.map(build), empty:!chat.length, hasMsgs: chat.length > 0, sugs:sugs.map((l, i) => ({l, bt: i ? '.5px solid rgba(60,50,40,.14)' : 'none', on: () => ask(l, true)})), q:s.aq || '', onQ: e => this.setState({aq:e.target.value}), onK: e => { if (e.key === 'Enter' && (s.aq || '').trim()) ask(s.aq.trim()); }, send: () => { if ((s.aq || '').trim()) ask(s.aq.trim()); }}};
   }
   vSheets3(sh, sx, upd) {
     const s = this.state;
     if (sh.k === 'day') { const l = this.dayItems(sh.d); Object.assign(sx, {dayList:l, noDay:!l.length, newHere: () => { this.setState({nv:Object.assign(this.nvDefault(), {d:Math.max(12, sh.d)})}); this.push('nueva'); }}); }
     if (sh.k === 'paste') Object.assign(sx, {msg:sh.msg, onMsg: e => upd({msg:e.target.value, err:false}), noPick:!sh.msg.trim(), confOp: sh.msg.trim() ? 1 : .4, err:!!sh.err, manual: () => this.setState({sheet:null}),
-      read: () => { const p = this.parseTurno(sh.msg); if (!p) return upd({err:true}); this.setState({nv:Object.assign(this.nvDefault(), p, {pasted:true}), sheet:null}); }});
+      read: () => { const p = this.parseTurno(sh.msg); this.ev('turno_pegado', {leido:!!p, mensaje_editado: !/^MUTUALISTA \(ficticia\)/.test(sh.msg || '')}); if (!p) return upd({err:true}); this.setState({nv:Object.assign(this.nvDefault(), p, {pasted:true}), sheet:null}); }});
     if (sh.k === 'files') { const pick = x => () => this.setState({r2:Object.assign({}, s.r2, x), sheet:null});
       sx.files = [{t:'Indicación 12-11.jpg', sub:'Hoy 08:01 · foto nítida', ic:'ph ph-image', bt:'none', on:pick({shot:true, err:false})}, {t:'IMG_2231.jpg', sub:'Ayer 19:40 · salió movida (sirve para ver el error)', ic:'ph ph-image-broken', bt:'.5px solid rgba(60,50,40,.14)', on:pick({shot:false, err:true})}]; }
-    if (sh.k === 'ayuda') sx.yes = () => { this.setState({help:true, sheet:null, hist:this.log('antonio', 'Antonio pidió ayuda', 'cuidado')}); this.toast('Les avisamos a Sofía y a Rosa'); };
+    if (sh.k === 'ayuda') sx.yes = () => { this.setState({help:true, sheet:null, hist:this.log('antonio', 'Antonio pidió ayuda', 'cuidado')}); this.ev('ayuda_pedida', {}); this.toast('Les avisamos a Sofía y a Rosa'); };
     return {};
   }
   vSimple() {
     const s = this.state, P = this.P;
-    const lk = {ok: () => { this.setState({lock:false}); this.toast('Listo, quedó como visto'); }, done: () => { this.setState({lock:false}); this.complete('a3'); }, np: () => this.setState({lock:false, sheet:{k:'np', id:'a3', step:1, motivo:'', modo:null, who:null}}), open: () => this.setState({lock:false})};
+    const lk = {ok: () => { this.setState({lock:false}); this.ev('notificacion_respondida', {accion:'estoy_al_tanto'}); this.toast('Listo, quedó como visto'); }, done: () => { this.setState({lock:false}); this.ev('notificacion_respondida', {accion:'hecho'}); this.complete('a3', null, null, 'bloqueo'); }, np: () => { this.setState({lock:false, sheet:{k:'np', id:'a3', step:1, motivo:'', modo:null, who:null, origen:'bloqueo'}}); this.ev('notificacion_respondida', {accion:'no_puedo'}); }, open: () => { this.setState({lock:false}); this.ev('notificacion_respondida', {accion:'abrir'}); }};
     if (s.viewer !== 'antonio') return {lk, sp:{}};
     const sim = s.simple || {tab:'hoy', meds:false}, up = x => this.setState({simple:Object.assign({}, sim, x)});
     const sub = a => a.t === 'toma' ? (a.by === 'antonio' ? '' : 'Te la da ' + P[a.by].n) : a.t === 'consulta' || a.t === 'estudio' ? (a.by === 'antonio' ? '' : 'Te acompaña ' + P[a.by].n) : (a.by === 'antonio' ? '' : 'Se ocupa ' + P[a.by].n);
     const mine = s.acts.filter(a => a.para === 'antonio' && a.st === 'pend' && (a.t !== 'gestion' || a.by === 'antonio'));
-    const item = (a, cta) => ({time:a.h || a.due, ic:this.T[a.t].ic.replace('ph ph-', 'ph-fill ph-'), title:a.title, sub:sub(a), hasCta:cta, cta: a.t === 'toma' ? 'Tomada' : 'Hecho', on: () => this.complete(a.id)});
+    const item = (a, cta) => ({time:a.h || a.due, ic:this.T[a.t].ic.replace('ph ph-', 'ph-fill ph-'), title:a.title, sub:sub(a), hasCta:cta, cta: a.t === 'toma' ? 'Tomada' : 'Hecho', on: () => this.complete(a.id, null, null, 'vista_simple')});
     const hoy = mine.filter(a => a.d === 12).sort((a, b) => (a.h || '99').localeCompare(b.h || '99')).map(a => item(a, true));
     const man = mine.filter(a => a.d === 13).concat([{t:'toma', title:'Tomar Losartán 50 mg', h:'08:00', by:'rosa'}, {t:'toma', title:'Tomar Atorvastatina 20 mg', h:'21:00', by:'rosa'}]).sort((a, b) => (a.h || '99').localeCompare(b.h || '99')).map(a => item(a, false));
     const list = sim.tab === 'hoy' ? hoy : man;
@@ -2159,6 +2238,8 @@ class Component extends DCLogic {
   renderVals() {
     const out = {};
     ['vShell','vHoy','vAct','vR2','vMeds','vPersona','vCons','vDocs','vMisc','vCal','vAsis','vSheets','vSimple'].forEach(k => { if (this[k]) Object.assign(out, this[k]()); });
+    // Medición: línea de privacidad, encuesta, pregunta de rol y misiones (insights.js). Va al final para poder poner el título de sus hojas.
+    Object.assign(out, this.ins('vals') || {ia:{}});
     return out;
   }
 }

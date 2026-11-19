@@ -9,6 +9,8 @@
  *
  * La lógica vive en la clase Component (al final de index.html), que extiende DCLogic:
  *   state, setState(), renderVals() y los ciclos componentDidMount / componentDidUpdate / componentWillUnmount.
+ *
+ * Gancho de instrumentación genérico: ver instrument() más abajo (lo usa analytics.js para medir clics).
  */
 (function () {
   'use strict';
@@ -131,6 +133,21 @@
   }
   function truthy(v) { return !(v == null || v === false || v === 0 || v === '' || v === 'false'); }
 
+  // ---------- Instrumentación (opcional) ----------
+  // Si la página define window.__dcInstrument = { events: {onClick:true, ...}, before(evento, e), after(evento, e, token) },
+  // cada handler de esos eventos se envuelve: before() corre antes y after() después, sin cambiar lo que hace el handler.
+  // Si el gancho falla, se ignora: el prototipo tiene que funcionar igual.
+  function instrument(evName, fn) {
+    var ins = window.__dcInstrument;
+    if (!ins || !ins.events || !ins.events[evName]) return fn;
+    return function (e) {
+      var tok;
+      try { tok = ins.before(evName, e); } catch (_) {}
+      try { return fn.apply(this, arguments); }
+      finally { try { ins.after(evName, e, tok); } catch (_) {} }
+    };
+  }
+
   var h;
   function renderList(nodes, scope) {
     var out = [];
@@ -157,7 +174,7 @@
     for (var j = 0; j < n.props.length; j++) {
       var p = n.props[j], v = val(p.v, scope);
       if (p.k === 'style') { props.style = styleObj(String(v == null ? '' : v)); continue; }
-      if (/^on[A-Z]/.test(p.k)) { if (typeof v === 'function') props[p.k] = v; continue; }
+      if (/^on[A-Z]/.test(p.k)) { if (typeof v === 'function') props[p.k] = instrument(p.k, v); continue; }
       if (p.k === 'disabled' || p.k === 'readOnly' || p.k === 'autoFocus') { props[p.k] = truthy(v); continue; }
       if (p.k === 'value') { props.value = v == null ? '' : v; continue; }
       if (v == null) continue;

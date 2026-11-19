@@ -69,16 +69,19 @@ El botón **«Sistema visual y notificaciones»** de la portada muestra los colo
 nido-prototipo/
 ├── index.html          # Portada + app + sistema visual: plantilla y lógica (clase Component)
 ├── support.js          # Runtime: interpreta la plantilla de index.html y la dibuja con React
+├── analytics.config.js # Analytics: key de PostHog, región y opciones (ver «Analytics»)
+├── analytics.js        # Analytics: track(), carga de PostHog, clics automáticos y opt-out
+├── insights.js         # Analytics: pantallas, recorridos, conceptos, encuestas y misiones de Nido
 ├── vendor/
 │   ├── react.production.min.js       # React 18.3.1 (UMD)
 │   ├── react-dom.production.min.js   # ReactDOM 18.3.1 (UMD)
 │   └── phosphor/                     # Íconos Phosphor 2.1.2 (regular y fill) con sus fuentes
-├── vercel.json         # URLs limpias y caché larga para vendor/
+├── vercel.json         # URLs limpias, caché larga para vendor/ y proxy /nx de PostHog
 ├── .gitignore
 └── README.md
 ```
 
-El sitio es **100 % estático**: no tiene backend, build, dependencias que instalar ni base de datos. Todo pasa en el navegador y no se guarda nada.
+El sitio es **100 % estático**: no tiene backend, build, dependencias que instalar ni base de datos. Los datos de la demo viven en el navegador y no se guardan. Lo único que sale del navegador son métricas anónimas de uso (ver [Analytics](#analytics)).
 
 ### Cómo funciona por dentro
 
@@ -101,6 +104,62 @@ python3 -m http.server 8080
 ```
 
 Abrí `http://localhost:3000` (o `http://localhost:8080`).
+
+---
+
+## Analytics
+
+El prototipo mide de forma anónima cómo se usa, con **PostHog Cloud** (plan gratuito: 1 M de eventos, 5.000 grabaciones y 1.500 respuestas de encuestas por mes, sin tarjeta). Qué se mide y por qué: [`docs/insights/`](../docs/insights/).
+
+### Activarlo
+
+1. Creá una cuenta en [posthog.com](https://posthog.com) y elegí la región (US o EU).
+2. Copiá la *Project API key* (empieza con `phc_`) desde **Settings → Project → General**. Es pública: puede ir en el navegador.
+3. Pegala en `analytics.config.js`, en `POSTHOG_KEY`. Si tu proyecto es EU, cambiá `POSTHOG_HOST` a `https://eu.i.posthog.com` y, en `vercel.json`, los tres destinos de `/nx` de `us` a `eu`.
+4. Hacé el deploy. Los eventos pasan por `/nx` (un proxy de Vercel hacia PostHog), así los bloqueadores de anuncios no cortan los datos.
+5. En PostHog: prendé *Session replay* y *Discard client IP data*. El resto está en [`03-playbook-analisis.md`](../docs/insights/03-playbook-analisis.md#0--una-sola-vez-en-el-proyecto-de-posthog).
+
+Mientras `POSTHOG_KEY` tenga el texto de ejemplo, no se manda nada.
+
+### Parámetros de la URL
+
+| Parámetro | Qué hace |
+|---|---|
+| `?debug=1` | Loguea cada evento en la consola (`[nido] …`) y lo guarda en `window.__nidoEvents` |
+| `?analytics=1` | Activa el envío también en `localhost` (por defecto, en local no se manda nada) |
+| `?src=whatsapp&utm_campaign=tanda1` | Canal y tanda de difusión ([`02-difusion.md`](../docs/insights/02-difusion.md)) |
+| `?mision=1` | Entra directo al modo misión |
+| `?interno=1` · `?interno=0` | Marca o desmarca este navegador como del equipo, para filtrarlo |
+
+### Privacidad (Ley 18.331)
+
+- No se recolectan datos personales: ni lo que se escribe en los campos, ni el texto libre del Asistente, ni la IP (con *Discard client IP data*). La única excepción es el comentario opcional de la encuesta, al que se le borran emails y números de teléfono.
+- No se usan cookies: PostHog guarda un identificador anónimo en `localStorage`.
+- La portada lo avisa en una línea, con el enlace **«No quiero participar»**. Se recuerda en ese navegador, corta todo envío y apaga la grabación. Desde ahí mismo se puede volver a participar.
+- Las grabaciones enmascaran todos los campos de texto.
+
+### Qué cambia a la vista
+
+Solo esto: la línea de privacidad y el botón «Probá encontrar cosas sin ayuda» en la portada, el orden de los conceptos (se sortea en cada sesión), la pregunta «¿Cuál se parece más a vos?» al entrar por primera vez, la encuesta «¿Esto te serviría en tu familia?» al salir de un concepto y la consigna del modo misión. El resto del diseño quedó igual píxel por píxel ([capturas](../evidencia/analytics-2026-11-18/)).
+
+### Cómo está armado
+
+- `analytics.js` tiene la única función para medir, `NidoAnalytics.track(nombre, props)`. Si PostHog no carga, sigue funcionando sin errores.
+- `support.js` solo expone un gancho genérico (`window.__dcInstrument`) que envuelve los handlers. Con él, `analytics.js` mide los clics sin tocar la plantilla.
+- `insights.js` sigue el estado de `Component` para las pantallas, los recorridos, los conceptos y las misiones. Si no carga, el prototipo funciona como antes.
+- Los eventos de negocio son una línea `this.ev(...)` en cada acción de `Component`.
+
+### Tests
+
+Están en [`tests/`](../tests/), fuera de la carpeta que publica Vercel. Usan Playwright con el WebKit de un iPhone y con Google Chrome de escritorio:
+
+```bash
+cd tests
+npm install            # sin descargar navegadores: PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install
+npx playwright test    # 60 tests: recorridos, conceptos, encuesta, rol, misiones, navegación y PostHog bloqueado
+```
+
+Si hace falta un navegador: `npx playwright install webkit` (Chrome tiene que estar instalado). Las capturas antes/después se generan con `visual.spec.js`; los pasos están al principio del archivo.
 
 ---
 
@@ -145,6 +204,7 @@ vercel --prod   # producción
 - [ ] R1 a R5 y C1 a C4 abren en su punto de partida.
 - [ ] «Ver como» cambia entre Sofía, Antonio, Rosa y Lucía.
 - [ ] Desde el celular, la app ocupa toda la pantalla.
+- [ ] Con `?debug=1`, la consola muestra los eventos `[nido]` y en PostHog → Activity llegan con `entorno = produccion`.
 
 Si la página queda en blanco o se ven las `{{ }}`, abrí la consola del navegador (F12): casi siempre es un 404 de `support.js` o de un archivo de `vendor/`. Revisá que las rutas y las mayúsculas coincidan, porque Vercel distingue mayúsculas de minúsculas.
 
