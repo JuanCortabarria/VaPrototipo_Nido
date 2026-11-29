@@ -68,7 +68,7 @@ Muestran la idea. No hay ningún servicio real detrás.
 
 El botón **«Sistema visual y notificaciones»** de la portada muestra los colores por persona, los tipos de actividad, las tarjetas, los botones, los estados y los avisos en la pantalla bloqueada.
 
-Desde el 28/11 la base es blanca y gris muy claro (`#F4F6F8`), las acciones van en tinta azul noche (`#16243A`) y el color queda para las personas y para lo urgente (rojo `#C8322B`, ámbar para atención). Títulos y números grandes en SF Pro Rounded; texto en SF Pro, con cuerpo de 17 px y nada por debajo de 13 px.
+La paleta es cálida: fondo crema (`#F3F0EA`) con tarjetas blancas, un solo acento terracota (`#B5482A`) para lo que se puede tocar, y color para las personas y para lo urgente (rojo `#A8321A`, ámbar para atención). El 28/11 se probó una base blanca con tinta azul noche y el 29/11 se volvió a esta paleta. Títulos y números grandes en SF Pro Rounded; texto en SF Pro, con cuerpo de 17 px y nada por debajo de 13 px.
 
 ---
 
