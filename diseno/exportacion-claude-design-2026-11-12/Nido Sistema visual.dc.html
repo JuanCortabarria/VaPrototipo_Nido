@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Nido · sistema visual</title>
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+body{margin:0;background:#E8E3DA;color:#1E1C19;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#B5482A}a:hover{color:#8E3519}*{box-sizing:border-box}
+</style>
+</helmet>
+<div style="max-width:1100px;margin:0 auto;padding:40px 24px 72px;">
+  <a href="Nido.dc.html" style="font-size:15px;font-weight:600;text-decoration:none;">← Volver a la demo</a>
+  <h1 style="font-size:clamp(34px,6vw,52px);letter-spacing:-.03em;margin:12px 0 6px;">Sistema visual de Nido</h1>
+  <p style="font-size:17px;color:#6A655D;max-width:640px;margin:0;text-wrap:pretty;">Cálido, tranquilo y con un solo acento. El color de la persona dice para quién es; el acento dice qué se puede tocar. Ningún color va solo: siempre lo acompaña texto o un ícono.</p>
+
+  <h2 style="font-size:22px;margin:44px 0 14px;">Personas</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;">
+    <div style="background:#fff;border-radius:16px;padding:14px 18px 14px 14px;display:flex;align-items:center;gap:12px;"><span style="width:48px;height:48px;border-radius:50%;background:#2F7D4F;color:#fff;font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center;">S</span><span><b style="display:block;font-size:17px;">Sofía</b><span style="font-size:13px;color:#6A655D;">Verde · #2F7D4F</span></span></div>
+    <div style="background:#fff;border-radius:16px;padding:14px 18px 14px 14px;display:flex;align-items:center;gap:12px;"><span style="width:48px;height:48px;border-radius:50%;background:#2B6CB0;color:#fff;font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center;">A</span><span><b style="display:block;font-size:17px;">Antonio</b><span style="font-size:13px;color:#6A655D;">Azul · #2B6CB0</span></span></div>
+    <div style="background:#fff;border-radius:16px;padding:14px 18px 14px 14px;display:flex;align-items:center;gap:12px;"><span style="width:48px;height:48px;border-radius:50%;background:#9A6200;color:#fff;font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center;">R</span><span><b style="display:block;font-size:17px;">Rosa</b><span style="font-size:13px;color:#6A655D;">Ámbar · #9A6200</span></span></div>
+    <div style="background:#fff;border-radius:16px;padding:14px 18px 14px 14px;display:flex;align-items:center;gap:12px;"><span style="width:48px;height:48px;border-radius:50%;background:#5B7083;color:#fff;font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center;">F</span><span><b style="display:block;font-size:17px;">Fernando</b><span style="font-size:13px;color:#6A655D;">Gris azulado · #5B7083</span></span></div>
+    <div style="background:#fff;border-radius:16px;padding:14px 18px 14px 14px;display:flex;align-items:center;gap:12px;"><span style="width:48px;height:48px;border-radius:50%;background:#C2477F;color:#fff;font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center;">L</span><span><b style="display:block;font-size:17px;">Lucía</b><span style="font-size:13px;color:#6A655D;">Rosa · #C2477F</span></span></div>
+    <div style="background:#fff;border-radius:16px;padding:14px 18px 14px 14px;display:flex;align-items:center;gap:12px;"><span style="width:48px;height:48px;border-radius:50%;background:#7A55C7;color:#fff;font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center;">M</span><span><b style="display:block;font-size:17px;">Mateo</b><span style="font-size:13px;color:#6A655D;">Violeta · #7A55C7</span></span></div>
+  </div>
+
+  <h2 style="font-size:22px;margin:44px 0 14px;">Color de interfaz</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;">
+    <div style="background:#fff;border-radius:16px;overflow:hidden;"><div style="height:64px;background:#B5482A;"></div><div style="padding:10px 14px;"><b style="font-size:15px;">Acento</b><div style="font-size:13px;color:#6A655D;">#B5482A · acciones</div></div></div>
+    <div style="background:#fff;border-radius:16px;overflow:hidden;"><div style="height:64px;background:#F7E6DE;"></div><div style="padding:10px 14px;"><b style="font-size:15px;">Acento suave</b><div style="font-size:13px;color:#6A655D;">#F7E6DE · secundarias</div></div></div>
+    <div style="background:#fff;border-radius:16px;overflow:hidden;"><div style="height:64px;background:#F3F0EA;box-shadow:inset 0 0 0 1px rgba(60,50,40,.14);"></div><div style="padding:10px 14px;"><b style="font-size:15px;">Fondo</b><div style="font-size:13px;color:#6A655D;">#F3F0EA</div></div></div>
+    <div style="background:#fff;border-radius:16px;overflow:hidden;"><div style="height:64px;background:#1E1C19;"></div><div style="padding:10px 14px;"><b style="font-size:15px;">Tinta</b><div style="font-size:13px;color:#6A655D;">#1E1C19 · texto</div></div></div>
+    <div style="background:#fff;border-radius:16px;overflow:hidden;"><div style="height:64px;background:#6A655D;"></div><div style="padding:10px 14px;"><b style="font-size:15px;">Secundario</b><div style="font-size:13px;color:#6A655D;">#6A655D</div></div></div>
+    <div style="background:#fff;border-radius:16px;overflow:hidden;"><div style="height:64px;background:#FBF1DC;"></div><div style="padding:10px 14px;"><b style="font-size:15px;">Atención</b><div style="font-size:13px;color:#6A655D;">#FBF1DC + #7A4A00</div></div></div>
+  </div>
+
+  <h2 style="font-size:22px;margin:44px 0 14px;">Tipos de actividad</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;">
+    <div style="background:#fff;border-radius:16px;padding:14px 18px;display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;"><i class="ph ph-stethoscope" style="font-size:26px;color:#6A655D;"></i>Consulta</div>
+    <div style="background:#fff;border-radius:16px;padding:14px 18px;display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;"><i class="ph ph-flask" style="font-size:26px;color:#6A655D;"></i>Estudio</div>
+    <div style="background:#fff;border-radius:16px;padding:14px 18px;display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;"><i class="ph ph-pill" style="font-size:26px;color:#6A655D;"></i>Tomar medicamento</div>
+    <div style="background:#fff;border-radius:16px;padding:14px 18px;display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;"><i class="ph ph-hand-heart" style="font-size:26px;color:#6A655D;"></i>Cuidado</div>
+    <div style="background:#fff;border-radius:16px;padding:14px 18px;display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;"><i class="ph ph-clipboard-text" style="font-size:26px;color:#6A655D;"></i>Gestión</div>
+    <div style="background:#fff;border-radius:16px;padding:14px 18px;display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;"><i class="ph ph-syringe" style="font-size:26px;color:#6A655D;"></i>Vacuna</div>
+  </div>
+
+  <h2 style="font-size:22px;margin:44px 0 6px;">Tarjeta de actividad</h2>
+  <p style="font-size:15px;color:#6A655D;margin:0 0 14px;">Primero para quién, después qué, cuándo y quién lo hace. El estado aparece solo cuando importa.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start;">
+    <div><div style="font-size:13px;font-weight:600;color:#6A655D;padding:0 4px 6px;">Ahora · acción primaria</div>
+      <div style="background:#fff;border-radius:18px;padding:16px;">
+        <div style="display:flex;align-items:center;gap:12px;"><span style="width:48px;height:48px;border-radius:50%;background:#2B6CB0;color:#fff;font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center;">A</span><span><b style="display:block;font-size:20px;">Para Antonio</b><span style="display:flex;align-items:center;gap:5px;font-size:15px;color:#6A655D;"><i class="ph ph-pill" style="font-size:17px;"></i>Toma · <b style="color:#1E1C19;">Hoy 08:00</b></span></span></div>
+        <div style="font-size:19px;font-weight:600;margin-top:12px;">Tomar Losartán 50 mg</div><div style="font-size:15px;color:#6A655D;margin-top:3px;">Lo hace Rosa</div>
+        <div style="min-height:48px;margin-top:14px;border-radius:13px;background:#B5482A;color:#fff;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;">Tomada</div>
+      </div></div>
+    <div><div style="font-size:13px;font-weight:600;color:#6A655D;padding:0 4px 6px;">Más tarde · acción suave</div>
+      <div style="background:#fff;border-radius:18px;padding:16px;">
+        <div style="display:flex;align-items:center;gap:12px;"><span style="width:48px;height:48px;border-radius:50%;background:#2B6CB0;color:#fff;font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center;">A</span><span><b style="display:block;font-size:20px;">Para Antonio</b><span style="display:flex;align-items:center;gap:5px;font-size:15px;color:#6A655D;"><i class="ph ph-stethoscope" style="font-size:17px;"></i>Consulta · <b style="color:#1E1C19;">Hoy 10:30</b></span></span></div>
+        <div style="font-size:19px;font-weight:600;margin-top:12px;">Consulta con medicina general</div><div style="font-size:15px;color:#6A655D;margin-top:3px;">Te toca a vos</div>
+        <div style="min-height:48px;margin-top:14px;border-radius:13px;background:#F7E6DE;color:#9A3A1E;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;">Ver preparación</div>
+      </div></div>
+    <div><div style="font-size:13px;font-weight:600;color:#6A655D;padding:0 4px 6px;">Con estado · reasignación pedida</div>
+      <div style="background:#fff;border-radius:18px;padding:16px;">
+        <div style="display:flex;align-items:center;gap:12px;"><span style="width:48px;height:48px;border-radius:50%;background:#C2477F;color:#fff;font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center;">L</span><span><b style="display:block;font-size:20px;">Para Lucía</b><span style="display:flex;align-items:center;gap:5px;font-size:15px;color:#6A655D;"><i class="ph ph-stethoscope" style="font-size:17px;"></i>Consulta · <b style="color:#1E1C19;">Hoy 16:30</b></span></span></div>
+        <div style="font-size:19px;font-weight:600;margin-top:12px;">Control odontológico</div>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:10px;padding:8px 10px;border-radius:10px;background:#FBF1DC;color:#7A4A00;font-size:14px;font-weight:600;"><i class="ph ph-hourglass-medium" style="font-size:17px;"></i>Le pediste a Fernando · esperando respuesta</div>
+      </div></div>
+    <div><div style="font-size:13px;font-weight:600;color:#6A655D;padding:0 4px 6px;">Deslizar · derecha completa, izquierda pospone</div>
+      <div style="border-radius:18px;overflow:hidden;background:#2F7D4F;position:relative;">
+        <div style="position:absolute;inset:0;color:#fff;display:flex;align-items:center;gap:8px;padding-left:22px;font-size:17px;font-weight:600;"><i class="ph ph-check" style="font-size:24px;"></i>Tomada</div>
+        <div style="position:relative;background:#fff;border-radius:18px;padding:16px;transform:translateX(120px);">
+          <div style="display:flex;align-items:center;gap:12px;"><span style="width:48px;height:48px;border-radius:50%;background:#2B6CB0;color:#fff;font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center;">A</span><span><b style="display:block;font-size:20px;">Para Antonio</b><span style="font-size:15px;color:#6A655D;">Toma · Hoy 21:00</span></span></div>
+          <div style="font-size:19px;font-weight:600;margin-top:12px;white-space:nowrap;">Tomar Atorvastatina</div>
+        </div>
+      </div>
+      <div style="border-radius:18px;overflow:hidden;background:#5B564F;position:relative;margin-top:10px;">
+        <div style="position:absolute;inset:0;color:#fff;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-right:18px;font-size:15px;font-weight:600;text-align:right;"><span>Posponer<br>o No puedo</span><i class="ph ph-clock-clockwise" style="font-size:24px;"></i></div>
+        <div style="position:relative;background:#fff;border-radius:18px;padding:16px;transform:translateX(-130px);">
+          <div style="display:flex;align-items:center;gap:12px;"><span style="width:48px;height:48px;border-radius:50%;background:#7A55C7;color:#fff;font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center;">M</span><span><b style="display:block;font-size:20px;">Para Mateo</b><span style="font-size:15px;color:#6A655D;">Consulta · Mié 18 · 15:00</span></span></div>
+        </div>
+      </div></div>
+  </div>
+
+  <h2 style="font-size:22px;margin:44px 0 14px;">Botones y controles</h2>
+  <div style="background:#F3F0EA;border-radius:20px;padding:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+    <div style="min-height:52px;padding:0 24px;border-radius:14px;background:#B5482A;color:#fff;font-size:17px;font-weight:600;display:flex;align-items:center;">Primario</div>
+    <div style="min-height:52px;padding:0 24px;border-radius:14px;background:#F7E6DE;color:#9A3A1E;font-size:17px;font-weight:600;display:flex;align-items:center;">Suave</div>
+    <div style="min-height:52px;padding:0 24px;border-radius:14px;background:#E7E1D7;color:#1E1C19;font-size:17px;font-weight:600;display:flex;align-items:center;">Neutro</div>
+    <div style="min-height:44px;padding:0 8px;color:#B5482A;font-size:17px;font-weight:600;display:flex;align-items:center;">Solo texto</div>
+    <div style="min-height:44px;padding:0 8px;color:#A8321A;font-size:17px;display:flex;align-items:center;">Quitar acceso</div>
+    <div style="width:51px;height:31px;border-radius:16px;background:#2F7D4F;position:relative;"><span style="position:absolute;top:2px;left:22px;width:27px;height:27px;border-radius:50%;background:#fff;"></span></div>
+    <div style="width:51px;height:31px;border-radius:16px;background:#CFC8BC;position:relative;"><span style="position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;"></span></div>
+    <div style="min-height:44px;padding:0 14px;border-radius:22px;background:#1E1C19;color:#fff;font-size:15px;font-weight:600;display:flex;align-items:center;">Filtro activo</div>
+    <div style="min-height:44px;padding:0 14px;border-radius:22px;background:#fff;color:#1E1C19;font-size:15px;font-weight:600;display:flex;align-items:center;">Filtro</div>
+    <div style="font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6A4BB0;background:#ECE6F8;padding:3px 7px;border-radius:6px;">Concepto</div>
+  </div>
+
+  <h2 style="font-size:22px;margin:44px 0 14px;">Hoja y toast</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:end;">
+    <div style="background:#8F8B84;border-radius:20px;padding:60px 0 0;overflow:hidden;">
+      <div style="background:#F3F0EA;border-radius:18px 18px 0 0;padding:6px 16px 24px;">
+        <div style="width:36px;height:5px;border-radius:3px;background:rgba(60,50,40,.25);margin:0 auto;"></div>
+        <div style="display:flex;align-items:center;padding:10px 4px;"><b style="flex:1;font-size:20px;">Posponer o avisar</b><span style="width:30px;height:30px;border-radius:50%;background:rgba(60,50,40,.1);display:flex;align-items:center;justify-content:center;color:#6A655D;"><i class="ph ph-x" style="font-size:15px;"></i></span></div>
+        <div style="display:flex;gap:10px;"><div style="flex:1;min-height:64px;border-radius:14px;background:#fff;font-size:18px;font-weight:600;display:flex;align-items:center;justify-content:center;">10 min</div><div style="flex:1;min-height:64px;border-radius:14px;background:#fff;font-size:18px;font-weight:600;display:flex;align-items:center;justify-content:center;">30 min</div><div style="flex:1;min-height:64px;border-radius:14px;background:#fff;font-size:18px;font-weight:600;display:flex;align-items:center;justify-content:center;">1 h</div></div>
+      </div>
+    </div>
+    <div style="background:#F3F0EA;border-radius:20px;padding:40px 16px 20px;">
+      <div style="background:#2A2622;color:#fff;border-radius:14px;padding:6px 6px 6px 16px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;"><i class="ph-fill ph-check-circle" style="font-size:20px;color:#9BD8B4;"></i><span style="flex:1;">Registrado · quedan 17</span><span style="min-height:44px;padding:0 12px;color:#FFC4AE;font-weight:700;display:flex;align-items:center;">Deshacer</span></div>
+      <div style="font-size:13px;color:#6A655D;padding:10px 4px 0;">Toda acción importante se puede deshacer durante unos segundos y queda en el historial.</div>
+    </div>
+  </div>
+
+  <h2 style="font-size:22px;margin:44px 0 6px;">Notificaciones en la pantalla bloqueada</h2>
+  <p style="font-size:15px;color:#6A655D;margin:0 0 14px;max-width:640px;text-wrap:pretty;">Tomas y consultas son sensibles al tiempo. Si nadie responde, el aviso se repite a los 15 y a los 30 minutos y se corta apenas alguien marca la tarea.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
+    <div><div style="font-size:13px;font-weight:600;color:#6A655D;padding:0 4px 6px;">Toma, con botones · la recibe Rosa</div>
+      <div data-screen-label="Notificación toma" style="background:#3B4A4F;border-radius:36px;padding:44px 12px 20px;color:#fff;min-height:440px;display:flex;flex-direction:column;">
+        <div style="text-align:center;font-size:15px;">jueves 12 de noviembre</div><div style="text-align:center;font-size:68px;font-weight:600;letter-spacing:-.03em;line-height:1;">08:00</div><div style="flex:1;"></div>
+        <div style="background:rgba(246,243,238,.95);color:#1E1C19;border-radius:22px;padding:12px;">
+          <div style="display:flex;gap:10px;"><span style="flex:none;width:36px;height:36px;border-radius:9px;background:#B5482A;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;">N</span><span style="flex:1;"><b style="display:block;font-size:15px;">Para Antonio · 08:00</b><span style="font-size:14px;">Tomar Losartán 50 mg, 1 comprimido.</span></span><span style="font-size:12px;color:#6A655D;">ahora</span></div>
+          <div style="display:flex;gap:6px;margin-top:10px;"><div style="flex:1;min-height:44px;border-radius:12px;background:#B5482A;color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;">Tomada</div><div style="flex:1;min-height:44px;border-radius:12px;background:#E2DCD1;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;">Posponer</div><div style="flex:1;min-height:44px;border-radius:12px;background:#E2DCD1;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;">No puedo</div></div>
+        </div>
+      </div></div>
+    <div><div style="font-size:13px;font-weight:600;color:#6A655D;padding:0 4px 6px;">Toma sin registrar · la recibe Sofía a los 60 min</div>
+      <div data-screen-label="Notificación sin registrar" style="background:#3B4A4F;border-radius:36px;padding:44px 12px 20px;color:#fff;min-height:440px;display:flex;flex-direction:column;">
+        <div style="text-align:center;font-size:15px;">jueves 12 de noviembre</div><div style="text-align:center;font-size:68px;font-weight:600;letter-spacing:-.03em;line-height:1;">09:00</div><div style="flex:1;"></div>
+        <div style="background:rgba(246,243,238,.95);color:#1E1C19;border-radius:22px;padding:12px;">
+          <div style="display:flex;gap:10px;"><span style="flex:none;width:36px;height:36px;border-radius:9px;background:#B5482A;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;">N</span><span style="flex:1;"><b style="display:block;font-size:15px;">Una toma de Antonio está sin registrar</b><span style="font-size:14px;">Era a las 08:00. Abrí Nido para ver cuál.</span></span><span style="font-size:12px;color:#6A655D;">ahora</span></div>
+        </div>
+        <div style="font-size:12px;text-align:center;padding:10px 12px 0;">Con el teléfono bloqueado no se nombra el medicamento.</div>
+      </div></div>
+    <div><div style="font-size:13px;font-weight:600;color:#6A655D;padding:0 4px 6px;">Día anterior a una consulta</div>
+      <div data-screen-label="Notificación consulta" style="background:#3B4A4F;border-radius:36px;padding:44px 12px 20px;color:#fff;min-height:440px;display:flex;flex-direction:column;">
+        <div style="text-align:center;font-size:15px;">miércoles 11 de noviembre</div><div style="text-align:center;font-size:68px;font-weight:600;letter-spacing:-.03em;line-height:1;">10:30</div><div style="flex:1;"></div>
+        <div style="background:rgba(246,243,238,.95);color:#1E1C19;border-radius:22px;padding:12px;">
+          <div style="display:flex;gap:10px;"><span style="flex:none;width:36px;height:36px;border-radius:9px;background:#B5482A;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;">N</span><span style="flex:1;"><b style="display:block;font-size:15px;">Mañana 10:30 · Consulta de Antonio</b><span style="font-size:14px;">Falta el resultado de un estudio para llevar.</span></span><span style="font-size:12px;color:#6A655D;">ahora</span></div>
+          <div style="display:flex;gap:6px;margin-top:10px;"><div style="flex:1;min-height:44px;border-radius:12px;background:#B5482A;color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;">Ver preparación</div><div style="flex:1;min-height:44px;border-radius:12px;background:#E2DCD1;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;">No puedo</div></div>
+        </div>
+      </div></div>
+    <div><div style="font-size:13px;font-weight:600;color:#6A655D;padding:0 4px 6px;">Resumen de la mañana · un solo aviso</div>
+      <div data-screen-label="Notificación resumen" style="background:#3B4A4F;border-radius:36px;padding:44px 12px 20px;color:#fff;min-height:440px;display:flex;flex-direction:column;">
+        <div style="text-align:center;font-size:15px;">jueves 12 de noviembre</div><div style="text-align:center;font-size:68px;font-weight:600;letter-spacing:-.03em;line-height:1;">07:30</div><div style="flex:1;"></div>
+        <div style="background:rgba(246,243,238,.95);color:#1E1C19;border-radius:22px;padding:12px;">
+          <div style="display:flex;gap:10px;"><span style="flex:none;width:36px;height:36px;border-radius:9px;background:#B5482A;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;">N</span><span style="flex:1;"><b style="display:block;font-size:15px;">Buen día, Sofía. Hoy hay 4 cosas</b><span style="font-size:14px;line-height:1.4;">10:30 · Consulta de Antonio (vas vos)<br>16:30 · Odontólogo de Lucía (vas vos)<br>Antonio tiene 2 tomas; las registra Rosa.</span></span><span style="font-size:12px;color:#6A655D;">07:30</span></div>
+        </div>
+      </div></div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

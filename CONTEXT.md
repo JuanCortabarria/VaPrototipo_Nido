@@ -316,4 +316,4 @@ Decisiones confirmadas por Juan el 12/11. Reemplazan las anteriores que contradi
 
 Prompt para el nuevo prototipo: `diseno/prompt-claude-design.md`. Para la demo, Fernando pasa a ser pareja de Sofía y papá de Lucía y Mateo, y deja de ser un perfil vacío.
 
-Prototipo v2: se trabaja en la rama `rediseno/prototipo-v2`. El resultado de Claude Design (modelo Fable 5.2) va en `prototype-v2/`, con su propia URL de Vercel; `prototype/` queda intacto para comparar. Referencias de apps (recordatorios, medicamentos y turnos): `diseno/referencias-apps.md`.
+Prototipo v2: el resultado de Claude Design (modelo Fable 5.2) está en `prototype/` desde el 13/11 (Martín lo adaptó, lo instrumentó con PostHog y le agregó tests en `tests/`); el prototipo anterior queda en el historial de git. La exportación cruda original está en `diseno/exportacion-claude-design-2026-11-12/`. Las mejoras se trabajan en ramas aparte con PR a `main`. Referencias de apps (recordatorios, medicamentos y turnos): `diseno/referencias-apps.md`.
