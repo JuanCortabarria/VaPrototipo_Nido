@@ -102,10 +102,12 @@ Cada cambio que se pide para el prototipo pasa por este filtro antes de tocar el
 | --- | --- | --- | --- | --- |
 | RF-ACT-01 | Crear una actividad con: para quién, tipo, cuándo (o «para cuándo» sin hora), quién lo hace, repetición y avisos. | Must | ✅ | DISC, REF |
 | RF-ACT-02 | Tipos de actividad: consulta, estudio, tomar medicamento, cuidado, gestión (sacar hora, renovar receta, comprar) y vacuna. Cada tipo tiene su detalle y sus acciones. | Must | ✅ | E1 |
-| RF-ACT-03 | Las actividades se pueden repetir (todos los días, ciertos días de la semana, hasta una fecha). Al editar, se elige si el cambio aplica a esa vez o a las próximas. | Must | ◐ | FB2 |
-| RF-ACT-04 | Editar, reprogramar, cancelar y reabrir una actividad conserva su historial. | Must | ◐ | DISC |
+| RF-ACT-03 | Las actividades se pueden repetir (todos los días, ciertos días de la semana, hasta una fecha). Al editar una que se repite, se elige **«Solo esta vez»** o **«Esta y las próximas»**. Lo ya registrado nunca cambia. | Must | ◐ | FB2, DEC 29/11 |
+| RF-ACT-04 | Editar, reprogramar, cancelar y reabrir una actividad conserva su historial: qué cambió, de qué valor a cuál, quién y cuándo. | Must | ◐ | DISC, DEC 29/11 |
 | RF-ACT-05 | Calendario con vista de semana y de mes, puntos de color por persona y agenda del día elegido. | Should | ✅ | FB2 |
 | RF-ACT-06 | Registrar un turno **pegando el mensaje** (SMS o WhatsApp) de la mutualista: la IA propone fecha, hora, lugar, especialidad y persona, y alguien lo confirma antes de crearlo. | Should | ✅ | REF |
+| RF-ACT-08 | Una actividad se edita desde el botón **Editar** de su detalle (hora, fecha, responsable, avisos y repetición). | Must | ○ | FB2, DEC 29/11 |
+| RF-ACT-09 | Quién puede editar depende del tipo: una toma, quien tiene «Registrar y administrar medicación»; una consulta, estudio o gestión, quien tiene «Ver agenda». La vista simple no edita. | Must | ○ | DEC 29/11 |
 | RF-ACT-07 | Seguimiento de una indicación futura: fecha objetivo, fecha para empezar la gestión y turno confirmado, todo en la misma actividad. | Should | 🔍 | DEC 28/10 |
 
 ### 3. Medicación
@@ -134,6 +136,7 @@ Cada cambio que se pide para el prototipo pasa por este filtro antes de tocar el
 | RF-AVI-04 | Posponer ofrece opciones rápidas: 10 min, 30 min y 1 h. | Should | ✅ | REF |
 | RF-AVI-05 | Si una toma queda 60 minutos sin registrar, la organizadora recibe «Una toma de Antonio está sin registrar». | Should | ◐ | REF |
 | RF-AVI-06 | Cada persona elige qué avisos recibe por tipo. Por defecto los reciben todos los que tienen acceso. | Must | ✅ | E1, DEC 12/11 |
+| RF-AVI-08 | Si alguien cambia la hora o el responsable de una actividad, el responsable recibe un aviso («Sofía cambió la toma a las 09:00») y el cambio queda en Novedades. | Should | ○ | DEC 29/11 |
 | RF-AVI-07 | Un resumen de la mañana con el día, en lugar de muchos avisos sueltos. | Could | ◐ | REF |
 
 > ◐ en avisos: el prototipo muestra la configuración y maquetas de la pantalla bloqueada, pero no envía notificaciones reales.
@@ -338,3 +341,4 @@ Cada pedido evaluado queda acá, sea o no requerimiento.
 | 28/11 | Aplicar el «Resumen del análisis del prototipo» (identidad, Alertas, conceptos). | Alertas resuelve un problema real (lo urgente quedaba mezclado en Hoy). Los conceptos se rediseñan para validarlos. | RF-ALE-01 a 05, RF-HOY-03, RF-HOY-08 y RF-C1 a C4 nuevos. RNF-ACC-03 y RNF-VIS-02. |
 | 29/11 | Volver a la paleta cálida y, el mismo día, volver a la azul noche. | Solo estética: no cambia qué hace Nido ni cómo. Se exige igual el contraste AA (RNF-ACC-01) y el color reservado para lo urgente (RNF-VIS-02). | **Decisión de diseño:** queda la paleta azul noche (base blanca, acción `#16243A`, urgente `#C8322B`). No es requerimiento. |
 | 29/11 | Crear este documento. | — | Versión 1, armada a partir de `CONTEXT.md`, `IDEA.md`, las entrevistas del 11/11, la investigación de apps y el prototipo v2. |
+| 29/11 | Editar y reprogramar actividades (siguiente prioridad elegida). | Pedido explícito del FB2 («editar resulta difícil»). Es un hueco Must: hoy no se puede editar una actividad creada. Riesgo: cambiar la hora de una toma sin que el responsable se entere, por eso el aviso y los permisos según el tipo. Mismo patrón que Calendario de iOS, que la gente ya conoce. | RF-ACT-03 y 04 modificados. RF-ACT-08, RF-ACT-09 y RF-AVI-08 nuevos. Pendiente de implementar. |
