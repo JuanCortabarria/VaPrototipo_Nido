@@ -18,7 +18,7 @@ window.NIDO_ANALYTICS_CONFIG = (function () {
   var POSTHOG_HOST = 'https://us.i.posthog.com';
 
   // Versión del prototipo: cambiala cada vez que publiques un cambio visible, para separar los datos de cada versión.
-  var VERSION_PROTOTIPO = '2026-11-28';
+  var VERSION_PROTOTIPO = '2026-11-29';
 
   // Proxy propio (vercel.json reenvía /nx/* a PostHog). Evita que los bloqueadores de anuncios corten los datos.
   // Solo se usa en el sitio publicado: en localhost se habla directo con PostHog.
