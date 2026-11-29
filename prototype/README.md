@@ -46,10 +46,17 @@ Muestran la idea. No hay ningún servicio real detrás.
 
 | # | Concepto | Qué muestra |
 |---|---|---|
-| **C1** | Pedir a la farmacia | Editar la lista de reposición y enviarla a una farmacia ficticia. |
-| **C2** | Traslado con acompañante | Alguien lleva a Antonio, espera con él y lo trae de vuelta. |
-| **C3** | Nido por WhatsApp | Rosa confirma una toma respondiendo un mensaje. |
-| **C4** | Valores en el tiempo | La presión registrada de Antonio, con la fuente de cada punto. |
+| **C1** | Comprar medicamentos | Precio de referencia de la misma presentación, farmacias cercanas en un mapa y el pedido a la elegida. Se entra desde «Reponer y comparar precios» o desde una alerta de poco stock. |
+| **C2** | Ubicación en tiempo real | Antonio elige con quién comparte dónde está (Rosa solo en su horario) y lo puede pausar o detener. |
+| **C3** | WhatsApp con formulario | Rosa registra la toma con un formulario dentro de WhatsApp (WhatsApp Flows): un envío en lugar de cuatro mensajes. |
+| **C4** | Dispositivos de salud | La presión de Antonio desde un tensiómetro conectado, con la hora de la toma de Losartán. Se puede conectar otro dispositivo y elegir qué comparte. |
+
+### Alertas
+
+- La barra inferior tiene **Alertas** con un número: cuenta solo lo que necesita que hagas algo (poco stock, una receta o un carné por vencer, una reasignación sin respuesta, un pedido de ayuda de Antonio).
+- Cada alerta dice para quién es, tiene su acción directa y se puede descartar (con «Deshacer»). Abajo quedan las **Novedades**: lo que registraron otros.
+- En **Hoy**, si hay algo pendiente, aparece una franja «N cosas requieren atención» que lleva a Alertas.
+- El **＋** para agregar está arriba a la derecha en Hoy, Calendario y Personas.
 
 ### Acceso rápido a la medicación
 
@@ -60,6 +67,8 @@ Muestran la idea. No hay ningún servicio real detrás.
 ### Sistema visual
 
 El botón **«Sistema visual y notificaciones»** de la portada muestra los colores por persona, los tipos de actividad, las tarjetas, los botones, los estados y los avisos en la pantalla bloqueada.
+
+Desde el 28/11 la base es blanca y gris muy claro (`#F4F6F8`), las acciones van en tinta azul noche (`#16243A`) y el color queda para las personas y para lo urgente (rojo `#C8322B`, ámbar para atención). Títulos y números grandes en SF Pro Rounded; texto en SF Pro, con cuerpo de 17 px y nada por debajo de 13 px.
 
 ---
 
@@ -222,5 +231,4 @@ Si la página queda en blanco o se ven las `{{ }}`, abrí la consola del navegad
 ## Notas
 
 - Todos los datos son ficticios. No se envía nada a ninguna farmacia, prestador ni WhatsApp.
-- La consola puede mostrar dos avisos sobre `<polyline>` al cargar. Son del navegador leyendo la plantilla antes de que se dibuje y no afectan la demo.
 - Librerías de terceros incluidas en `vendor/`: [React](https://react.dev) (MIT) y [Phosphor Icons](https://phosphoricons.com) (MIT).

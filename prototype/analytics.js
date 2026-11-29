@@ -166,7 +166,7 @@
   var ZONE_ID = { 'tab-bar': 'Barra', 'demo-bar': 'Demo', nav: 'Nav', toast: 'Toast', lock: 'Bloqueo', mision: 'Misión' };
   var TRACK_ROLE = { back: 'back', edge: 'edge-swipe', card: 'card', 'card-cta': 'primary-cta', 'med-card': 'card', aviso: 'notice',
     'sheet-close': 'sheet-close', 'sheet-overlay': 'sheet-close', recorrido: 'tour-card', concepto: 'concept-card', perfil: 'profile-card',
-    'ver-como': 'viewer', entrar: 'primary-cta', plus: 'tab-bar', guia: 'demo', reiniciar: 'demo', 'ocultar-pasos': 'demo', mision: 'mission',
+    'ver-como': 'viewer', entrar: 'primary-cta', plus: 'header-action', guia: 'demo', reiniciar: 'demo', 'ocultar-pasos': 'demo', mision: 'mission',
     sistema: 'secondary-cta', 'c4-punto': 'chart-point', 'c4-registro': 'list-row', 'no-participar': 'privacy', deshacer: 'toast' };
 
   function role(el, zone, t) {
