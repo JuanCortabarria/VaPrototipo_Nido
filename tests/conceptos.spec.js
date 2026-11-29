@@ -7,7 +7,7 @@ test.describe('Conceptos', () => {
   test.beforeEach(async ({ page }) => { errores = vigilarErrores(page); await abrir(page, { orden: 'C1,C2,C3,C4' }); });
   test.afterEach(() => expect(errores).toEqual([]));
 
-  test('C1 · Pedir a la farmacia: uso real, encuesta con comentario y una sola vez por sesión', async ({ page }) => {
+  test('C1 · Comprar medicamentos: elegir farmacia, uso real, encuesta con comentario y una sola vez por sesión', async ({ page }) => {
     await tk(page, 'concepto', 'C1').click();
     const click = await esperarEvento(page, 'concepto_click', { concepto: 'C1' });
     expect(click).toMatchObject({ posicion: 1, orden: 'C1,C2,C3,C4' });
@@ -16,8 +16,11 @@ test.describe('Conceptos', () => {
     conGlobales(ini);
     await pantalla(page, 'C1 Farmacia').getByRole('button', { name: 'Una caja más' }).first().click();
     await esperarEvento(page, 'concepto_interaccion', { concepto: 'C1' });
-    await page.getByRole('button', { name: 'Enviar pedido' }).click();
-    await esperarEvento(page, 'pedido_enviado', { lista_editada: true });
+    // La más barata viene elegida; elegir otra en la lista también cuenta
+    await tk(page, 'farmacia', 'centro').click();
+    await esperarEvento(page, 'farmacia_elegida', { farmacia: 'centro', mas_barata: false });
+    await page.getByRole('button', { name: /^Pedir en Farmacia Centro/ }).click();
+    await esperarEvento(page, 'pedido_enviado', { lista_editada: true, farmacia: 'centro' });
     await esperarEvento(page, 'concepto_completado', { concepto: 'C1', hito: 'pedido_enviado' });
     // Se completó: el modo deja de ser guiado
     expect((await eventos(page, 'concepto_completado')).pop().modo).toBe('libre');
@@ -46,28 +49,36 @@ test.describe('Conceptos', () => {
     expect((await eventos(page, 'concepto_encuesta_vista')).length).toBe(1);
   });
 
-  test('C2 · Traslado con acompañante: la encuesta se cierra con la X', async ({ page }) => {
+  test('C2 · Ubicación en tiempo real: pausar es uso real; la encuesta se cierra con la X', async ({ page }) => {
     await tk(page, 'concepto', 'C2').click();
     await esperarEvento(page, 'concepto_iniciado', { concepto: 'C2', origen: 'portada' });
-    await pantalla(page, 'C2 Traslado').getByRole('button', { name: '10:00' }).click();
-    await esperarEvento(page, 'concepto_interaccion', { concepto: 'C2' });
-    await page.getByRole('button', { name: 'Solicitar acompañante' }).click();
-    await esperarEvento(page, 'acompanante_solicitado', { hora: '10:00', notas_editadas: false });
-    await esperarEvento(page, 'concepto_completado', { concepto: 'C2' });
-    await page.getByRole('button', { name: 'Volver a la consulta' }).click();
-    await expect(hoja(page)).toContainText('Traslado con acompañante');
+    await expect(pantalla(page, 'C2 Ubicación')).toContainText('Camino a la Policlínica Centro');
+    await tk(page, 'ubicacion-persona', 'Fernando').click();
+    await esperarEvento(page, 'ubicacion_configurada', { accion: 'agregar_fernando' });
+    await esperarEvento(page, 'concepto_completado', { concepto: 'C2', hito: 'ubicacion_configurada' });
+    await tk(page, 'ubicacion-pausar').click();
+    await esperarEvento(page, 'ubicacion_configurada', { accion: 'pausar' });
+    await expect(pantalla(page, 'C2 Ubicación')).toContainText('En pausa');
+    await tk(page, 'ubicacion-reanudar').click();
+    await esperarEvento(page, 'ubicacion_configurada', { accion: 'reanudar' });
+    await page.locator('[data-track="back"]').click();
+    await expect(hoja(page)).toContainText('Ubicación en tiempo real');
     await tk(page, 'sheet-close').click();
     await esperarEvento(page, 'concepto_encuesta_cerrada', { concepto: 'C2', paso: 1 });
     expect(await eventos(page, 'concepto_encuesta')).toEqual([]);
   });
 
-  test('C3 · WhatsApp: al volver a la Guía la encuesta aparece antes y Saltear sigue a la portada', async ({ page }) => {
+  test('C3 · WhatsApp con formulario: al volver a la Guía la encuesta aparece antes y Saltear sigue a la portada', async ({ page }) => {
     await tk(page, 'concepto', 'C3').click();
-    await pantalla(page, 'C3 WhatsApp').getByRole('button', { name: 'Sí', exact: true }).click();
-    await esperarEvento(page, 'whatsapp_respuesta', { respuesta: 'si' });
+    await tk(page, 'wa-abrir-formulario').click();
+    await esperarEvento(page, 'whatsapp_formulario_abierto');
+    await pantalla(page, 'C3 WhatsApp').getByRole('button', { name: '08:00', exact: true }).click();
+    await tk(page, 'wa-enviar').click();
+    await esperarEvento(page, 'whatsapp_respuesta', { respuesta: 'si', via: 'formulario' });
+    await expect(pantalla(page, 'C3 WhatsApp')).toContainText('Se la di a las 08:00');
     await esperarEvento(page, 'concepto_completado', { concepto: 'C3', hito: 'whatsapp_respuesta' });
     await tk(page, 'guia').click();
-    await expect(hoja(page)).toContainText('Nido por WhatsApp');
+    await expect(hoja(page)).toContainText('WhatsApp con formulario');
     await hoja(page).getByRole('button', { name: 'Puede ser' }).click();
     await hoja(page).getByRole('button', { name: 'Saltear' }).click();
     await esperarEvento(page, 'concepto_encuesta', { concepto: 'C3', respuesta: 'puede_ser' });
@@ -77,10 +88,11 @@ test.describe('Conceptos', () => {
     await expect(page.getByRole('heading', { name: 'Nido', exact: true })).toBeVisible();
   });
 
-  test('C4 · Valores: tocar un punto es uso real; tocar un registro es un clic muerto con interés', async ({ page }) => {
+  test('C4 · Dispositivos: tocar un punto es uso real; tocar un registro es un clic muerto con interés', async ({ page }) => {
     await tk(page, 'concepto', 'C4').click();
     await tk(page, 'c4-punto', '21 oct').click();
-    await esperarEvento(page, 'valor_consultado', { indice: 1, es_ultimo: false });
+    await esperarEvento(page, 'valor_consultado', { indice: 1, es_ultimo: false, fuente: 'disp' });
+    await expect(pantalla(page, 'C4 Valores')).toContainText('1 h 12 min después del Losartán');
     await esperarEvento(page, 'concepto_completado', { concepto: 'C4', hito: 'valor_consultado' });
     await tk(page, 'c4-registro').click();
     await esperarEvento(page, 'dead_click', { track: 'c4-registro', screen_label: 'C4 Valores' });

@@ -27,16 +27,16 @@
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
 
   // ---------- Definiciones ----------
-  var LABELS = { intro: 'Portada', sistema: 'Sistema visual', hoy: 'Hoy', cal: 'Calendario', personas: 'Personas', asistente: 'Asistente',
+  var LABELS = { intro: 'Portada', sistema: 'Sistema visual', hoy: 'Hoy', cal: 'Calendario', alertas: 'Alertas', personas: 'Personas', asistente: 'Asistente',
     act: 'Detalle de actividad', cap: 'R2 Foto', rev: 'R2 Revisión', plan: 'R2 Plan', meds: 'Medicación', farm: 'C1 Farmacia',
     persona: 'Ficha de persona', perms: 'Permisos', cons: 'Consultas', venc: 'Vencimientos', docs: 'Documentos', doc: 'Detalle de documento',
-    hist: 'Historial', notas: 'Notas de cuidado', vals: 'C4 Valores', tras: 'C2 Traslado', wa: 'C3 WhatsApp', nueva: 'Nueva actividad',
+    hist: 'Historial', notas: 'Notas de cuidado', vals: 'C4 Valores', tras: 'C2 Ubicación', wa: 'C3 WhatsApp', nueva: 'Nueva actividad',
     bloqueo: 'Pantalla bloqueada', simple: 'Vista simple de Antonio', 'simple-meds': 'Mis medicamentos (Antonio)' };
   var CONCEPT_OF_SCREEN = { farm: 'C1', tras: 'C2', wa: 'C3', vals: 'C4' };
   var CONCEPTS = ['C1', 'C2', 'C3', 'C4'];
-  var CONCEPT_NAME = { C1: 'Pedir a la farmacia', C2: 'Traslado con acompañante', C3: 'Nido por WhatsApp', C4: 'Valores en el tiempo' };
+  var CONCEPT_NAME = { C1: 'Comprar medicamentos', C2: 'Ubicación en tiempo real', C3: 'WhatsApp con formulario', C4: 'Dispositivos de salud' };
   // Hito de «uso real» de cada concepto (eventos que manda Component).
-  var CONCEPT_HITO = { pedido_enviado: 'C1', acompanante_solicitado: 'C2', whatsapp_respuesta: 'C3', valor_consultado: 'C4' };
+  var CONCEPT_HITO = { pedido_enviado: 'C1', ubicacion_configurada: 'C2', whatsapp_respuesta: 'C3', valor_consultado: 'C4' };
   // Pasos de cada recorrido. «camino» son las pantallas que no cuentan como desvío.
   var TOURS = {
     R1: { nombre: 'Sofía revisa su día', pasos: ['abrir_tarjeta', 'tomada', 'deshacer'], final: 'deshacer', camino: ['hoy', 'act', 'hist'] },

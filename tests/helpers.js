@@ -1,8 +1,8 @@
 const { expect } = require('@playwright/test');
 
-// Errores que ya mostraba el prototipo antes de este trabajo: el navegador lee la plantilla cruda
-// (<polyline points="{{ … }}">) antes de que React la dibuje. Están documentados en prototype/README.md.
-const CONOCIDOS = [/<polyline> attribute points/, /Problem parsing points=/];
+// Errores conocidos que se ignoran. Los de <polyline> del gráfico de C4 se corrigieron el 28/11
+// (el gráfico ahora se dibuja como imagen de fondo), así que la lista queda vacía.
+const CONOCIDOS = [];
 
 // Junta errores de página y de consola. Ignora los conocidos, el favicon y los pedidos a PostHog
 // que el test bloquea a propósito.
