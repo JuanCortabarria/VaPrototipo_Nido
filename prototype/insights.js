@@ -30,7 +30,7 @@
   var LABELS = { intro: 'Portada', sistema: 'Sistema visual', hoy: 'Hoy', cal: 'Calendario', alertas: 'Alertas', personas: 'Personas', asistente: 'Asistente',
     act: 'Detalle de actividad', cap: 'R2 Foto', rev: 'R2 Revisión', plan: 'R2 Plan', meds: 'Medicación', farm: 'C1 Farmacia',
     persona: 'Ficha de persona', perms: 'Permisos', cons: 'Consultas', venc: 'Vencimientos', docs: 'Documentos', doc: 'Detalle de documento',
-    hist: 'Historial', notas: 'Notas de cuidado', vals: 'C4 Valores', tras: 'C2 Ubicación', wa: 'C3 WhatsApp', nueva: 'Nueva actividad',
+    hist: 'Historial', notas: 'Notas de cuidado', vals: 'C4 Valores', tras: 'C2 Ubicación', wa: 'C3 WhatsApp', nueva: 'Nueva actividad', edit: 'Editar actividad',
     bloqueo: 'Pantalla bloqueada', simple: 'Vista simple de Antonio', 'simple-meds': 'Mis medicamentos (Antonio)' };
   var CONCEPT_OF_SCREEN = { farm: 'C1', tras: 'C2', wa: 'C3', vals: 'C4' };
   var CONCEPTS = ['C1', 'C2', 'C3', 'C4'];

@@ -599,6 +599,7 @@ input,textarea{font-family:inherit}
           <div data-zone="nav" style="flex:none;height:44px;display:flex;align-items:center;position:relative;">
             <button onClick="{{ back }}" data-track="back" style="background:none;min-height:44px;padding:0 12px 0 8px;display:flex;align-items:center;gap:2px;color:#16243A;font-size:17px;max-width:150px;z-index:1;"><i class="ph ph-caret-left" style="font-size:22px;"></i><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ backLbl }}</span></button>
             <div style="position:absolute;left:120px;right:120px;text-align:center;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ navTitle }}</div>
+            <sc-if value="{{ hasNavEdit }}" hint-placeholder-val="{{ false }}"><button onClick="{{ navEdit }}" data-track="editar" style="position:absolute;right:4px;background:none;min-height:44px;padding:0 12px;color:#16243A;font-size:17px;font-weight:600;z-index:1;">Editar</button></sc-if>
           </div>
           <div style="flex:1;overflow-y:auto;animation:nidoPush .22s ease-out;position:relative;">
             <sc-if value="{{ scr.act }}" hint-placeholder-val="{{ false }}">
@@ -708,6 +709,17 @@ input,textarea{font-family:inherit}
   <sc-if value="{{ act.showPrep }}" hint-placeholder-val="{{ false }}">
     <div style="font-size:15px;font-weight:600;color:#556070;padding:24px 16px 6px;">Después de la consulta</div>
     <button onClick="{{ act.onCargar }}" style="width:100%;text-align:left;background:#fff;border-radius:14px;display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:56px;color:#16243A;font-size:17px;font-weight:600;"><i class="ph ph-camera" style="font-size:24px;"></i><span style="flex:1;">Cargar lo que indicó el médico</span><i class="ph ph-caret-right" style="font-size:16px;color:#98A2AE;"></i></button>
+  </sc-if>
+  <sc-if value="{{ act.hasChg }}" hint-placeholder-val="{{ false }}">
+    <div style="font-size:15px;font-weight:600;color:#556070;padding:24px 16px 6px;">Cambios</div>
+    <div style="background:#fff;border-radius:14px;overflow:hidden;">
+      <sc-for list="{{ act.chg }}" as="h" hint-placeholder-count="1">
+        <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-top:{{ h.bt }};">
+          <span style="flex:none;width:32px;height:32px;border-radius:50%;background:{{ h.c }};color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;">{{ h.ini }}</span>
+          <span style="flex:1;min-width:0;"><span style="display:block;font-size:16px;text-wrap:pretty;">{{ h.t }}</span><span style="display:block;font-size:13px;color:#556070;margin-top:2px;">{{ h.sub }}</span></span>
+        </div>
+      </sc-for>
+    </div>
   </sc-if>
   <sc-if value="{{ act.isConsulta }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:6px;justify-content:center;font-size:13px;color:#556070;padding:16px 16px 0;"><i class="ph ph-info" style="font-size:15px;"></i>Nido registra el turno; no lo reserva con la clínica.</div></sc-if>
 </div>
@@ -1365,6 +1377,79 @@ input,textarea{font-family:inherit}
   <button onClick="{{ nv.create }}" disabled="{{ nv.noTitle }}" style="width:100%;min-height:54px;margin-top:22px;border-radius:14px;background:#16243A;color:#fff;font-size:18px;font-weight:600;opacity:{{ nv.op }};">Crear actividad</button>
 </div>
 </sc-if>
+<sc-if value="{{ scr.edit }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Editar actividad" style="padding:4px 16px 32px;">
+  <div style="display:flex;align-items:center;gap:12px;padding:0 4px;">
+    <div style="flex:none;width:48px;height:48px;border-radius:50%;background:{{ ed.c }};color:#fff;font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:var(--fr);">{{ ed.ini }}</div>
+    <div style="min-width:0;">
+      <div style="font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.15;font-family:var(--fr);">{{ ed.para }}</div>
+      <div style="display:flex;align-items:center;gap:5px;font-size:15px;color:#556070;margin-top:2px;"><i class="{{ ed.ic }}" style="font-size:17px;"></i>{{ ed.tipo }}</div>
+    </div>
+  </div>
+  <sc-if value="{{ ed.hasRep }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:8px;margin-top:14px;padding:10px 12px;border-radius:12px;background:#E9EEF5;color:#16243A;font-size:14px;font-weight:600;"><i class="ph ph-repeat" style="font-size:18px;flex:none;"></i><span style="text-wrap:pretty;">{{ ed.repTxt }}</span></div></sc-if>
+
+  <div style="font-size:15px;font-weight:600;color:#556070;padding:20px 16px 6px;">Qué</div>
+  <sc-if value="{{ ed.notToma }}" hint-placeholder-val="{{ true }}">
+  <div style="background:#fff;border-radius:14px;overflow:hidden;">
+    <input value="{{ ed.title }}" onChange="{{ ed.onTitle }}" aria-label="Qué hay que hacer" style="width:100%;height:50px;border:0;outline:0;background:none;padding:0 16px;font-size:17px;color:#131A24;">
+    <input value="{{ ed.place }}" onChange="{{ ed.onPlace }}" placeholder="Dónde (opcional)" aria-label="Dónde" style="width:100%;height:50px;border:0;border-top:.5px solid rgba(20,32,52,.14);outline:0;background:none;padding:0 16px;font-size:17px;color:#131A24;">
+  </div>
+  </sc-if>
+  <sc-if value="{{ ed.isToma }}" hint-placeholder-val="{{ false }}">
+  <div style="background:#fff;border-radius:14px;padding:12px 16px;">
+    <div style="font-size:17px;font-weight:600;">{{ ed.title }}</div>
+    <div style="font-size:14px;color:#556070;margin-top:2px;">El medicamento y la dosis se cambian desde Medicación.</div>
+  </div>
+  </sc-if>
+
+  <div style="font-size:15px;font-weight:600;color:#556070;padding:20px 16px 6px;">Cuándo</div>
+  <div style="background:#fff;border-radius:14px;overflow:hidden;">
+    <sc-if value="{{ ed.notToma }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;align-items:center;padding:4px;min-height:56px;">
+      <button onClick="{{ ed.dPrev }}" aria-label="Día anterior" style="background:none;width:44px;height:44px;color:#16243A;"><i class="ph ph-caret-left" style="font-size:20px;"></i></button>
+      <span style="flex:1;text-align:center;font-size:17px;font-weight:600;">{{ ed.dLbl }}</span>
+      <button onClick="{{ ed.dNext }}" aria-label="Día siguiente" style="background:none;width:44px;height:44px;color:#16243A;"><i class="ph ph-caret-right" style="font-size:20px;"></i></button>
+    </div>
+    </sc-if>
+    <sc-if value="{{ ed.hasH }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;align-items:center;padding:4px;min-height:56px;border-top:{{ ed.hBt }};">
+      <button onClick="{{ ed.hPrev }}" aria-label="15 minutos antes" style="background:none;width:44px;height:44px;color:#16243A;"><i class="ph ph-minus-circle" style="font-size:26px;"></i></button>
+      <span style="flex:1;text-align:center;font-size:22px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;font-family:var(--fr);">{{ ed.h }}</span>
+      <button onClick="{{ ed.hNext }}" aria-label="15 minutos después" style="background:none;width:44px;height:44px;color:#16243A;"><i class="ph ph-plus-circle" style="font-size:26px;"></i></button>
+    </div>
+    </sc-if>
+    <sc-if value="{{ ed.notToma }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;align-items:center;gap:12px;padding:8px 16px;min-height:56px;border-top:.5px solid rgba(20,32,52,.14);">
+      <span style="flex:1;"><span style="display:block;font-size:17px;">Sin hora fija</span><span style="display:block;font-size:13px;color:#556070;">Para gestiones como «renovar la receta»</span></span>
+      <button onClick="{{ ed.onNh }}" role="switch" aria-checked="{{ ed.nh.on }}" aria-label="Sin hora fija" style="flex:none;width:51px;height:31px;border-radius:16px;background:{{ ed.nh.bg }};position:relative;padding:0;"><span style="position:absolute;top:2px;left:{{ ed.nh.kl }};width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:left .15s;"></span></button>
+    </div>
+    </sc-if>
+  </div>
+
+  <div style="font-size:15px;font-weight:600;color:#556070;padding:20px 16px 6px;">{{ ed.byLbl }}</div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+    <sc-for list="{{ ed.by }}" as="ch" hint-placeholder-count="2"><button onClick="{{ ch.on }}" aria-pressed="{{ ch.act }}" style="min-height:44px;padding:0 16px;border-radius:22px;background:{{ ch.bg }};color:{{ ch.fg }};font-size:15px;font-weight:600;">{{ ch.l }}</button></sc-for>
+  </div>
+  <div style="font-size:13px;color:#556070;padding:8px 16px 0;">{{ ed.byNote }}</div>
+
+  <div style="font-size:15px;font-weight:600;color:#556070;padding:20px 16px 6px;">Avisos</div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+    <sc-for list="{{ ed.avisos }}" as="ch" hint-placeholder-count="4"><button onClick="{{ ch.on }}" aria-pressed="{{ ch.act }}" style="min-height:44px;padding:0 14px;border-radius:22px;background:{{ ch.bg }};color:{{ ch.fg }};font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px;"><i class="{{ ch.ic }}" style="font-size:17px;"></i>{{ ch.l }}</button></sc-for>
+  </div>
+  <div style="font-size:13px;color:#556070;padding:8px 16px 0;">Los avisos se mueven solos si cambia la hora.</div>
+
+  <sc-if value="{{ ed.hasChg }}" hint-placeholder-val="{{ false }}">
+  <div style="margin-top:22px;padding:12px 14px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px #C5CDD6;">
+    <div style="font-size:14px;font-weight:600;color:#556070;">Vas a cambiar</div>
+    <sc-for list="{{ ed.chg }}" as="c" hint-placeholder-count="1"><div style="font-size:16px;margin-top:4px;text-wrap:pretty;">{{ c.t }}</div></sc-for>
+    <sc-if value="{{ ed.hasNotify }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:6px;font-size:14px;color:#556070;margin-top:8px;"><i class="ph ph-bell-ringing" style="font-size:16px;"></i>{{ ed.notifyTxt }}</div></sc-if>
+  </div>
+  </sc-if>
+
+  <button onClick="{{ ed.save }}" disabled="{{ ed.noChg }}" data-track="editar-guardar" style="width:100%;min-height:54px;margin-top:22px;border-radius:14px;background:#16243A;color:#fff;font-size:18px;font-weight:600;opacity:{{ ed.op }};">Guardar cambios</button>
+  <button onClick="{{ back }}" style="width:100%;background:none;min-height:44px;margin-top:6px;color:#16243A;font-size:16px;font-weight:600;">Cancelar</button>
+</div>
+</sc-if>
           </div>
           <div onPointerDown="{{ edge.down }}" onPointerUp="{{ edge.up }}" data-track="edge" data-zone="nav" title="Deslizá para volver" style="position:absolute;left:0;top:{{ m.edge }};bottom:0;width:16px;touch-action:none;"></div>
         </div>
@@ -1453,6 +1538,19 @@ input,textarea{font-family:inherit}
   <div style="font-size:13px;color:#556070;padding:8px 4px 0;">El aviso se mueve junto con la actividad.</div>
   </sc-if>
   <button onClick="{{ sx.onNp }}" style="width:100%;min-height:52px;margin-top:16px;border-radius:14px;background:#E9EDF2;color:#131A24;font-size:17px;font-weight:600;">No puedo</button>
+</sc-if>
+
+<sc-if value="{{ sh.alcance }}" hint-placeholder-val="{{ false }}">
+  <div style="font-size:15px;color:#556070;padding:0 4px 12px;">{{ sx.title }}</div>
+  <div style="background:#fff;border-radius:14px;overflow:hidden;">
+    <sc-for list="{{ sx.alc }}" as="o" hint-placeholder-count="2">
+      <button onClick="{{ o.on }}" data-track="alcance" data-id="{{ o.k }}" style="width:100%;background:none;text-align:left;display:flex;align-items:center;gap:14px;padding:10px 16px;min-height:68px;border-top:{{ o.bt }};">
+        <span style="flex:none;width:40px;height:40px;border-radius:11px;background:#E9EEF5;color:#16243A;display:flex;align-items:center;justify-content:center;"><i class="{{ o.ic }}" style="font-size:22px;"></i></span>
+        <span style="flex:1;"><span style="display:block;font-size:17px;font-weight:600;color:#131A24;">{{ o.t }}</span><span style="display:block;font-size:14px;color:#556070;text-wrap:pretty;">{{ o.d }}</span></span>
+      </button>
+    </sc-for>
+  </div>
+  <div style="display:flex;gap:6px;font-size:13px;color:#556070;padding:10px 4px 0;"><i class="ph ph-info" style="font-size:15px;"></i>Lo que ya se registró no cambia.</div>
 </sc-if>
 
 <sc-if value="{{ sh.np }}" hint-placeholder-val="{{ false }}">
@@ -1696,6 +1794,8 @@ class Component extends DCLogic {
     vacuna:{l:'Vacuna',ic:'ph ph-syringe',cta:'Hecho'}
   };
   NOW = 485; // 08:05, la hora fija de la demo
+  AV = {toma:['A la hora'], consulta:['1 día antes','2 horas antes'], estudio:['1 día antes','2 horas antes'], vacuna:['1 día antes'], cuidado:['15 min antes'], gestion:['A la hora']};
+  AVL = ['A la hora','15 min antes','1 hora antes','2 horas antes','1 día antes'];
   state = this.seed();
   seed() {
     const all = {agenda:true,salud:true,med:true};
@@ -1710,8 +1810,8 @@ class Component extends DCLogic {
         {id:'a6',t:'consulta',para:'mateo',title:'Control pediátrico',d:18,h:'15:00',by:'sofia',verb:'Lo lleva',place:'Policlínica Centro · consultorio 2',st:'pend'}
       ],
       meds:{
-        los:{name:'Losartán 50 mg',dose:'1 comprimido',sched:'08:00 · todos los días',unit:'comprimidos',stock:18,per:1,vence:'Vence en marzo 2027',receta:'Receta: vence en 12 días (24 nov)',recWarn:true,src:'Indicación del 3 nov'},
-        ato:{name:'Atorvastatina 20 mg',dose:'1 comprimido',sched:'21:00 · todos los días',unit:'comprimidos',stock:6,per:1,vence:'Vence en agosto 2027',receta:'Receta: vigente hasta el 15 ene',src:'Indicación del 3 nov'},
+        los:{name:'Losartán 50 mg',dose:'1 comprimido',sched:'08:00 · todos los días',h:'08:00',by:'rosa',unit:'comprimidos',stock:18,per:1,vence:'Vence en marzo 2027',receta:'Receta: vence en 12 días (24 nov)',recWarn:true,src:'Indicación del 3 nov'},
+        ato:{name:'Atorvastatina 20 mg',dose:'1 comprimido',sched:'21:00 · todos los días',h:'21:00',by:'rosa',unit:'comprimidos',stock:6,per:1,vence:'Vence en agosto 2027',receta:'Receta: vigente hasta el 15 ene',src:'Indicación del 3 nov'},
         par:{name:'Paracetamol 500 mg',dose:'1 comprimido',sched:'Si hay dolor · sin horario',unit:'comprimidos',stock:10,per:0,prn:true,vence:'Vence en enero 2028',receta:'Sin receta',src:'Indicación del 3 nov'}
       },
       medOrder:['los','ato','par'], repDays:7,
@@ -1817,6 +1917,7 @@ class Component extends DCLogic {
     if (a.ask) return {t:(a.askBy === v ? 'Le pediste a ' + P[a.ask].n : P[a.askBy || 'sofia'].n + ' le pidió a ' + P[a.ask].n) + ' · esperando respuesta', ic:'ph ph-hourglass-medium'};
     if (a.repro) return {t:'A reprogramar · hay una gestión creada', ic:'ph ph-calendar-dots'};
     if (a.snz) return {t:'Pospuesta · era a las ' + a.snz, ic:'ph ph-clock-clockwise'};
+    if (a.once) { const o = a.once, P2 = this.P, dif = []; if (o.h !== a.h) dif.push('a las ' + (o.h || 'sin hora')); if (o.by !== a.by) dif.push('lo hace ' + P2[o.by].n); if (dif.length) return {t:'Cambiada solo esta vez · normalmente ' + dif.join(' y '), ic:'ph ph-pencil-simple'}; }
     if (a.t === 'consulta' && a.st === 'pend' && this.sees(a.para, 'salud')) { const n = this.getPrep(a.id).est.filter(e => !e.doc).length; if (n) return {k:'est', t: n === 1 ? 'Falta el resultado de un estudio' : 'Faltan ' + n + ' resultados de estudios', ic:'ph ph-warning'}; }
     return null;
   }
@@ -1835,7 +1936,7 @@ class Component extends DCLogic {
 
   vShell() {
     const s = this.state, P = this.P, top = this.top(), n = s.stack.length;
-    const titles = {act:'', cap:'Nueva indicación', rev:'Revisión', plan:'Plan propuesto', meds:'Medicación', farm:'Comprar', persona:'', perms:'Privacidad', docs:'Documentos', doc:'Documento', hist:'Historial', notas:'Notas de cuidado', vals:'Valores', tras:'Ubicación', wa:'WhatsApp', nueva:'Nueva actividad', venc:'Vencimientos', cons:'Consultas'};
+    const titles = {act:'', cap:'Nueva indicación', rev:'Revisión', plan:'Plan propuesto', meds:'Medicación', farm:'Comprar', persona:'', perms:'Privacidad', docs:'Documentos', doc:'Documento', hist:'Historial', notas:'Notas de cuidado', vals:'Valores', tras:'Ubicación', wa:'WhatsApp', nueva:'Nueva actividad', edit:'Editar', venc:'Vencimientos', cons:'Consultas'};
     const tabN = {hoy:'Hoy', cal:'Calendario', alertas:'Alertas', personas:'Personas', asistente:'Asistente'};
     const tname = x => x.s === 'persona' ? P[x.pid].n : x.s === 'act' ? this.T[(this.act(x.id) || {t:'gestion'}).t].l : titles[x.s];
     const tabC = {}, toTab = {}, tab = {};
@@ -1858,15 +1959,16 @@ class Component extends DCLogic {
       isSistema: s.page === 'sistema', toSistema: () => { this.setState({page:'sistema'}); window.scrollTo(0, 0); },
       scale:s.scale, tab, tabC, toTab, tabs, nAl, hasStack: n > 0, scr:{[top.s || '_']:true}, back:this.back,
       backLbl: n > 1 ? (tname(s.stack[n - 2]) || 'Atrás') : tabN[s.tab], navTitle: n ? tname(top) : '',
+      hasNavEdit: top.s === 'act' && !!this.act(top.id) && this.canEdit(this.act(top.id)), navEdit: () => this.startEdit(top.id),
       edge:{down: e => { this._ex = e.clientX; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {} }, up: e => { if (e.clientX - this._ex > 50) this.back(); }},
       hasToast: !!s.toast && !s.lock, toastMsg: s.toast ? s.toast.msg : '', toastUndo: !!(s.toast && s.toast.undo), undo:this.undo,
       toastBottom: s.viewer === 'antonio' ? (mob ? '104px' : '120px') : (mob ? '72px' : '95px'),
       hasSheet: !!s.sheet && !s.lock, sh:{[s.sheet ? s.sheet.k : '_']:true}, closeSheet: () => this.setState({sheet:null}),
-      sheetTitle: s.sheet ? ({plus:'Agregar', mas:'Posponer o avisar', np: s.sheet.step === 2 ? '¿Qué hacemos?' : 'No puedo', omit:'Omitir toma', resumen:'Resumen de medicación', adj:'Adjuntar desde documentos', addp:'Agregar persona', nota:'Nota de cuidado', day:s.sheet.title, ayuda:'Necesito ayuda', paste:'Pegar mensaje del turno', files:'Subir desde archivos'})[s.sheet.k] || '' : '',
+      sheetTitle: s.sheet ? ({plus:'Agregar', mas:'Posponer o avisar', np: s.sheet.step === 2 ? '¿Qué hacemos?' : 'No puedo', omit:'Omitir toma', resumen:'Resumen de medicación', adj:'Adjuntar desde documentos', addp:'Agregar persona', nota:'Nota de cuidado', day:s.sheet.title, ayuda:'Necesito ayuda', alcance:'¿A qué aplica el cambio?', paste:'Pegar mensaje del turno', files:'Subir desde archivos'})[s.sheet.k] || '' : '',
       openPlus: () => this.sheet('plus'), lock:s.lock, clock: s.lock ? '15:30' : '8:05', sbColor: s.lock ? '#fff' : '#131A24',
       hasHint: !!s.hint, hint: s.hint || {}, hintOff: () => this.setState({hint:null}),
       // Antes de volver a la portada, insights.js puede mostrar la encuesta del concepto; cerrarla sigue el camino.
-      toIntro: () => { const leave = () => { this.setState({page:'intro', hint:null}); window.scrollTo(0, 0); }; if (!this.ins('antesDeSalir', leave)) leave(); }, reset: () => { this.setState(Object.assign({alDis:null, vd:null, prep:null, r2:null, docs:null, notas:null, chats:null, pastDocs:null, consMode:null, help:false, aq:'', farm:null, tras:null, wa:null, nv:null, cal:null, qv:'', simple:null, df:null, vals:null}, this.seed(), {page:'app', scale:s.scale, mobile:s.mobile, vh:s.vh})); },
+      toIntro: () => { const leave = () => { this.setState({page:'intro', hint:null}); window.scrollTo(0, 0); }; if (!this.ins('antesDeSalir', leave)) leave(); }, reset: () => { this.setState(Object.assign({ed:null, alDis:null, vd:null, prep:null, r2:null, docs:null, notas:null, chats:null, pastDocs:null, consMode:null, help:false, aq:'', farm:null, tras:null, wa:null, nv:null, cal:null, qv:'', simple:null, df:null, vals:null}, this.seed(), {page:'app', scale:s.scale, mobile:s.mobile, vh:s.vh})); },
       vw: prof.map(([k]) => ({n:P[k].n, c:P[k].c, ini:P[k].n[0], on:setV(k), bg: s.viewer === k ? '#131A24' : 'transparent', fg: s.viewer === k ? '#fff' : '#131A24', ring: s.viewer === k ? '#131A24' : 'transparent'})),
       profiles: prof.map(([k, desc]) => ({n:P[k].n, c:P[k].c, ini:P[k].n[0], desc, on:setV(k)})),
       go:{r1: () => this.go({hint:null})},
@@ -1906,7 +2008,7 @@ class Component extends DCLogic {
     if (this.sees('antonio', 'med')) s.medOrder.forEach(k => { const m = s.meds[k], d = this.days(m); if (d !== null && d <= s.repDays) add('stock-' + k, 'antonio', m.name + ': quedan ~' + d + ' días', 'Conviene reponer pronto', 'ph ph-package', 'att', 'Comparar precios', () => { this.ev('alerta_accion', {alerta:'stock', med:k}); this.setState({tab:'alertas', farm:null, stack:[{s:'persona', pid:'antonio'}, {s:'meds', pid:'antonio'}, {s:'farm', pid:'antonio', med:k}]}); }); });
     if (this.sees('antonio', 'salud')) add('receta-los', 'antonio', 'Receta de Losartán: vence en 12 días', 'Vence el 24 nov', 'ph ph-receipt', 'att', 'Ver receta', () => { this.ev('alerta_accion', {alerta:'receta'}); goP('antonio', [{s:'venc', pid:'antonio'}])(); });
     if (v === 'sofia') add('carne-sofia', 'sofia', 'Tu carné de salud vence en 30 días', 'Vence el 12 dic · conviene sacar hora', 'ph ph-identification-card', 'att', 'Ver vencimiento', () => { this.ev('alerta_accion', {alerta:'carne'}); goP('sofia', [{s:'venc', pid:'sofia'}])(); });
-    Object.keys(P).forEach(pid => this.histFor(pid).filter(h => h.by !== v).slice(0, 2).forEach(h => nov.push({para:pid, t:P[h.by].n + ' registró ' + h.text.charAt(0).toLowerCase() + h.text.slice(1), sub:h.day.replace(/ · .*$/, '') + ' · ' + h.at, ic:{toma:'ph ph-pill', doc:'ph ph-file-text', cuidado:'ph ph-hand-heart', vacuna:'ph ph-syringe'}[h.k] || 'ph ph-check-circle'})));
+    Object.keys(P).forEach(pid => this.histFor(pid).filter(h => h.by !== v).slice(0, 2).forEach(h => nov.push({para:pid, t:P[h.by].n + (h.chg ? ' ' : ' registró ') + h.text.charAt(0).toLowerCase() + h.text.slice(1), sub:h.day.replace(/ · .*$/, '') + ' · ' + h.at, ic:{toma:'ph ph-pill', doc:'ph ph-file-text', cuidado:'ph ph-hand-heart', vacuna:'ph ph-syringe'}[h.k] || 'ph ph-check-circle'})));
     if (v === 'sofia') s.permLog.filter(l => l.pid === 'antonio').slice(0, 1).forEach(l => nov.push({para:'antonio', t:l.text, sub:l.when, ic:'ph ph-lock-key'}));
     return {at, nov: nov.slice(0, 5)};
   }
@@ -1968,7 +2070,8 @@ class Component extends DCLogic {
     const s = this.state, P = this.P, c = this.card(a, true), m = a.med ? s.meds[a.med] : null, pr = this.getPrep(a.id);
     const isC = a.t === 'consulta', showPrep = isC && this.sees(a.para, 'salud'), hasMeds = a.para === 'antonio' && this.sees('antonio', 'med');
     const who = a.by === s.viewer ? 'Vos' : P[a.by].n;
-    const avis = {toma:'A la hora · se repite a los 15 y 30 min', consulta:'1 día antes · 2 horas antes', estudio:'1 día antes · 2 horas antes', gestion:'El mismo día, a la mañana', cuidado:'30 minutos antes', vacuna:'1 día antes'}[a.t];
+    const avis = !a.h ? 'El mismo día, a la mañana' : (a.av || this.AV[a.t]).join(' · ') + (a.t === 'toma' ? ' · insiste a los 15 y 30 min' : ''), rp = this.repOf(a);
+    const chg = s.hist.filter(h => h.aid === a.id && h.chg).map((h, i) => ({t:P[h.by].n + ' ' + h.text.charAt(0).toLowerCase() + h.text.slice(1), sub:h.day.replace(/ · .*$/, '') + ' · ' + h.at, c:P[h.by].c, ini:P[h.by].n[0], bt: i ? '.5px solid rgba(20,32,52,.14)' : 'none'}));
     const addQ = () => { const t = (s.qv || '').trim(); if (!t) return; this.setPrep(a.id, {q: pr.q.concat([t])}); this.setState({qv:''}); this.ev('pregunta_medico_agregada', {act_id:a.id, desde:'consulta'}); };
     const miss = pr.est.filter(e => !e.doc), stK = (this.status(a) || {}).k;
     if (stK === 'est') c.hasStatus = false; // en el detalle se dice con nombre y apellido, bajo «Antes de ir»
@@ -1979,8 +2082,9 @@ class Component extends DCLogic {
       hasMedLink: !!m && this.sees(a.para, 'med'), toMed: () => this.push('meds', {pid:a.para}),
       medLinkD: m ? (this.days(m) === null ? 'Quedan ' + m.stock + ' ' + m.unit : 'Quedan ~' + this.days(m) + ' días') + ' · stock, receta y reposición' : '',
       medLinkC: m && this.days(m) !== null && this.days(m) <= s.repDays ? '#7A4A00' : '#556070', medLinkW: m && this.days(m) !== null && this.days(m) <= s.repDays ? 600 : 400, isConsulta: isC, showPrep, hasMeds: showPrep && hasMeds, logN: hasMeds ? '4' : '3',
-      rows: this.rows(m ? [['Dosis', m.dose], ['Hora', a.h], ['Quién', this.whoLine(a)], ['Stock', m.stock + ' ' + m.unit], ['Aviso', avis]]
-        : [a.place && ['Dónde', a.place], ['Quién', this.whoLine(a)], a.motivo && ['Origen', a.motivo], ['Aviso', avis]]),
+      rows: this.rows(m ? [['Dosis', m.dose], ['Hora', a.h], rp && ['Se repite', rp], ['Quién', this.whoLine(a)], ['Stock', m.stock + ' ' + m.unit], ['Aviso', avis]]
+        : [a.place && ['Dónde', a.place], rp && ['Se repite', rp], ['Quién', this.whoLine(a)], a.motivo && ['Origen', a.motivo], ['Aviso', avis]]),
+      chg, hasChg: chg.length > 0,
       askMine: !!a.ask && a.askBy === s.viewer, askN: a.ask ? P[a.ask].n : '', askAccept: () => this.askReply(a.id, true), askCancel: () => this.askReply(a.id, false),
       est: pr.est.map((e, i) => ({n:e.n, missing:!e.doc, st: e.doc ? 'Resultado adjunto' : 'Falta el resultado', ic: e.doc ? 'ph-fill ph-check-circle' : 'ph-fill ph-x-circle', col: e.doc ? '#1F6B43' : '#B42318', bt: i ? '.5px solid rgba(20,32,52,.14)' : 'none', onAdj: () => this.sheet('adj', {id:a.id, i})})),
       noEst: !pr.est.length,
@@ -2050,6 +2154,11 @@ class Component extends DCLogic {
         {t:'Nota de cuidado', d:'Qué pasó, cuándo y qué se hizo', ic:'ph ph-note-pencil', on: () => this.sheet('nota', {que:'', hizo:'', foto:false})}
       ].filter(Boolean).map((r, i) => Object.assign(r, {bt: i ? sep : 'none'}));
     }
+    if (sh.k === 'alcance' && a) {
+      const cual = a.d === 12 ? 'la de hoy' : a.d === 13 ? 'la de mañana' : 'la del ' + this.dayLbl(a.d).toLowerCase();
+      sx.alc = [{k:'una', t:'Solo esta vez', d:'Cambia solo ' + cual + '. Las próximas quedan como estaban.', ic:'ph ph-calendar-dot'}, {k:'proximas', t:'Esta y las próximas', d:'Cambia ' + cual + ' y todas las que siguen.', ic:'ph ph-repeat'}]
+        .map((o, i) => Object.assign(o, {bt: i ? sep : 'none', on: () => this.applyEdit(a.id, o.k)}));
+    }
     if (sh.k === 'mas' && a) {
       sx.canSnooze = !!a.h; sx.snz = [[10,'10 min'],[30,'30 min'],[60,'1 h']].map(([m, l]) => ({l, on: () => this.snooze(a.id, m)}));
       sx.onNp = () => this.sheet('np', {id:a.id, step:1, motivo:'', modo:null, who:null, origen: sh.via === 'swipe' ? 'swipe' : 'posponer'});
@@ -2083,7 +2192,7 @@ class Component extends DCLogic {
     const s = this.state, r = s.r2, P = this.P, undo = this.snap(); undo.stack = s.stack; undo.docs = s.docs || null; undo.tab = s.tab; undo.pastDocs = s.pastDocs || null;
     const id = 'm' + Date.now(), unit = /c[áa]ps/i.test(r.dosis) ? 'cápsulas' : 'comprimidos', qty = r.sinFin ? 30 : (parseInt(r.dur, 10) || 30);
     const h = (r.frec.match(/\d{1,2}:\d{2}/) || ['08:00'])[0].padStart(5, '0'), by = r.para === 'antonio' ? 'rosa' : s.viewer;
-    const meds = Object.assign({}, s.meds, {[id]:{para:r.para, name:r.med, dose:r.dosis || 'Como figura en la indicación', sched:r.frec || 'Sin horario', unit, stock:0, per:1, vence:'sin vencimiento cargado', receta: r.receta ? 'Receta: vence el ' + r.receta : 'Receta: sin fecha cargada', src:'Indicación de hoy'}});
+    const meds = Object.assign({}, s.meds, {[id]:{para:r.para, name:r.med, dose:r.dosis || 'Como figura en la indicación', sched:r.frec || 'Sin horario', h, by, unit, stock:0, per:1, vence:'sin vencimiento cargado', receta: r.receta ? 'Receta: vence el ' + r.receta : 'Receta: sin fecha cargada', src:'Indicación de hoy'}});
     const add = [], n = Date.now();
     if (r.pT) add.push({id:'t' + n, t:'toma', para:r.para, title:'Tomar ' + r.med, d:13, h, by, verb:'Lo hace', med:id, st:'pend'});
     if (r.pC) add.push({id:'c' + n, t:'gestion', para:r.para, title:'Comprar o retirar ' + r.med + ' · ' + qty + ' ' + unit, d:13, h:'', due:'Antes del sábado', by:s.viewer, verb:'Lo hace', st:'pend', sens:true});
@@ -2395,7 +2504,7 @@ class Component extends DCLogic {
     const list = this.dayItems(c.sel);
     const nv = s.nv || this.nvDefault(), upn = x => this.setState({nv:Object.assign({}, nv, x)});
     const chip = (l, act, on, x) => Object.assign({l, on, act, bg: act ? '#131A24' : '#fff', fg: act ? '#fff' : '#131A24'}, x || {});
-    const defAv = {consulta:['1 día antes','2 horas antes'], estudio:['1 día antes','2 horas antes'], vacuna:['1 día antes'], cuidado:['15 min antes'], gestion:['A la hora']}, av = nv.av || defAv[nv.t];
+    const av = nv.av || this.AV[nv.t];
     const bys = [v].concat(Object.keys(P).filter(k => k !== v && k !== nv.para && this.perm(nv.para, k, 'agenda')));
     return {
       cl:{modes:[seg('Semana', c.mode === 'sem', () => up({mode:'sem'})), seg('Mes', c.mode === 'mes', () => up({mode:'mes'}))], isWeek: c.mode === 'sem', isMonth: c.mode === 'mes',
@@ -2412,7 +2521,7 @@ class Component extends DCLogic {
         by: bys.map(k => chip(k === v ? 'Yo' : P[k].n, nv.by === k, () => upn({by:k}))), rep: ['No','Cada día','Cada semana'].map(l => seg(l, nv.rep === l, () => upn({rep:l}))),
         tipoLbl:this.T[nv.t].l.toLowerCase(), avisos: ['A la hora','15 min antes','1 hora antes','2 horas antes','1 día antes'].map(l => { const on = av.indexOf(l) >= 0; return chip(l, on, () => upn({av: on ? av.filter(x => x !== l) : av.concat([l])}), {ic: on ? 'ph-fill ph-bell-ringing' : 'ph ph-bell-slash', bg: on ? '#131A24' : '#EEF1F5', fg: on ? '#fff' : '#556070'}); }),
         noTitle:!nv.title.trim(), op: nv.title.trim() ? 1 : .4,
-        create: () => { const undo = this.snap(); undo.stack = s.stack; const a = {id:'n' + Date.now(), t:nv.t, para:nv.para, title:nv.title.trim(), d:nv.d, h: nv.nh ? '' : nv.h, due: nv.d === 12 ? 'Hoy' : nv.d === 13 ? 'Mañana' : 'Para el ' + this.dow(nv.d).toLowerCase() + ' ' + nv.d, by:nv.by, verb:'Lo hace', place:nv.place, st:'pend'};
+        create: () => { const undo = this.snap(); undo.stack = s.stack; const a = {id:'n' + Date.now(), t:nv.t, para:nv.para, title:nv.title.trim(), d:nv.d, h: nv.nh ? '' : nv.h, due: nv.d === 12 ? 'Hoy' : nv.d === 13 ? 'Mañana' : 'Para el ' + this.dow(nv.d).toLowerCase() + ' ' + nv.d, by:nv.by, verb:'Lo hace', place:nv.place, st:'pend', rep:nv.rep, av: nv.av ? av : null};
           this.setState({acts:s.acts.concat([a]), stack:s.stack.slice(0, -1), nv:null, hist:this.log(nv.para, 'Actividad creada: ' + a.title, 'gestion')});
           this.ev('actividad_creada', {tipo:nv.t, para:nv.para, desde_mensaje:!!nv.pasted, repetir:nv.rep, con_hora:!nv.nh, avisos:av.length, lo_hace_otro: nv.by !== v});
           this.toast('Actividad creada · ' + this.when(a), undo, {accion:'actividad_creada'}); }}
@@ -2465,17 +2574,78 @@ class Component extends DCLogic {
     const mine = s.acts.filter(a => a.para === 'antonio' && a.st === 'pend' && (a.t !== 'gestion' || a.by === 'antonio'));
     const item = (a, cta) => ({time:a.h || a.due, ic:this.T[a.t].ic.replace('ph ph-', 'ph-fill ph-'), title:a.title, sub:sub(a), hasCta:cta, cta: a.t === 'toma' ? 'Tomada' : 'Hecho', on: () => this.complete(a.id, null, null, 'vista_simple')});
     const hoy = mine.filter(a => a.d === 12).sort((a, b) => (a.h || '99').localeCompare(b.h || '99')).map(a => item(a, true));
-    const man = mine.filter(a => a.d === 13).concat([{t:'toma', title:'Tomar Losartán 50 mg', h:'08:00', by:'rosa'}, {t:'toma', title:'Tomar Atorvastatina 20 mg', h:'21:00', by:'rosa'}]).sort((a, b) => (a.h || '99').localeCompare(b.h || '99')).map(a => item(a, false));
+    const man = mine.filter(a => a.d === 13).concat(s.medOrder.map(k => s.meds[k]).filter(m => (m.para || 'antonio') === 'antonio' && !m.prn && m.h && !s.acts.some(a => a.d === 13 && a.para === 'antonio' && a.title === 'Tomar ' + m.name)).map(m => ({t:'toma', title:'Tomar ' + m.name, h:m.h, by:m.by || 'rosa'}))).sort((a, b) => (a.h || '99').localeCompare(b.h || '99')).map(a => item(a, false));
     const list = sim.tab === 'hoy' ? hoy : man;
     const tab = (k, l) => ({l, on: () => up({tab:k}), bg: sim.tab === k ? '#131A24' : '#fff', fg: sim.tab === k ? '#fff' : '#131A24'});
     return {lk, sp:{home:!sim.meds, meds:!!sim.meds, tabs:[tab('hoy', 'Hoy'), tab('man', 'Mañana')], list, empty:!list.length, emptyT: sim.tab === 'hoy' ? 'No queda nada para hoy' : 'Nada para mañana',
       dateLbl: sim.tab === 'hoy' ? 'Jueves 12 de noviembre' : 'Viernes 13 de noviembre', toMeds: () => up({meds:true}), toHome: () => up({meds:false}), help: () => this.sheet('ayuda'),
       medList: s.medOrder.filter(k => (s.meds[k].para || 'antonio') === 'antonio').map(k => ({name:s.meds[k].name, sched:s.meds[k].dose + ' · ' + s.meds[k].sched, stock:'Quedan ' + s.meds[k].stock})) }};
   }
+  // Editar una actividad (RF-ACT-03/04/08/09, RF-AVI-08)
+  repOf(a) { const m = a.med ? this.state.meds[a.med] : null; if (a.t === 'toma' && m && !m.prn) return 'Todos los días'; return a.rep && a.rep !== 'No' ? a.rep : null; }
+  need(a) { return a.t === 'toma' ? 'med' : 'agenda'; }
+  canEdit(a) { const v = this.state.viewer; return v !== 'antonio' && a.st === 'pend' && (v === a.para || this.perm(a.para, v, this.need(a))); }
+  byOpts(a) { const v = this.state.viewer, k = this.need(a), o = [a.by];
+    if (v === a.para || this.perm(a.para, v, k)) o.push(v);
+    Object.keys(this.P).forEach(p => { if (p !== a.para && this.perm(a.para, p, k)) o.push(p); });
+    return o.filter((x, i) => o.indexOf(x) === i); }
+  edFrom(a) { return {id:a.id, title:a.title, place:a.place || '', d:a.d, h:a.h || '10:00', nh:!a.h, by:a.by, av:(a.av || this.AV[a.t]).slice()}; }
+  startEdit(id) { const a = this.act(id); if (!a || !this.canEdit(a)) return; this.setState({ed:this.edFrom(a)}); this.push('edit', {id}); this.ev('editar_abierto', {act_id:id, tipo:a.t, repite:!!this.repOf(a)}); }
+  edDiff(a, e) {
+    const P = this.P, ch = [], toma = a.t === 'toma', nh = toma ? false : e.nh, newH = nh ? '' : e.h;
+    if (!toma && e.title.trim() && e.title.trim() !== a.title) ch.push({k:'titulo', t:'Nombre: «' + e.title.trim() + '»'});
+    if (!toma && (e.place || '') !== (a.place || '')) ch.push({k:'lugar', t:'Lugar: ' + (e.place || 'sin lugar')});
+    if (!toma && e.d !== a.d) ch.push({k:'dia', t:'Día: ' + this.dayLbl(a.d) + ' → ' + this.dayLbl(e.d)});
+    if (newH !== (a.h || '')) ch.push({k:'hora', t:'Hora: ' + (a.h || 'sin hora') + ' → ' + (newH || 'sin hora fija')});
+    if (e.by !== a.by) ch.push({k:'responsable', t:(toma ? 'La registra: ' : 'Lo hace: ') + P[a.by].n + ' → ' + P[e.by].n});
+    if (e.av.join('|') !== (a.av || this.AV[a.t]).join('|')) ch.push({k:'avisos', t:'Avisos: ' + (e.av.length ? e.av.join(', ').toLowerCase() : 'ninguno')});
+    return ch;
+  }
+  edNotify(a, e) { const v = this.state.viewer, ch = this.edDiff(a, e).filter(c => c.k !== 'avisos'); if (!ch.length) return [];
+    return [a.by, e.by].filter((x, i, arr) => arr.indexOf(x) === i && x !== v && x !== 'antonio'); }
+  saveEdit() { const a = this.act(this.state.ed.id); if (!a || !this.edDiff(a, this.state.ed).length) return;
+    if (this.repOf(a)) this.sheet('alcance', {id:a.id}); else this.applyEdit(a.id, 'unica'); }
+  applyEdit(id, scope) {
+    const s = this.state, P = this.P, a = this.act(id), e = s.ed; if (!a || !e) return;
+    const ch = this.edDiff(a, e); if (!ch.length) return;
+    const undo = this.snap(); undo.stack = s.stack.filter(x => x.s !== 'edit'); undo.ed = null;
+    const toma = a.t === 'toma', newH = toma || !e.nh ? e.h : '';
+    const patch = {h:newH, by:e.by, av:e.av, snz:null};
+    if (!toma) Object.assign(patch, {title:e.title.trim() || a.title, place:e.place, d:e.d, due: newH ? a.due : (e.d === 12 ? 'Hoy' : e.d === 13 ? 'Mañana' : 'Para el ' + this.dow(e.d).toLowerCase() + ' ' + e.d)});
+    if (ch.some(c => c.k === 'hora' || c.k === 'dia')) patch.repro = false;
+    const base = a.once || {h:a.h, by:a.by};
+    patch.once = scope === 'una' && (base.h !== newH || base.by !== e.by) ? base : null;
+    let meds = s.meds;
+    if (scope === 'proximas' && toma && a.med) { const m = s.meds[a.med];
+      meds = Object.assign({}, s.meds, {[a.med]: Object.assign({}, m, {h:newH, by:e.by, sched:(m.sched || '').replace(/^\d{1,2}:\d{2}/, newH)})}); }
+    const notify = this.edNotify(a, e), sc = {una:' · solo esta vez', proximas:' · esta y las próximas', unica:''}[scope];
+    const text = 'Cambió «' + a.title + '»: ' + ch.map(c => c.t.replace(/^([^:]+):/, '$1').replace(/^./, x => x.toLowerCase())).join(', ') + sc;
+    this.setState({acts: s.acts.map(x => x.id === id ? Object.assign({}, x, patch) : x), meds, hist:this.log(a.para, text, toma ? 'toma' : 'gestion', {aid:id, chg:true, notify}), stack:s.stack.filter(x => x.s !== 'edit'), sheet:null, ed:null});
+    this.ev('actividad_editada', {act_id:id, tipo:a.t, alcance:scope, campos:ch.map(c => c.k).join(','), avisados:notify.length});
+    this.toast('Cambios guardados' + (notify.length ? ' · le avisamos a ' + notify.map(k => P[k].n).join(' y ') : ''), undo, {accion:'editar', act_id:id});
+  }
+  vEdit() {
+    const top = this.top(), a = top.s === 'edit' ? this.act(top.id) : null;
+    if (!a) return {ed:{}};
+    const s = this.state, P = this.P, v = s.viewer, e = s.ed && s.ed.id === a.id ? s.ed : this.edFrom(a), up = x => this.setState({ed:Object.assign({}, e, x)});
+    const toma = a.t === 'toma', rp = this.repOf(a), chip = (l, act, on, x) => Object.assign({l, on, act: act ? 'true' : 'false', bg: act ? '#131A24' : '#fff', fg: act ? '#fff' : '#131A24'}, x || {});
+    const ch = this.edDiff(a, e), notify = this.edNotify(a, e), opts = this.byOpts(a);
+    return {ed:{c:P[a.para].c, ini:P[a.para].n[0], para:'Para ' + P[a.para].n, ic:this.T[a.t].ic, tipo:this.T[a.t].l,
+      hasRep: !!rp, repTxt: 'Se repite: ' + (rp || '').toLowerCase() + '. Al guardar elegís si cambia solo esta vez o también las próximas.',
+      isToma: toma, notToma: !toma, title:e.title, onTitle: x => up({title:x.target.value}), place:e.place, onPlace: x => up({place:x.target.value}),
+      dLbl: e.d <= 13 ? this.dayFull(e.d).replace(/^./, x => x.toUpperCase()) : this.dow(e.d) + ' ' + e.d + ' de nov', dPrev: () => up({d:Math.max(12, e.d - 1)}), dNext: () => up({d:Math.min(30, e.d + 1)}),
+      h:e.h, hasH: toma || !e.nh, hBt: toma ? 'none' : '.5px solid rgba(20,32,52,.14)', hPrev: () => up({h:this.stepH(e.h, -15)}), hNext: () => up({h:this.stepH(e.h, 15)}), nh:this.swv(e.nh), onNh: () => up({nh:!e.nh}),
+      byLbl: toma ? 'Quién la registra' : 'Quién lo hace', by: opts.map(k => chip(k === v ? 'Yo' : P[k].n, e.by === k, () => up({by:k}))),
+      byNote: toma ? 'Solo aparecen quienes pueden registrar la medicación de ' + P[a.para].n + '.' : 'Solo aparecen quienes ven la agenda de ' + P[a.para].n + '.',
+      avisos: this.AVL.map(l => { const on = e.av.indexOf(l) >= 0; return chip(l, on, () => up({av: on ? e.av.filter(x => x !== l) : this.AVL.filter(x => x === l || e.av.indexOf(x) >= 0)}), {ic: on ? 'ph-fill ph-bell-ringing' : 'ph ph-bell-slash', bg: on ? '#131A24' : '#EEF1F5', fg: on ? '#fff' : '#556070'}); }),
+      chg: ch, hasChg: ch.length > 0, noChg: !ch.length, op: ch.length ? 1 : .4,
+      hasNotify: notify.length > 0, notifyTxt: 'Le vamos a avisar a ' + notify.map(k => P[k].n).join(' y ') + '.',
+      save: () => this.saveEdit()}};
+  }
   /*MORE*/
   renderVals() {
     const out = {};
-    ['vShell','vAlertas','vHoy','vAct','vR2','vMeds','vPersona','vCons','vDocs','vMisc','vCal','vAsis','vSheets','vSimple'].forEach(k => { if (this[k]) Object.assign(out, this[k]()); });
+    ['vShell','vAlertas','vHoy','vAct','vEdit','vR2','vMeds','vPersona','vCons','vDocs','vMisc','vCal','vAsis','vSheets','vSimple'].forEach(k => { if (this[k]) Object.assign(out, this[k]()); });
     // Medición: línea de privacidad, encuesta, pregunta de rol y misiones (insights.js). Va al final para poder poner el título de sus hojas.
     Object.assign(out, this.ins('vals') || {ia:{}});
     return out;
