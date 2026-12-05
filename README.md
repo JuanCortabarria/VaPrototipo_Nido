@@ -8,6 +8,7 @@ Prototipo de gestión de salud familiar para iPhone, desarrollado como proyecto 
 - [CONTEXT.md](CONTEXT.md): decisiones vigentes, investigación, pendientes y guía técnica.
 - [REQUERIMIENTOS.md](REQUERIMIENTOS.md): requerimientos funcionales y no funcionales, con prioridad, estado en el prototipo, fuente y registro de decisiones. Se actualiza con cada cambio.
 - [prototype/](prototype/): prototipo web, configuración de publicación y analytics (sección «Analytics» de su README).
+- [docs/tesis/](docs/tesis/README.md): documentación del proyecto final: estado de la tesis, discovery, iteraciones, registro de feedback, calidad, seguridad de la IA, usabilidad, gestión, riesgos, piloto y arquitectura con ADR.
 - [docs/insights/](docs/insights/): qué medimos del prototipo, cómo difundirlo y cómo leer los resultados en PostHog.
 - [tests/](tests/): tests de Playwright del instrumental de analytics (no se publican).
 
