@@ -1,6 +1,6 @@
 # ADR-0002 · Asistente en la app; WhatsApp solo para avisos
 
-- **Estado:** Aceptada, a revisar con datos del piloto
+- **Estado:** Aceptada (ratificada por el equipo el 07/12); se revisa con datos del piloto
 - **Fecha:** 26/11/2026
 - **Responsable:** Martín
 - **Relacionado:** RF-AVI-02, RF-C3, riesgo R4, pregunta abierta P3
@@ -23,4 +23,4 @@ Opción 2. El asistente vive en la app. WhatsApp se usa para avisos y confirmaci
 
 - Baja el riesgo R4 y el costo por familia.
 - La app tiene que ser lo bastante simple para la organizadora; los demás pueden participar desde WhatsApp.
-- **Inconsistencia a resolver:** las diapositivas 10 y 12 de la presentación del 26/11 todavía dicen «Agente de WhatsApp» como Must y «WhatsApp, el canal principal» [PP-23].
+- **Resuelto el 07/12:** vale esta decisión. Hay que actualizar las diapositivas 10 y 12 de la presentación del 26/11, que todavía dicen «Agente de WhatsApp» como Must y «WhatsApp, el canal principal».

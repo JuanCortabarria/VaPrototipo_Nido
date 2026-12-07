@@ -1,6 +1,6 @@
 # Arquitectura
 
-Borrador para la revisión de arquitectura [PP-11]. **No es definitivo:** evoluciona con las versiones, como el resto del producto. Las vistas siguen el modelo C4 (Simon Brown): contexto, contenedores y despliegue. Los diagramas son código (Mermaid) y se versionan con el producto.
+Borrador para la revisión de arquitectura (con Gastón Mousqués; fecha a definir [PP-11]). **No es definitivo:** evoluciona con las versiones, como el resto del producto. Las vistas siguen el modelo C4 (Simon Brown): contexto, contenedores y despliegue. Los diagramas son código (Mermaid) y se versionan con el producto.
 
 ## Impulsores de la arquitectura
 
@@ -72,7 +72,7 @@ Depende de la nube y la región elegidas con la matriz de [ADR-0005](adr/0005-cr
 | --- | --- | --- |
 | [0000](adr/0000-plantilla.md) | Plantilla | — |
 | [0001](adr/0001-registrar-decisiones-en-adr.md) | Registrar las decisiones de arquitectura en ADR | Aceptada |
-| [0002](adr/0002-asistente-en-la-app-y-whatsapp-para-avisos.md) | Asistente en la app; WhatsApp solo para avisos | Aceptada, a revisar con datos del piloto [PP-23] |
+| [0002](adr/0002-asistente-en-la-app-y-whatsapp-para-avisos.md) | Asistente en la app; WhatsApp solo para avisos | Aceptada (ratificada por el equipo el 07/12) |
 | [0003](adr/0003-autorizacion-antes-de-recuperar-en-el-rag.md) | Autorización antes de recuperar en el RAG | Propuesta |
 | [0004](adr/0004-la-ia-propone-y-una-persona-confirma.md) | La IA propone y una persona confirma | Aceptada |
 | [0005](adr/0005-criterios-para-elegir-tecnologias.md) | Criterios y matriz para elegir tecnologías | Propuesta |

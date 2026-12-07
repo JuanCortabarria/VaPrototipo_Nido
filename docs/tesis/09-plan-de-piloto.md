@@ -1,6 +1,6 @@
 # 09 · Plan de piloto con familias
 
-Responde al riesgo que marcó el tutor como el más importante (T2): sin familias que usen Nido en forma continua no hay evolución, no se puede justificar el proceso y no se puede evaluar el objetivo de producto (T1). **Estado al 04/12: el grupo piloto no empezó.**
+Responde al riesgo que marcó el tutor como el más importante (T2): sin familias que usen Nido en forma continua no hay evolución, no se puede justificar el proceso y no se puede evaluar el objetivo de producto (T1). **Estado al 07/12: el grupo piloto no empezó. Decisión del equipo (07/12): la etapa 0 arranca ya, con el prototipo.**
 
 ## Objetivo
 
@@ -10,7 +10,7 @@ Tener un grupo estable de familias identificadas que acompañe al proyecto hasta
 
 | Etapa | Con qué | Datos | Qué mide | Cuándo |
 | --- | --- | --- | --- | --- |
-| **0 · Panel de seguimiento** | Prototipo 2 y siguientes | Ficticios (los de la demo) | Usabilidad por versión (misiones, SEQ, SUS), comprensión, temas nuevos; arma el compromiso del grupo | **Ya**, sin esperar al POC [PP-09] |
+| **0 · Panel de seguimiento** | Prototipo 2 y siguientes | Ficticios (los de la demo) | Usabilidad por versión (misiones, SEQ, SUS), comprensión, temas nuevos; arma el compromiso del grupo | **Ya** (decidido el 07/12), sin esperar al POC |
 | **1 · Piloto de uso real** | Primera versión con los Must | Reales, con consentimiento | Activación, uso semanal, retención, encuesta de valor | Después del POC y de pasar la batería de seguridad ([seguridad](05-seguridad-ia-y-datos.md)) |
 
 La etapa 0 baja el riesgo R0 ahora: cuando llegue la versión real, las familias ya conocen el producto y al equipo.
@@ -26,7 +26,7 @@ La etapa 0 baja el riesgo R0 ahora: cuando llegue la versión real, las familias
 
 **Criterios de inclusión:** una persona que organiza la salud de al menos otro integrante (hijos o un adulto mayor); al menos un integrante más dispuesto a sumarse; uso de celular a diario. Buscamos variedad de prestador y de rol (organizadora, cuidador, adulto mayor).
 
-**Tamaño:** invitar entre 8 y 10 familias para sostener al menos 5 activas hasta el final (el tutor habló de 4 o 5, o más) [PP-09].
+**Tamaño:** invitar entre 8 y 10 familias para sostener al menos 5 activas hasta el final (el tutor habló de 4 o 5, o más).
 
 ## Seguimiento
 
@@ -51,7 +51,7 @@ Cada respuesta va al [registro de feedback](03-registro-de-feedback.md) como `PI
 | Participación de la familia | % de tareas que confirma alguien que no es la organizadora | 1 |
 | SUS por versión | Promedio y evolución | 0 y 1 |
 
-La línea de base se toma en la primera medición de cada etapa; las metas se fijan sobre ella [PP-10].
+La línea de base se toma en la primera medición de cada etapa; las metas iniciales son: activación ≥ 60 %, retención a la semana 4 ≥ 50 %, abandono ≤ 3 de 10 familias y SUS ≥ 68, y se ajustan con esa línea de base.
 
 ## Cómo cuidamos que no abandonen
 
@@ -62,7 +62,7 @@ La línea de base se toma en la primera medición de cada etapa; las metas se fi
 
 ## Consentimiento y ética
 
-Antes de empezar, cada familia acepta por escrito: qué se mide, que es anónimo, que puede salir cuando quiera y, en la etapa 1, qué datos de salud se guardan, dónde y quién los ve (Ley 18.331). Modelo de consentimiento [PP-20].
+Antes de empezar, cada familia acepta por escrito: qué se mide, que es anónimo, que puede salir cuando quiera y, en la etapa 1, qué datos de salud se guardan, dónde y quién los ve (Ley 18.331). Modelos de consentimiento B (etapa 0) y C (etapa 1) en [10 · Consentimiento](10-consentimiento.md).
 
 ## Cronograma tentativo
 
@@ -74,4 +74,4 @@ Antes de empezar, cada familia acepta por escrito: qué se mide, que es anónimo
 | Mensual | Entrevista |
 | Al llegar a los Must | Etapa 1, con batería de seguridad aprobada |
 
-Fechas a definir con la hoja de ruta [PP-09] [PP-11].
+La semana 1 empieza después de la revisión formal del 16/12; las demás fechas dependen del POC [PP-11].

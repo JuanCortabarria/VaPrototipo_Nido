@@ -21,7 +21,7 @@ Cada versión que ponemos en uso cambia lo que hay que construir. Por eso usamos
 | --- | --- |
 | **Kanban**: una tarjeta activa por persona, reunión semanal | **Dual-track agile con Scrumban**: una pista de discovery y otra de entrega; tablero revisado cada semana, planificación y retrospectiva cada dos semanas |
 
-Herramienta del tablero: [PP-14].
+**Herramienta del tablero:** todavía no está resuelta (07/12) [PP-14]. Propuesta: **GitHub Projects**, porque las tarjetas se enlazan con las ramas, los PR y las pruebas que ya usamos, y el burnup sale de los datos del tablero sin cargar nada a mano.
 
 **Dual-track en la práctica:** el feedback del prototipo entra al [registro](03-registro-de-feedback.md), se evalúa con el filtro de `REQUERIMIENTOS.md` y, si se aprueba, pasa al tablero como requerimiento, mejora o cambio. Ejemplo real: «editar resulta difícil» (FB2, 08/11) → decisión con cuatro opciones (29/11) → implementación con pruebas (04/12).
 
@@ -42,15 +42,15 @@ Dedicación prevista: unas 15 horas por semana por persona.
 | Hito | Fecha | Estado |
 | --- | --- | --- |
 | Revisión de avance con el tutor | 26/11/2026 | Hecho |
-| Revisión formal | 7 o 16/12/2026 [PP-11] | A confirmar |
-| Revisión de arquitectura | Antes del 21/12/2026 [PP-11] | A confirmar |
+| Revisión formal | 16/12/2026 | Confirmada (07/12) |
+| Revisión de arquitectura | Sin fecha todavía [PP-11] | A agendar |
 | POC técnico | [PP-11] | — |
-| Inicio del piloto | [PP-09] | — |
+| Inicio del piloto | Etapa 0 (panel con el prototipo): ya, decidido el 07/12. Etapa 1 (datos reales): después del POC | En curso |
 | Entrega final | [PP-11] | — |
 
 ## Objetivos y cómo se miden
 
-El tutor marcó que «% de tareas de salud cumplidas a tiempo» es muy difícil de medir en el proyecto, y propuso evaluarlo en forma cualitativa con quienes usaron el producto el tiempo suficiente (T1). Queda así [PP-18]:
+El tutor marcó que «% de tareas de salud cumplidas a tiempo» es muy difícil de medir en el proyecto, y propuso evaluarlo en forma cualitativa con quienes usaron el producto el tiempo suficiente (T1). El equipo lo aceptó el 07/12; queda así:
 
 | Objetivo | Indicador principal | Indicadores de apoyo | Cómo y cuándo |
 | --- | --- | --- | --- |
@@ -58,16 +58,16 @@ El tutor marcó que «% de tareas de salud cumplidas a tiempo» es muy difícil 
 | **Producto:** simplificar y optimizar la gestión de la salud familiar | Encuesta periódica a las familias piloto: «¿Nido te simplificó…?», con preguntas cerradas y SUS | Familias activas por semana; % de tareas que confirma alguien que no es la organizadora; % de tareas hechas antes de su fecha (secundario, solo de lo que se cargó) | Encuesta al mes 1 y al cierre del piloto, a personas identificadas ([plan de piloto](09-plan-de-piloto.md)) |
 | **Académico:** aplicar un proceso de ingeniería justificado y medible | Requerimientos con evidencia y prueba: 100 % | Decisiones en ADR; escenarios de calidad verificados; riesgos revisados cada dos semanas | Revisión en cada hito |
 
-Las metas numéricas se fijan sobre la **línea de base** que se mida al empezar el piloto [PP-10].
+**Metas iniciales (propuestas el 07/12, se ajustan con la línea de base del piloto):** activación ≥ 60 %, retención a la semana 4 ≥ 50 %, abandono ≤ 3 de 10 familias, SUS ≥ 68 en la primera ronda y ≥ 75 al cierre, y ≥ 70 % de respuestas del asistente marcadas «Sí, me ayudó».
 
 ## Control de tiempo, esfuerzo y alcance
 
 | Variable | Cómo se controla | Datos |
 | --- | --- | --- |
 | Tiempo | Hitos con fecha; desvíos revisados cada dos semanas | Hoja de ruta |
-| Esfuerzo | Horas por persona y categoría (discovery, desarrollo, documentación, gestión), contra ~15 h por semana | Planilla de horas [PP-13] |
+| Esfuerzo | Horas por persona y categoría (discovery, desarrollo, documentación, gestión), contra ~15 h por semana | Todavía no hay registro (07/12). Propuesta: una planilla compartida con columnas fecha, persona, categoría, horas y tarea, cargada al cerrar cada día de trabajo |
 | Alcance | MoSCoW por versión: si no entra, se recorta Should y Could, nunca la calidad | `REQUERIMIENTOS.md` |
-| Avance | Tareas cerradas por semana, tiempo de ciclo y burnup | Tablero [PP-14] |
+| Avance | Tareas cerradas por semana, tiempo de ciclo y burnup | Tablero (propuesta: GitHub Projects) [PP-14] |
 | Cambios | Se registran y se deciden según su tipo (abajo) | Registro de cambios de `REQUERIMIENTOS.md` |
 
 ## Gestión de la configuración
@@ -102,7 +102,7 @@ Regla: **la IA propone; el equipo decide y verifica.** Es la misma regla que el 
 | --- | --- | --- |
 | Prototipo 2 | Claude Design (modelo Fable 5.2), a partir de un brief escrito por el equipo (`diseno/prompt-claude-design.md`) | El equipo lo adaptó, lo probó con usuarios y le agregó pruebas |
 | Implementación de cambios y documentación | Claude Code | Cada cambio va en una rama con PR, pruebas automáticas y revisión del equipo; los commits llevan la marca `Co-Authored-By` |
-| Notas de reuniones | Transcripción automática | Las valida quien estuvo |
-| Otras | [PP-15] | — |
+| Notas de reuniones | Transcripción automática de reuniones | Las valida quien estuvo |
+| Investigación, redacción y análisis | ChatGPT | Se contrasta con las fuentes y lo revisa otro integrante antes de usarlo en un documento |
 
-**Un caso en que la IA se equivocó:** al implementar «Editar y reprogramar» (04/12), la primera versión hacía que «Deshacer» volviera a la pantalla de edición en lugar de quedarse en el detalle, y el historial repetía los dos puntos («Cambió «…»: hora: 08:00 → 08:15»). Lo detectaron las pruebas automáticas antes del PR y se corrigió. Sumar otros casos del equipo [PP-16].
+**Un caso en que la IA se equivocó:** al implementar «Editar y reprogramar» (04/12), la primera versión hacía que «Deshacer» volviera a la pantalla de edición en lugar de quedarse en el detalle, y el historial repetía los dos puntos («Cambió «…»: hora: 08:00 → 08:15»). Lo detectaron las pruebas automáticas antes del PR y se corrigió.

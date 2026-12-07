@@ -10,7 +10,7 @@ Como dijo el equipo en la reunión del 26/11, hay dos experiencias para evaluar:
 
 | Método | Qué mide | Cuándo | Participantes | Estado |
 | --- | --- | --- | --- | --- |
-| Prueba moderada con guion y «pensar en voz alta» | Eficacia, errores, por qué se traban | Cada iteración importante | 5 por ronda (con 5 aparecen la mayoría de los problemas, según Nielsen y Landauer) | Próxima ronda: 4 a 6 [PP-11] |
+| Prueba moderada con guion y «pensar en voz alta» | Eficacia, errores, por qué se traban | Cada iteración importante | 5 por ronda (con 5 aparecen la mayoría de los problemas, según Nielsen y Landauer) | Próxima ronda: 4 a 6, después de la revisión formal del 16/12 |
 | Misiones remotas sin moderador (modo misión del prototipo, M1–M4) | Tasa de éxito, tiempo, camino recorrido | Continuo | Quien abre el link | ✅ instrumentado con PostHog |
 | Cuestionario SUS | Satisfacción percibida, comparable entre versiones | Al final de cada prueba moderada y en el piloto | Todos | Próxima ronda |
 | Pregunta de facilidad por tarea (SEQ, 1 a 7) | Dificultad de cada tarea | Después de cada tarea | Todos | Próxima ronda |
@@ -43,10 +43,10 @@ Perfiles a cubrir: al menos 3 organizadoras (30 a 60 años), 1 cuidador y 1 adul
 | **Abandono** | Tareas o recorridos empezados y no terminados | Bajar entre versiones | `recorrido_abandonado`, `sesion_resumen` |
 | **Clics muertos y de frustración** | Toques sobre algo que no responde | Bajar entre versiones | `dead_click`, `rage_click` |
 | **SEQ** | Facilidad percibida por tarea, de 1 a 7 | ≥ 5,5 de promedio | Cuestionario |
-| **SUS** (satisfacción) | Puntaje de 0 a 100 | ≥ 68; meta final a acordar [PP-10] | Cuestionario |
+| **SUS** (satisfacción) | Puntaje de 0 a 100 | ≥ 68 en la primera ronda; ≥ 75 al cierre del piloto | Cuestionario |
 | **Consultas sin respuesta** (asistente) | Preguntas en las que el asistente no encontró nada | Bajar entre versiones | `pregunta_asistente` con `respuesta: no` |
 | **Consultas reformuladas** (asistente) | Otra pregunta antes de 60 s sin usar la respuesta anterior | Bajar entre versiones | Secuencia de `pregunta_asistente` (a instrumentar) |
-| **Respuestas útiles** (asistente) | «Sí, me ayudó» / respuestas con voto | A fijar con la línea de base [PP-10] | RF-ASI-06 (a instrumentar) |
+| **Respuestas útiles** (asistente) | «Sí, me ayudó» / respuestas con voto | ≥ 70 % «Sí» | RF-ASI-06 (a instrumentar) |
 
 ## SUS (System Usability Scale)
 
@@ -69,7 +69,7 @@ Cuestionario de diez afirmaciones (Brooke, 1996), cada una de 1 («Muy en desacu
 
 ## Protocolo de la prueba moderada
 
-1. **Antes:** consentimiento para anotar o grabar la pantalla [PP-20]; se aclara que se prueba la app, no a la persona.
+1. **Antes:** consentimiento para anotar o grabar la pantalla ([modelo A](10-consentimiento.md#modelo-a--entrevistas-y-pruebas-de-usabilidad)); se aclara que se prueba la app, no a la persona.
 2. **Sesión de 30 minutos:** dos preguntas de contexto (cómo organiza hoy la salud de su familia); tareas U1 a U8 en orden aleatorio, excepto la primera; SEQ después de cada una; SUS al final; una pregunta abierta: «¿Qué cambiarías?».
 3. **Roles:** uno facilita y no ayuda; otro anota tiempos, errores y citas.
 4. **Prototipo:** el link de producción con `?src=prueba` (para separar estas sesiones en PostHog), en el celular de la persona si es posible.

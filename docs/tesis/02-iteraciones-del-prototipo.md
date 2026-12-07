@@ -27,11 +27,28 @@ flowchart LR
 | I1 | 28-29/10 · Juan | Un calendario familiar con perfiles y permisos por categoría resuelve la coordinación | Prototipo 1 para iPhone: vistas por perfil, medicamentos por caja, permisos, documentos con vigencias, reasignación | Discovery inicial y experta | Ronda 1 en iPhone real | 7 hallazgos de uso (F1–F7): filtros, horizonte del asistente, cajas, compra | Antecedente de PER, MED, COO, DOC |
 | I2 | 08/11 · Martín | Corregir los tropiezos de la ronda 1 mejora la comprensión | Filtros en vivo, horizonte de 7 días en el asistente, cajas identificadas, editar y eliminar con deshacer, «Para comprar», vigencias | Ronda 1 (FB1) | Un test automático por hallazgo | Deshacer e historial pasan a ser regla general | RNF-USA-03, RF-DOC-05 |
 | I3 | 08/11 · Joaquín | Simplificar los flujos reduce la carga percibida | Calendario mensual, edición con alcance, arqueo de stock, conversaciones guardadas, árbol familiar | Ronda 2 (FB2): «editar resulta difícil», «pantallas muy cargadas», arqueo mencionado dos veces | Tests de calendario, stock y conversaciones | La simplificación no alcanzó: la pantalla inicial seguía siendo un calendario | RF-ACT-03, RF-MED-06, RF-ASI-05 |
-| I4 | 11-13/11 · Juan (análisis), Martín (v2) | Arrancar por «qué toca hoy y para quién» es más claro que un calendario | **Prototipo 2**, rediseñado desde cero: Hoy, indicación → tomas → stock, permisos en 3 niveles con representante, vista simple de Antonio, asistente que organiza y no interpreta, conceptos C1–C4 | Sesiones guiadas del 11/11 (nivel A): no encontraron Permisos, el destinatario no se veía, la medicación era la brecha más grande | Exploración libre: 37 personas en las primeras horas [PP-07] | 10 aprendizajes del prototipo 1 [PP-08]; el inicio en Hoy se confirmó | Mayoría de los ✅ de HOY, MED, PER, SIM |
+| I4 | 11-13/11 · Juan (análisis), Martín (v2) | Arrancar por «qué toca hoy y para quién» es más claro que un calendario | **Prototipo 2**, rediseñado desde cero: Hoy, indicación → tomas → stock, permisos en 3 niveles con representante, vista simple de Antonio, asistente que organiza y no interpreta, conceptos C1–C4 | Sesiones guiadas del 11/11 (nivel A): no encontraron Permisos, el destinatario no se veía, la medicación era la brecha más grande | Exploración libre: 37 personas únicas en PostHog en las primeras horas | [10 aprendizajes del prototipo 1](#los-10-aprendizajes-del-prototipo-1); el inicio en Hoy se confirmó | Mayoría de los ✅ de HOY, MED, PER, SIM |
 | I5 | 18/11 · Martín | Si medimos recorridos y misiones podemos comparar versiones con datos | PostHog anónimo, recorridos R1–R5, misiones M1–M4, encuesta de conceptos, 60 tests en iPhone y escritorio | Necesidad de medir sin depender de lo que la gente dice | Tests de resiliencia y de eventos | Base para tasa de éxito y tiempo por tarea | RNF-CAL-01 a 03, RNF-PRI-06 |
 | I6 | 28/11 · Juan | Separar lo urgente de lo informativo baja la carga en Hoy | Alertas en la barra con contador, identidad visual azul noche, letra de 17 px, conceptos rediseñados | «Resumen del análisis del prototipo» (RES) | Tests y revisión visual | Lo urgente necesita un lugar propio | RF-ALE-01 a 05, RF-HOY-08 y 09 |
 | I7 | 29/11 · Juan | — (decisión estética) | Prueba de la paleta cálida y vuelta a la azul noche | Preferencia del equipo | Comparación en el navegador | La paleta no es un requerimiento; se mantiene el contraste AA | RNF-ACC-01 |
 | I8 | 04/12 · Juan | Poder corregir una actividad sin borrarla, y avisar al responsable, evita olvidos y confusiones | Editar y reprogramar: «Solo esta vez / Esta y las próximas», permisos por tipo, aviso y Novedades, deshacer | FB2: «editar resulta difícil» (pedido explícito) | 8 tests nuevos (68 en total); ronda de usabilidad pendiente | Al probarlo, «Deshacer» devolvía a la edición: se corrigió | RF-ACT-08, RF-ACT-09, RF-AVI-08 |
+
+## Los 10 aprendizajes del prototipo 1
+
+Armados el 07/12 a partir de la ronda 1 (FB1), la ronda 2 (FB2) y las sesiones guiadas del 11/11 (E1). A validar por el equipo. Cada uno remite a su fila del [registro de feedback](03-registro-de-feedback.md).
+
+| # | Aprendizaje | Evidencia | Qué cambió en el prototipo 2 |
+| --- | --- | --- | --- |
+| 1 | La gente busca «qué tengo que hacer», no una grilla de calendario | E1-01 (A) | Inicio en Hoy |
+| 2 | Para quién es cada tarea tiene que verse antes que nada | E1-02 (A) | «Para Antonio» con avatar, primero en la tarjeta |
+| 3 | Lo hecho tiene que salir de pendientes, y poder deshacerse | E1-03 (A), FB1-05 (A) | Completar saca de Hoy y muestra «Deshacer» |
+| 4 | Los permisos son críticos y tienen que encontrarse | E1-04 (A) | Tres niveles en la ficha de cada persona |
+| 5 | La medicación es la brecha más grande; las cajas confunden | E1-08 (B), FB1-04 (A) | Indicación → tomas → stock con +/− |
+| 6 | Editar tiene que ser fácil y respetar la repetición | FB2-01 (C) | «Editar» con «Solo esta vez / Esta y las próximas» (04/12) |
+| 7 | El stock real se olvida: hace falta corregirlo | FB2-02 (C, dos menciones) | Stock con +/− (arqueo ◐) |
+| 8 | Las pantallas cargadas cansan: una acción principal por pantalla | FB2-04 (C) | Lo avanzado va plegado |
+| 9 | «No puedo» tiene que generar el siguiente paso | E1-06 (B) | Pedirle a otra persona o reprogramar |
+| 10 | El asistente organiza y encuentra; no interpreta | E1-07 (C), FB1-03 (A) | Respuestas con fuente y sin interpretación |
 
 ## Qué cambió del prototipo 1 al 2
 

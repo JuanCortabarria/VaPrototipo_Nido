@@ -28,18 +28,18 @@ Cómo investigamos el problema, con qué técnicas, cuánta evidencia tenemos y 
 
 | Fuente | Técnica | Cantidad | Fecha | Artefacto | Estado |
 | --- | --- | --- | --- | --- | --- |
-| Entrevistas a familias y profesionales | Entrevista semiestructurada | 16 transcripciones | Octubre [PP-04] | Transcripciones en Drive [PP-05] | Hecho |
-| Experta del dominio (Dra. Natalia Labat, medicina general, hoy en gestión [PP-22]) | Reunión abierta | 1 | [PP-04] | Constancia de experta; notas | Hecho |
+| Entrevistas a familias y profesionales | Entrevista semiestructurada | 16 transcripciones | Septiembre y octubre | Transcripciones en Drive (link [PP-05]) | Hecho |
+| Experta del dominio (Dra. Natalia Labat, medicina general, hoy en gestión de servicios de salud) | Reunión abierta | 1 | Septiembre y octubre | Constancia de experta; notas | Hecho |
 | Comparación de productos | Análisis documental: qué resuelven, cómo monetizan, por qué fallaron o funcionaron | 38 productos; foco en EE. UU. y Europa | Octubre | Matriz en Drive [PP-05]; síntesis de 8 apps en [`diseno/referencias-apps.md`](../../diseno/referencias-apps.md) | Hecho |
 | Landing | Experimento de interés (conteo de eventos) | 227 visitantes · 96 clics en «Probar Nido» · 99 eligieron un plan · 61 dejaron su correo | Octubre | Formulario de emprendimiento (CIE) | Hecho |
-| Disposición a pagar | Pregunta directa | 14 de 15 vieron razonable USD 4,99 al mes | [PP-21] | Formulario CIE | Hecho |
+| Disposición a pagar | Pregunta en la landing | 14 de 15 vieron razonable USD 4,99 al mes | Octubre | Landing; formulario CIE | Hecho |
 | Prototipo 1 | Prueba en iPhone real (ronda 1) | 7 hallazgos (F1–F7) | 08/11 | `CONTEXT.md` § Ronda 1 | Hecho |
 | Prototipo 1 | Feedback UX (ronda 2) | 7 comentarios | 08/11 | `CONTEXT.md` § Ronda 2 | Hecho |
 | Sesiones guiadas con el prototipo 1 | Prueba de usabilidad con observación (Natalia y Felipe) | 2 | 11/11 | [`evidencia/analisis-entrevistas-2026-11-11.md`](../../evidencia/analisis-entrevistas-2026-11-11.md) | Hecho |
-| Prototipo 2 | Exploración libre y misiones, medidas con PostHog | 37 personas en las primeras horas [PP-07] | Desde 18/11 | Dashboard «Nido · Insights»; [`docs/insights/`](../insights/) | En curso [PP-06] |
-| Prototipo 2 | Feedback espontáneo por WhatsApp | Más de 15 personas | Desde 13/11 | Chats de WhatsApp, a pasar al [registro](03-registro-de-feedback.md) [PP-02] | En curso |
+| Prototipo 2 | Exploración libre y misiones, medidas con PostHog | 37 personas únicas en PostHog en las primeras horas | Desde 18/11 | Dashboard «Nido · Insights»; [`docs/insights/`](../insights/) | En curso; números actualizados a cargo de Martín [PP-06] |
+| Prototipo 2 | Feedback espontáneo por WhatsApp | Más de 15 personas | Desde 13/11 | Chat con todos los comentarios, que manda Juan, a pasar al [registro](03-registro-de-feedback.md) [PP-02] | En curso |
 | Tutor | Revisión de avance | 1 | 26/11 | [`evidencia/reunion-tutor-2026-11-26.md`](../../evidencia/reunion-tutor-2026-11-26.md) | Hecho |
-| Próxima ronda | Prueba de usabilidad con guion, SUS y tareas medidas | 4 a 6 personas | [PP-11] | [Plan de usabilidad](06-plan-de-usabilidad.md) | Próxima |
+| Próxima ronda | Prueba de usabilidad con guion, SUS y tareas medidas | 4 a 6 personas | Después de la revisión formal (16/12) | [Plan de usabilidad](06-plan-de-usabilidad.md) | Próxima |
 
 > Los números de la landing son **conteos de eventos distintos**, no un embudo: no se puede decir que 61 de 227 dejaron el correo después de probar.
 
@@ -54,7 +54,7 @@ El tutor pidió mostrar más este análisis. Lo que se hizo con cada uno de los 
 
 **Conclusión:** en mercados maduros hay soluciones **puntuales** (solo medicación, solo agenda, solo documentos). No apareció una que reúna a toda la familia con roles, permisos por persona y un registro de quién hizo qué. Esa es la oportunidad de Nido y, a la vez, su mayor riesgo: la carga de datos (ver [Riesgos](08-riesgos.md)).
 
-Pendiente: subir la matriz de los 38 productos al repositorio, con las columnas de arriba [PP-05].
+La matriz de los 38 productos y las transcripciones quedan en Drive; desde acá se enlazan (link [PP-05]).
 
 ## Niveles de evidencia
 
@@ -71,7 +71,7 @@ Regla: un requerimiento **Must** necesita al menos un hallazgo de nivel A o B, o
 
 ## Síntesis: de la evidencia a los hallazgos
 
-Las transcripciones y el feedback se codifican por tema (análisis temático con diagrama de afinidad), y cada tema que se repite en varias fuentes se convierte en un hallazgo con su evidencia. Los ocho hallazgos actuales y los requerimientos que originan (IDs del catálogo de la presentación; la unificación con `REQUERIMIENTOS.md` está pendiente [PP-01]):
+Las transcripciones y el feedback se codifican por tema (análisis temático con diagrama de afinidad), y cada tema que se repite en varias fuentes se convierte en un hallazgo con su evidencia. Los ocho hallazgos actuales y los requerimientos que originan. Los IDs RF01–RF16 son las **épicas** del catálogo: cada RF detallado de `REQUERIMIENTOS.md` apunta a una (sección «Épicas», decisión del 07/12):
 
 | Hallazgo | Requerimientos funcionales | No funcionales |
 | --- | --- | --- |
@@ -113,17 +113,17 @@ flowchart TD
 
 | Supuesto | Tipo | Evidencia hoy | Cómo se prueba | Criterio para darlo por válido |
 | --- | --- | --- | --- | --- |
-| Las familias van a cargar sus datos en las primeras semanas | Viabilidad | D (es la causa de cierre de CareZone y Google Health) | Piloto: activación | Familias con 5 o más ítems a los 14 días; meta sobre la línea de base [PP-10] |
+| Las familias van a cargar sus datos en las primeras semanas | Viabilidad | D (es la causa de cierre de CareZone y Google Health) | Piloto: activación | ≥ 60 % de las familias con 5 o más ítems a los 14 días |
 | Una persona sin guía entiende para quién es cada tarea | Usabilidad y seguridad del paciente | A parcial (sesiones del 11/11) | Prueba con guion | 0 errores de destinatario en la ronda |
-| La gente confía en una IA que propone y no decide | Deseabilidad | B y C | Asistente del prototipo, «¿Te ayudó?» | Proporción de respuestas útiles [PP-10] |
+| La gente confía en una IA que propone y no decide | Deseabilidad | B y C | Asistente del prototipo, «¿Te ayudó?» | ≥ 70 % de respuestas votadas «Sí, me ayudó» |
 | Los permisos por persona se entienden | Usabilidad y privacidad | A negativo en v1 («no lo encontró»), corregido en v2 | Misión R4 | 4 de 5 completan sin ayuda |
-| Una farmacia aceptaría pedidos desde Nido | Viabilidad | C (buena recepción del concepto C1) | Entrevista con farmacias [PP-09] | Una farmacia dispuesta a probar |
+| Una farmacia aceptaría pedidos desde Nido | Viabilidad | C (buena recepción del concepto C1) | Entrevista con farmacias | Una farmacia dispuesta a probar |
 
 ## Protocolo para las próximas rondas
 
 1. **Cadencia:** al menos un contacto con usuarios por semana entre los tres (entrevista, prueba o seguimiento del piloto). Se registra en el [registro de feedback](03-registro-de-feedback.md) en un plazo de 48 horas.
 2. **Guion:** preguntar por hechos pasados y concretos («¿Cuándo fue la última vez que…?»), no por intenciones; mostrar el prototipo recién al final, con tareas y sin explicar.
-3. **Consentimiento:** se pide permiso para grabar o anotar, se anonimiza a la persona (perfil, no nombre) y no se guardan datos de salud reales [PP-20].
+3. **Consentimiento:** se pide permiso para grabar o anotar, se anonimiza a la persona (perfil, no nombre) y no se guardan datos de salud reales ([modelo de consentimiento](10-consentimiento.md)).
 4. **Síntesis quincenal:** el equipo agrupa lo nuevo por tema, actualiza hallazgos y supuestos, y lleva los cambios a `REQUERIMIENTOS.md` con el filtro «Cómo evaluamos un pedido de cambio».
 5. **Saturación:** una pregunta de investigación se da por respondida cuando dos rondas seguidas no agregan temas nuevos.
 
@@ -131,8 +131,8 @@ flowchart TD
 
 | Métrica | Para qué | Valor actual |
 | --- | --- | --- |
-| Contactos con usuarios por semana | Mostrar que el discovery es continuo | Sin registro sistemático [PP-02] |
-| % de requerimientos Must con evidencia A o B | Calidad de la evidencia | A calcular cuando se unifique el catálogo [PP-01] |
+| Contactos con usuarios por semana | Mostrar que el discovery es continuo | Sin registro sistemático hasta ahora; desde el 07/12 se cuenta en el [registro](03-registro-de-feedback.md) |
+| % de requerimientos Must con evidencia A o B | Calidad de la evidencia | A calcular sobre las épicas (`REQUERIMIENTOS.md` § Épicas) |
 | % de requerimientos con fuente | Trazabilidad | 100 % en `REQUERIMIENTOS.md` |
 | Tiempo de feedback a decisión | Velocidad de aprendizaje | Ejemplo: «editar resulta difícil» (08/11) → implementado el 04/12 |
 
@@ -140,5 +140,5 @@ flowchart TD
 
 - **Muestra por conveniencia:** la mayoría son personas cercanas, con sesgo de cortesía. Mitigación: preguntar por hechos, medir comportamiento con PostHog y sumar familias que no conocemos en el piloto.
 - **El prototipo dirige la conversación:** se muestra al final y con tareas, no con una explicación.
-- **Feedback por WhatsApp sin estructura:** hoy no tiene fecha, perfil ni nivel de evidencia. Mitigación: pasarlo al registro [PP-02].
+- **Feedback por WhatsApp sin estructura:** hoy no tiene fecha, perfil ni nivel de evidencia. Mitigación: pasarlo al registro con el chat que junta todos los comentarios [PP-02].
 - **Dos sesiones guiadas no son evidencia de demanda:** sirven para usabilidad y para el modelo del producto, no para estimar mercado.
