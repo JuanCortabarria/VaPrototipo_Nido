@@ -23,4 +23,4 @@ Opción 2. El asistente vive en la app. WhatsApp se usa para avisos y confirmaci
 
 - Baja el riesgo R4 y el costo por familia.
 - La app tiene que ser lo bastante simple para la organizadora; los demás pueden participar desde WhatsApp.
-- **Resuelto el 07/12:** vale esta decisión. Hay que actualizar las diapositivas 10 y 12 de la presentación del 26/11, que todavía dicen «Agente de WhatsApp» como Must y «WhatsApp, el canal principal».
+- **Resuelto el 07/12:** vale esta decisión. La presentación ya la refleja: desde la v2 del 10/12 el componente Must es «Asistente multimodal» y la arquitectura dice «App móvil con el asistente» y «WhatsApp para avisos». La versión del 26/11 todavía decía «Agente de WhatsApp» y «WhatsApp, el canal principal».

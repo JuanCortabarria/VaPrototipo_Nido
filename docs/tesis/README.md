@@ -1,6 +1,6 @@
 # Documentación del proyecto · Nido
 
-Proyecto final de Ingeniería en Sistemas, Universidad ORT Uruguay. Equipo: Juan Cortabarria, Martín Obes y Joaquín Kalichman. Tutor: Marcelo. Experta del dominio: Dra. Natalia Labat.
+Proyecto final de Ingeniería en Sistemas, Universidad ORT Uruguay. Equipo: Juan Cortabarria, Martín Obes y Joaquín Kalichman. Tutor: Marcelo Cagnani. Experta del dominio: Dra. Natalia Labat.
 
 Esta carpeta reúne el proceso, el discovery, la calidad y la gestión del proyecto. Lo que todavía no sabemos queda marcado como **[PP-nn]** y se responde en [PREGUNTAS-PENDIENTES.md](PREGUNTAS-PENDIENTES.md).
 

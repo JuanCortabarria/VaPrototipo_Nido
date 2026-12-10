@@ -10,7 +10,7 @@ Lo que el equipo tiene que responder para cerrar los huecos de la documentación
 | PP-05 | Transcripciones y matriz de los 38 productos | El link de la carpeta de Drive | [Discovery](01-discovery.md) |
 | PP-06 | Números actuales del dashboard «Nido · Insights» (sesiones, recorridos completados, misiones, encuesta de conceptos) | Los saca Martín | [Discovery](01-discovery.md), [Iteraciones](02-iteraciones-del-prototipo.md) |
 | PP-11 | Fechas sin confirmar | Revisión de arquitectura (con Gastón Mousqués), POC y entrega final. La revisión formal ya está: 16/12 | [Gestión](07-gestion-del-proyecto.md#hitos), [Calidad](04-plan-de-calidad.md), [Piloto](09-plan-de-piloto.md) |
-| PP-12 | Nombres que faltan | ¿Quién es «Diego» («discovery con Diego», diapositiva de calidad)? En los capítulos de referencia aparece Diego Asadurian, de la tesis anterior: ¿es él? ¿Apellido de Marcelo? | Presentación, [Índice](README.md) |
+| PP-12 | Nombres que faltan | ¿Quién es «Diego» («discovery con Diego», diapositiva de calidad)? En los capítulos de referencia aparece Diego Asadurian, de la tesis anterior: ¿es él? | Presentación, [Índice](README.md) |
 | PP-14 | Herramienta del tablero Kanban | No está resuelta. Propuesta: GitHub Projects | [Gestión](07-gestion-del-proyecto.md#forma-de-trabajo) |
 | PP-19 | Tecnologías: nube y región, proveedor del modelo, índice vectorial, app | Todavía no hay candidatos. Se eligen con la matriz de ADR-0005 antes del POC; con eso se revisa la transferencia internacional de datos y si hay una versión nueva del OWASP Top 10 para LLM | [ADR-0005](arquitectura/adr/0005-criterios-para-elegir-tecnologias.md), [Seguridad](05-seguridad-ia-y-datos.md) |
 | PP-24 | Los 11 RNF de la presentación (RNF01–RNF11) | Pasar la lista para mapearlos a los RNF de `REQUERIMIENTOS.md`, como se hizo con las épicas | `REQUERIMIENTOS.md` |
@@ -33,6 +33,7 @@ Lo que el equipo tiene que responder para cerrar los huecos de la documentación
 | PP-20 | Modelo de consentimiento | Lo arma Claude a partir del plan | [Consentimiento](10-consentimiento.md) |
 | PP-21 | ¿De dónde sale «14 de 15 aceptan USD 4,99»? | De la landing | [Discovery](01-discovery.md) |
 | PP-22 | Especialidad de la experta | Medicina general, hoy en gestión de servicios de salud | [Discovery](01-discovery.md) |
-| PP-23 | Canal principal | Asistente en la app y WhatsApp para avisos (ADR-0002). Hay que actualizar las diapositivas 10 y 12 | [ADR-0002](arquitectura/adr/0002-asistente-en-la-app-y-whatsapp-para-avisos.md) |
+| PP-23 | Canal principal | Asistente en la app y WhatsApp para avisos (ADR-0002). La presentación ya lo refleja desde la v2 del 10/12 | [ADR-0002](arquitectura/adr/0002-asistente-en-la-app-y-whatsapp-para-avisos.md) |
 | PP-12 (parte) | Nombres de los docentes | Leonardo Coffrelly y Amalia Álvarez están bien. El capítulo de referencia escribe «Gastón Mousques»: se corrigió a «Mousqués» (antes decía «Mosqués») | [Calidad](04-plan-de-calidad.md) |
+| PP-12 (parte) | Apellido del tutor | Marcelo Cagnani (respondido el 10/12) | Presentación, [Índice](README.md) |
 | PP-17 | PDF «Gestión de proyecto» y «Gestión de calidad» | Recibidos el 07/12. Son capítulos de una tesis anterior que sirven de modelo; las brechas frente a ellos quedan en el [índice](README.md#brechas-frente-a-los-capítulos-de-referencia) | [Gestión](07-gestion-del-proyecto.md), [Calidad](04-plan-de-calidad.md) |

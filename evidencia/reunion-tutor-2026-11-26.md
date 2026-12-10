@@ -1,6 +1,6 @@
 # Reunión con el tutor · 26/11/2026
 
-Revisión del bosquejo de la presentación de avance, con Marcelo (tutor). Estuvieron Juan y Martín; Joaquín no pudo por trabajo. Fuente: transcripción automática de la reunión (con errores de transcripción) y la presentación «Nido · Presentación de revisión v2». Este resumen es la fuente **TUT** de `REQUERIMIENTOS.md` y de `docs/tesis/`.
+Revisión del bosquejo de la presentación de avance, con Marcelo Cagnani (tutor). Estuvieron Juan y Martín; Joaquín no pudo por trabajo. Fuente: transcripción automática de la reunión (con errores de transcripción) y la presentación «Nido · Presentación de revisión v2». Este resumen es la fuente **TUT** de `REQUERIMIENTOS.md` y de `docs/tesis/`.
 
 ## Qué pidió reforzar
 

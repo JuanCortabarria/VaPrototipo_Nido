@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nido · Avances desde la reunión con el tutor</title>
+<style>
+  :root{
+    --tinta:#131A24; --accion:#16243A; --gris:#556070; --gris-claro:#98A2AE;
+    --fondo:#F4F6F8; --linea:#E3E8EE; --blanco:#FFFFFF;
+    --ok:#1F6B43; --ok-fondo:#E3EFE7; --curso:#7A4A00; --curso-fondo:#FFF3D6;
+    --falta:#C8322B; --falta-fondo:#FBE7E5; --info-fondo:#E9EEF5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:var(--tinta);
+    font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif}
+  .pagina{max-width:1240px;margin:0 auto;padding:40px 24px 64px}
+  header{border-left:6px solid var(--accion);padding:4px 0 4px 20px;margin-bottom:32px}
+  h1{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--gris);margin:0;max-width:72ch}
+  .cifras{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 8px}
+  .cifra{background:var(--blanco);border:1px solid var(--linea);border-radius:10px;padding:12px 16px;min-width:150px}
+  .cifra b{display:block;font-size:26px;line-height:1.1;color:var(--accion)}
+  .cifra span{color:var(--gris);font-size:14px}
+  h2{font-size:21px;margin:40px 0 4px}
+  h2 + p{color:var(--gris);margin:0 0 14px;max-width:80ch}
+  .tabla{overflow-x:auto;background:var(--blanco);border:1px solid var(--linea);border-radius:12px}
+  table{border-collapse:collapse;width:100%;font-size:14.5px}
+  th{background:var(--accion);color:#fff;text-align:left;font-weight:600;padding:10px 12px;white-space:nowrap;position:sticky;top:0}
+  td{padding:10px 12px;border-top:1px solid var(--linea);vertical-align:top}
+  tr:nth-child(even) td{background:#FAFBFC}
+  table{min-width:980px}
+  td:has(> b:first-child){min-width:240px}
+  td.fecha{white-space:nowrap;color:var(--gris);font-variant-numeric:tabular-nums}
+  td b{font-weight:600}
+  .ref{color:var(--gris);font-size:13px}
+  code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--fondo);padding:1px 5px;border-radius:4px}
+  .chip{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+  .hecho{color:var(--ok);background:var(--ok-fondo)}
+  .curso{color:var(--curso);background:var(--curso-fondo)}
+  .falta{color:var(--falta);background:var(--falta-fondo)}
+  .alta{color:var(--falta);background:var(--falta-fondo)}
+  .media{color:var(--curso);background:var(--curso-fondo)}
+  .baja{color:var(--accion);background:var(--info-fondo)}
+  ol.pasos{background:var(--blanco);border:1px solid var(--linea);border-radius:12px;padding:18px 18px 18px 44px;margin:0}
+  ol.pasos li{margin:0 0 12px;padding-left:4px}
+  ol.pasos li:last-child{margin-bottom:0}
+  ol.pasos span{color:var(--gris)}
+  .nota{color:var(--gris);font-size:13.5px;margin-top:28px;max-width:90ch}
+  @media print{
+    body{background:#fff;font-size:12px}
+    .pagina{padding:0}
+    th{position:static}
+    .tabla{border:none}
+    h2{break-after:avoid}
+    tr{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<main class="pagina">
+
+<header>
+  <h1>Nido · Avances desde la reunión con el tutor</h1>
+  <p class="sub">Del 26/11 al 07/12/2026. Qué hicimos después de la revisión con Marcelo Cagnani, quién lo hizo y cómo, qué responde de cada comentario (T1 a T11) y qué falta, ordenado por prioridad. Fuentes: historial de git (PR #2 a #5), <code>REQUERIMIENTOS.md</code>, <code>docs/tesis/</code> y los capítulos de referencia «Gestión de proyecto» y «Gestión de calidad».</p>
+  <div class="cifras">
+    <div class="cifra"><b>10 de 11</b><span>comentarios del tutor con respuesta documentada</span></div>
+    <div class="cifra"><b>4 PR</b><span>integrados o abiertos desde el 28/11</span></div>
+    <div class="cifra"><b>60 → 68</b><span>pruebas automáticas</span></div>
+    <div class="cifra"><b>11 + 6</b><span>documentos de tesis y decisiones de arquitectura (ADR)</span></div>
+    <div class="cifra"><b>0</b><span>familias en el piloto todavía</span></div>
+  </div>
+</header>
+
+<h2>1 · Lo que ya hicimos</h2>
+<p>En orden de fecha. El código y la documentación los hizo Juan con Claude Code: cada cambio va en una rama con PR, pruebas y revisión. Las decisiones del 07/12 las respondió Juan por el equipo.</p>
+<div class="tabla"><table>
+<thead><tr><th>Fecha</th><th>Avance</th><th>Responde a</th><th>Quién</th><th>Cómo lo hicimos</th><th>Evidencia</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td class="fecha">28/11</td><td><b>Identidad visual, Alertas y conceptos C1–C4</b>: lo urgente sale de Hoy y va a una barra con contador; letra de 17 px.</td><td>Análisis del prototipo (RES)</td><td>Juan</td><td>Rama del prototipo 2.1 con pruebas Playwright y revisión visual; se integró a <code>main</code>.</td><td>RF-ALE-01 a 05, RF-HOY-08 y 09</td><td><span class="chip hecho">Hecho</span></td></tr>
+<tr><td class="fecha">29/11</td><td><b>Catálogo vivo de requerimientos</b> con prioridad MoSCoW, estado, fuente y registro de decisiones.</td><td>T10 (requerimientos que evolucionan)</td><td>Juan</td><td>Se evaluó cada pedido como Tech Lead, PM y diseñador; cada cambio deja una fila con fecha en el registro.</td><td><code>REQUERIMIENTOS.md</code>, PR #3</td><td><span class="chip hecho">Hecho</span></td></tr>
+<tr><td class="fecha">29/11</td><td><b>Paleta azul noche como definitiva</b> tras probar la cálida y volver.</td><td>—</td><td>Juan</td><td>Comparación en el navegador; se exige contraste AA y rojo solo para lo urgente.</td><td>PR #2, RNF-ACC-01</td><td><span class="chip hecho">Hecho</span></td></tr>
+<tr><td class="fecha">04/12</td><td><b>Editar y reprogramar actividades</b>: «Solo esta vez / Esta y las próximas», permisos, aviso al responsable, deshacer.</td><td>Feedback FB2: «editar resulta difícil»</td><td>Juan</td><td>Cuatro opciones evaluadas el 29/11; implementación con 8 pruebas nuevas. Las pruebas detectaron que «Deshacer» volvía a la pantalla equivocada y se corrigió antes del PR.</td><td>PR #4; RF-ACT-08, RF-ACT-09, RF-AVI-08</td><td><span class="chip hecho">Hecho</span></td></tr>
+<tr><td class="fecha">04/12</td><td><b>Resumen de la reunión con el tutor</b>, con cada comentario y dónde se responde.</td><td>T1 a T11</td><td>Juan</td><td>Desde la transcripción de la reunión y la presentación v2.</td><td><code>evidencia/reunion-tutor-2026-11-26.md</code></td><td><span class="chip hecho">Hecho</span></td></tr>
+<tr><td class="fecha">04/12</td><td><b>4 requerimientos nuevos</b>: «¿Te ayudó?», SUS ≥ 68, batería de IA antes de datos reales, filtro por permisos antes de buscar en el RAG.</td><td>T3, T4, T7, T8</td><td>Juan</td><td>Evaluados con el filtro de <code>REQUERIMIENTOS.md</code>; los dos de seguridad quedan como Must.</td><td>RF-ASI-06, RNF-USA-07, RNF-CLI-06, RNF-PRI-07</td><td><span class="chip hecho">Hecho</span></td></tr>
+<tr><td class="fecha">04/12</td><td><b>Discovery documentado</b>: técnicas, niveles de evidencia A–D, supuestos, árbol de oportunidades y método de la comparación de 38 productos.</td><td>T11 y pedido de reforzar el discovery</td><td>Juan</td><td>Double Diamond y discovery continuo; cada hallazgo lleva fuente y nivel.</td><td><code>01-discovery.md</code></td><td><span class="chip curso">Falta el chat de WhatsApp</span></td></tr>
+<tr><td class="fecha">04/12</td><td><b>Bitácora de iteraciones</b> I0 a I8 (hipótesis → cambio → evidencia → aprendizaje) y los 10 aprendizajes del prototipo 1.</td><td>Mostrar que iteramos</td><td>Juan</td><td>Reconstruida desde git, rondas FB1 y FB2 y sesiones del 11/11.</td><td><code>02-iteraciones-del-prototipo.md</code></td><td><span class="chip curso">A validar en equipo</span></td></tr>
+<tr><td class="fecha">04/12</td><td><b>Registro de feedback</b> con ID, fuente, perfil, nivel de evidencia y decisión.</td><td>Mostrar que recibimos mucho feedback</td><td>Juan</td><td>Plantilla única; FB1, FB2 y E1 ya cargados.</td><td><code>03-registro-de-feedback.md</code></td><td><span class="chip curso">Faltan más de 15 personas</span></td></tr>
+<tr><td class="fecha">04/12</td><td><b>Plan de calidad</b> con ISO/IEC 25010:2023, 10 escenarios de calidad, métricas, actividades, definición de hecho y severidad de defectos.</td><td>T5</td><td>Juan</td><td>Escenarios con el formato de Bass, Clements y Kazman (fuente, estímulo, respuesta y medida).</td><td><code>04-plan-de-calidad.md</code></td><td><span class="chip curso">Falta validarlo con docentes</span></td></tr>
+<tr><td class="fecha">04/12</td><td><b>Seguridad de la IA y de los datos</b>: OWASP Top 10 para LLM, NIST AI RMF, STRIDE y LINDDUN, Ley 18.331 y batería de 14 pruebas (SEC-01 a 14).</td><td>T3, T4, T9</td><td>Juan</td><td>Cada riesgo del marco se cruza con un control y una prueba con criterio de aprobación.</td><td><code>05-seguridad-ia-y-datos.md</code></td><td><span class="chip curso">Se ejecuta en el POC</span></td></tr>
+<tr><td class="fecha">04/12</td><td><b>Plan de usabilidad</b>: 8 tareas, SUS en español, SEQ, tasa de éxito, tiempo, abandono, consultas reformuladas y sin respuesta.</td><td>T6, T7, T8</td><td>Juan</td><td>ISO 9241-11; cada tarea se mide con un evento de PostHog que ya existe.</td><td><code>06-plan-de-usabilidad.md</code></td><td><span class="chip curso">Ronda pendiente</span></td></tr>
+<tr><td class="fecha">04/12</td><td><b>Gestión del proyecto</b>: ciclo evolutivo, Kanban → Scrumban con discovery y entrega en paralelo, roles, objetivos medibles, configuración y uso de IA.</td><td>T1</td><td>Juan</td><td>El objetivo de producto se mide con encuesta periódica al piloto; «% a tiempo» pasa a secundario.</td><td><code>07-gestion-del-proyecto.md</code></td><td><span class="chip hecho">Hecho</span></td></tr>
+<tr><td class="fecha">04/12</td><td><b>Registro de riesgos</b> con magnitud, mitigación, contingencia y señal; R0: no tener familias que usen Nido.</td><td>T2</td><td>Juan</td><td>Probabilidad × impacto en una matriz; R0 como el riesgo principal.</td><td><code>08-riesgos.md</code></td><td><span class="chip hecho">Hecho</span></td></tr>
+<tr><td class="fecha">04/12</td><td><b>Arquitectura</b>: vistas C4 de contexto y contenedores, y 6 ADR (canal, RAG con permisos, la IA propone y una persona confirma, matriz de tecnologías, monolito modular).</td><td>Pedido de mayor tecnicidad</td><td>Juan</td><td>Diagramas como código (Mermaid) y ADR con el formato de Nygard.</td><td><code>arquitectura/</code></td><td><span class="chip curso">Falta la revisión con Gastón Mousqués</span></td></tr>
+<tr><td class="fecha">07/12</td><td><b>Decisiones del equipo</b>: los 16 RF de la presentación pasan a ser épicas; asistente en la app y WhatsApp solo para avisos; el piloto arranca ya; metas iniciales.</td><td>T1, T2</td><td>Juan, por el equipo</td><td>Las preguntas pendientes, respondidas en opción múltiple; cada respuesta se volcó a su documento y al registro de decisiones.</td><td><code>PREGUNTAS-PENDIENTES.md</code>, PR #5</td><td><span class="chip hecho">Hecho</span></td></tr>
+<tr><td class="fecha">07/12</td><td><b>Plan de piloto</b> en dos etapas: etapa 0 ya, con el prototipo y datos ficticios; etapa 1 con datos reales después del POC.</td><td>T2</td><td>Juan</td><td>8 a 10 familias invitadas para sostener 5; seguimiento cada dos semanas con misión, encuesta y SUS.</td><td><code>09-plan-de-piloto.md</code></td><td><span class="chip curso">Decidido; falta invitar</span></td></tr>
+<tr><td class="fecha">07/12</td><td><b>Modelos de consentimiento</b>: entrevistas y usabilidad, piloto con datos ficticios, y piloto con datos reales (borrador legal).</td><td>T2, T3</td><td>Juan</td><td>Basados en la Ley 18.331 (datos sensibles, art. 18; derechos de acceso y supresión).</td><td><code>10-consentimiento.md</code></td><td><span class="chip curso">El C necesita revisión legal</span></td></tr>
+<tr><td class="fecha">07/12</td><td><b>Brechas frente a los capítulos de referencia</b> de gestión y de calidad.</td><td>Capítulos de referencia</td><td>Juan</td><td>Comparación tema por tema: qué muestran ellos con datos y qué nos falta.</td><td><code>docs/tesis/README.md</code></td><td><span class="chip hecho">Hecho</span></td></tr>
+<tr><td class="fecha">10/12</td><td><b>Presentación v3</b>: diapositivas nuevas de seguridad de la IA y de la comparación de 38 productos; riesgo R0, SUS, «¿Te ayudó?», encuestas y hitos al día.</td><td>T1, T2, T3, T4, T5, T6, T7, T8, T9, T11</td><td>Juan</td><td>Cruce de cada diapositiva con los comentarios del tutor y los documentos; copia nueva, sin tocar la v2.</td><td><code>Nido - Presentación de revisión (v3).pptx</code></td><td><span class="chip curso">A revisar en equipo</span></td></tr>
+</tbody></table></div>
+
+<h2>2 · Cada comentario del tutor</h2>
+<p>Qué pidió Marcelo el 26/11 y en qué punto está.</p>
+<div class="tabla"><table>
+<thead><tr><th>#</th><th>Comentario</th><th>Qué hicimos</th><th>Qué falta</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td><b>T1</b></td><td>«% de tareas a tiempo» es difícil de medir; evaluarlo con encuestas.</td><td>Objetivo de producto medido con encuesta periódica al piloto y familias activas.</td><td>Tener familias que respondan.</td><td><span class="chip curso">Plan listo</span></td></tr>
+<tr><td><b>T2</b></td><td>Falta el riesgo de no tener usuarios continuos.</td><td>R0 en riesgos, plan de piloto y etapa 0 decidida.</td><td>Invitar a 8–10 familias y tomar la línea de base.</td><td><span class="chip falta">Lo más urgente</span></td></tr>
+<tr><td><b>T3</b></td><td>OWASP Top 10 para LLM, NIST AI RMF y controles del RAG.</td><td>Modelo de amenazas con los dos marcos y ADR-0003.</td><td>Elegir proveedor y nube.</td><td><span class="chip hecho">Documentado</span></td></tr>
+<tr><td><b>T4</b></td><td>Batería de pruebas antes de subir información sensible.</td><td>SEC-01 a 14 con criterio de aprobación.</td><td>Ejecutarla en el POC.</td><td><span class="chip curso">Plan listo</span></td></tr>
+<tr><td><b>T5</b></td><td>Seguridad y usabilidad: qué se hace, no solo métricas.</td><td>10 escenarios de calidad y actividades por atributo.</td><td>Validar con Amalia Álvarez y Leonardo Coffrelly.</td><td><span class="chip curso">Plan listo</span></td></tr>
+<tr><td><b>T6</b></td><td>Éxito, tiempo, abandono, consultas reformuladas y sin respuesta.</td><td>Métricas definidas con su evento de PostHog.</td><td>Instrumentar las reformuladas; hacer la ronda.</td><td><span class="chip curso">Plan listo</span></td></tr>
+<tr><td><b>T7</b></td><td>Botón «¿Te ayudó?» en el asistente.</td><td>RF-ASI-06 en el catálogo.</td><td>Implementarlo en el prototipo.</td><td><span class="chip falta">Sin implementar</span></td></tr>
+<tr><td><b>T8</b></td><td>Usar SUS.</td><td>Cuestionario en español, cálculo y metas (≥ 68 y ≥ 75).</td><td>Aplicarlo en la ronda.</td><td><span class="chip curso">Plan listo</span></td></tr>
+<tr><td><b>T9</b></td><td>El asistente no deriva a un humano ni reemplaza al médico.</td><td>Confirmado en RNF-CLI-02 y RF-ASI-03; escenario de calidad QS4.</td><td>—</td><td><span class="chip hecho">Hecho</span></td></tr>
+<tr><td><b>T10</b></td><td>Se pueden sumar requerimientos durante el proyecto.</td><td>Catálogo vivo con registro de cambios.</td><td>—</td><td><span class="chip hecho">Hecho</span></td></tr>
+<tr><td><b>T11</b></td><td>Mostrar más la comparación de los 38 productos.</td><td>Método documentado en el discovery y diapositiva nueva en la v3.</td><td>Link a la matriz en Drive.</td><td><span class="chip curso">Falta el link</span></td></tr>
+</tbody></table></div>
+
+<h2>3 · Lo que falta</h2>
+<p>Responsable propuesto según los roles de <code>07-gestion-del-proyecto.md</code> (Juan: producto y piloto; Martín: arquitectura y medición; Joaquín: calidad, IA y riesgos). A confirmar en equipo.</p>
+<div class="tabla"><table>
+<thead><tr><th>Prioridad</th><th>Qué</th><th>Por qué</th><th>Responsable</th><th>Cuándo</th></tr></thead>
+<tbody>
+<tr><td><span class="chip alta">Alta</span></td><td><b>Invitar a 8–10 familias a la etapa 0</b>, con consentimiento B, SUS de entrada y primera misión.</td><td>Es el riesgo R0 que marcó el tutor (T2).</td><td>Juan</td><td>Ya</td></tr>
+<tr><td><span class="chip alta">Alta</span></td><td><b>Pasar el feedback de WhatsApp al registro</b> (más de 15 personas).</td><td>Es la prueba de que seguimos recibiendo feedback.</td><td>Juan</td><td>Antes del 16/12</td></tr>
+<tr><td><span class="chip alta">Alta</span></td><td><b>Revisar en equipo la presentación v3</b> y ensayarla con el guion.</td><td>Suma lo que el tutor pidió de seguridad, usabilidad y comparación de productos.</td><td>Equipo</td><td>Antes del 16/12</td></tr>
+<tr><td><span class="chip alta">Alta</span></td><td><b>Validar en equipo</b> el mapa de épicas y los 10 aprendizajes del prototipo 1.</td><td>Los armó Claude a partir de la evidencia; tienen que ser del equipo.</td><td>Equipo</td><td>Antes del 16/12</td></tr>
+<tr><td><span class="chip alta">Alta</span></td><td><b>Números actuales de PostHog</b> (sesiones, misiones, recorridos, encuesta de conceptos).</td><td>Respaldan las iteraciones con datos.</td><td>Martín</td><td>Antes del 16/12</td></tr>
+<tr><td><span class="chip media">Media</span></td><td><b>Ronda de usabilidad</b> con 4 a 6 personas, tareas U1–U8, SEQ y SUS.</td><td>T6 y T8; primera línea de base.</td><td>Juan</td><td>Después del 16/12</td></tr>
+<tr><td><span class="chip media">Media</span></td><td><b>Implementar «¿Te ayudó?»</b> en el asistente del prototipo.</td><td>T7; deja medible la utilidad del asistente.</td><td>Martín</td><td>Próxima iteración</td></tr>
+<tr><td><span class="chip media">Media</span></td><td><b>Agendar la revisión de arquitectura</b> con Gastón Mousqués y la validación del plan de calidad con Amalia Álvarez.</td><td>El capítulo de referencia muestra ambas reuniones y qué cambió por ellas.</td><td>Martín (arquitectura), Joaquín (calidad)</td><td>Sin fecha</td></tr>
+<tr><td><span class="chip media">Media</span></td><td><b>Tablero y planilla de horas</b>: GitHub Projects con épicas y estados; planilla con fecha, persona, categoría, horas y tarea.</td><td>Sin esto no hay velocidad, burnup ni esfuerzo, como en el capítulo de gestión de referencia.</td><td>Juan (tablero), todos (horas)</td><td>Ya, para tener historia</td></tr>
+<tr><td><span class="chip media">Media</span></td><td><b>Pruebas en CI y revisión cruzada de PR</b>.</td><td>Hoy las 68 pruebas corren en local y los PR no los revisa otro integrante.</td><td>Martín</td><td>Antes del POC</td></tr>
+<tr><td><span class="chip media">Media</span></td><td><b>Elegir tecnologías</b> con la matriz de ADR-0005 (nube, modelo, índice vectorial, app).</td><td>Bloquea el POC, la batería de IA y el consentimiento C.</td><td>Martín</td><td>Antes del POC</td></tr>
+<tr><td><span class="chip baja">Baja</span></td><td><b>Documentar la gestión de comunicaciones</b> (equipo, tutor, familias del piloto).</td><td>Es una sección del capítulo de referencia que no tenemos.</td><td>Juan</td><td>Antes de la entrega</td></tr>
+<tr><td><span class="chip baja">Baja</span></td><td><b>Mapear los 11 RNF</b> de la presentación a los de <code>REQUERIMIENTOS.md</code>.</td><td>Completa la unificación del catálogo.</td><td>Juan</td><td>Cuando pasen la lista</td></tr>
+<tr><td><span class="chip baja">Baja</span></td><td><b>Link de Drive</b> con transcripciones y matriz de los 38 productos.</td><td>T11.</td><td>Juan</td><td>Cuando esté</td></tr>
+<tr><td><span class="chip baja">Baja</span></td><td><b>Revisión legal del consentimiento C</b>.</td><td>Trata datos de salud (Ley 18.331).</td><td>Equipo</td><td>Antes de la etapa 1</td></tr>
+</tbody></table></div>
+
+<h2>4 · En qué avanzar ahora</h2>
+<p>Las cinco cosas que más mueven la tesis antes de la revisión formal del 16/12, en este orden.</p>
+<ol class="pasos">
+  <li><b>Arrancar la etapa 0 del piloto.</b> <span>Es lo que pidió el tutor como riesgo principal y lo único que da evolución medible versión a versión.</span></li>
+  <li><b>Cargar el feedback de WhatsApp y los números de PostHog.</b> <span>Convierten «nos dieron mucho feedback» en evidencia con fecha, perfil y nivel.</span></li>
+  <li><b>Revisar y ensayar la presentación v3.</b> <span>Ya coincide con lo documentado; hay que ensayar las dos diapositivas nuevas, que suman unos dos minutos.</span></li>
+  <li><b>Empezar a registrar horas y tareas en un tablero.</b> <span>El capítulo de gestión de referencia se apoya en velocidad, burnup y esfuerzo; sin registro desde ahora no vamos a tener esos datos.</span></li>
+  <li><b>Hacer la ronda de usabilidad con SUS</b> e implementar «¿Te ayudó?». <span>Cierra T6, T7 y T8 con datos y no solo con un plan.</span></li>
+</ol>
+
+<p class="nota">Generado el 07/12/2026 a partir del repositorio (rama <code>docs/tesis-discovery-calidad</code>, PR #5). «Quién» sale del autor de cada commit; las responsabilidades de la sección 3 son una propuesta.</p>
+</main>
+</body>
+</html>
