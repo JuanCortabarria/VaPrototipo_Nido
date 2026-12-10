@@ -1,6 +1,6 @@
 # Nido — Requerimientos funcionales y no funcionales
 
-Documento vivo. Se actualiza cada vez que el discovery o un cambio en el prototipo agrega, modifica o descarta un requerimiento. Última actualización: **29/11/2026** (versión 1).
+Documento vivo. Se actualiza cada vez que el discovery o un cambio en el prototipo agrega, modifica o descarta un requerimiento. Última actualización: **07/12/2026** (versión 1.2).
 
 - **Requerimiento funcional (RF):** qué tiene que poder hacer una persona con Nido.
 - **Requerimiento no funcional (RNF):** cómo tiene que comportarse Nido mientras lo hace (usabilidad, accesibilidad, privacidad, seguridad del paciente, plataforma, calidad).
@@ -43,6 +43,7 @@ Documento vivo. Se actualiza cada vez que el discovery o un cambio en el prototi
 | DEC | Decisión del equipo (con fecha) |
 | REF | Investigación de apps — `diseno/referencias-apps.md` |
 | RES | «Resumen del análisis del prototipo», 28/11 |
+| TUT | Reunión con el tutor, 26/11 — `evidencia/reunion-tutor-2026-11-26.md` |
 
 ---
 
@@ -79,6 +80,31 @@ Cada cambio que se pide para el prototipo pasa por este filtro antes de tocar el
 - **Descartado**, con el motivo.
 
 ---
+
+## Épicas (RF01–RF16)
+
+Decisión del 07/12: los 16 requerimientos funcionales de la presentación del 26/11 quedan como **épicas**, y cada una agrupa los requerimientos detallados de este documento. Así hay un solo catálogo: la presentación muestra el «qué» y este documento el detalle, el estado y la prueba. **Mapa propuesto, a validar por el equipo.**
+
+| Épica | Nombre | Requerimientos que la componen |
+| --- | --- | --- |
+| RF01 | Acceso por permiso y tarjeta clara | RF-HOY-01, 02, 03, 04, 08, 09 · RF-SIM-01, 03 |
+| RF02 | Guardar un archivo | RF-DOC-01 |
+| RF03 | Buscar el original | RF-DOC-02, 03 · RF-ASI-01, 03, 04, 05, 06 |
+| RF04 | Proponer tareas a partir de una indicación | RF-DOC-04 · RF-MED-01, 02 |
+| RF05 | Crear una tarea | RF-ACT-01, 02, 08, 09 · RF-COO-01 |
+| RF06 | Turno y gestión | RF-ACT-06, 07 · RF-ASI-02 |
+| RF07 | Hoy, historial y deshacer | RF-HOY-05, 06, 07 · RF-ACT-04, 05 · RF-REG-01 |
+| RF08 | «No puedo» | RF-COO-02, 03, 04, 05 · RF-SIM-02 |
+| RF09 | Permisos y documentos privados | RF-PER-01 a 09 |
+| RF10 | Series (tareas que se repiten) | RF-ACT-03 |
+| RF11 | Registrar una toma | RF-MED-03, 04, 07, 11 |
+| RF12 | Stock | RF-MED-05, 06 |
+| RF13 | Renovar la receta | RF-MED-08 · RF-DOC-05 |
+| RF14 | Lista de compra | RF-MED-09 (y el concepto RF-C1) |
+| RF15 | Avisos | RF-AVI-01 a 08 · RF-ALE-01 a 05 (y el concepto RF-C3) |
+| RF16 | Consultas y notas de cuidado | RF-CON-01, 02, 03 · RF-REG-02, 03 · RF-MED-10 |
+
+Todos los requerimientos detallados quedan dentro de una épica. Los conceptos RF-C2 (ubicación) y RF-C4 (dispositivos) siguen como exploratorios, fuera de las épicas, hasta que el discovery los confirme. Los 11 RNF de la presentación todavía no están mapeados a los RNF de este documento [PP-24].
 
 ## Requerimientos funcionales
 
@@ -202,6 +228,7 @@ Cada cambio que se pide para el prototipo pasa por este filtro antes de tocar el
 | RF-ASI-03 | Si le piden interpretar un resultado, responde que eso lo explica el médico y ofrece el documento. | Must | ✅ | E1, EXP |
 | RF-ASI-04 | Las respuestas respetan los permisos vigentes de quien pregunta. | Must | ✅ | DISC |
 | RF-ASI-05 | Conversaciones guardadas por persona, con posibilidad de retomar una anterior. | Could | 🔍 | FB2 |
+| RF-ASI-06 | Cada respuesta del asistente tiene un «¿Te ayudó?» (Sí / No) para medir su utilidad y las consultas que no pudo resolver. | Should | ○ | TUT 26/11 |
 
 ### 11. Vista simple (persona mayor)
 
@@ -244,6 +271,7 @@ Se muestran para medir interés: cada uno tiene un hito de uso real y la encuest
 | RNF-USA-04 | Español rioplatense claro; cada botón dice lo que hace; sin jerga técnica. | Revisión de textos. | Must | DEC |
 | RNF-USA-05 | Una persona que nunca vio Nido completa los recorridos clave sin ayuda. | Modo misión y PostHog: % de misiones completadas sin ayuda. La meta se define con el primer lote de datos. | Must | DEC, FB2 |
 | RNF-USA-06 | Cargar información exige el mínimo esfuerzo: los campos obligatorios son los imprescindibles. | Contar campos obligatorios por formulario. | Should | DISC |
+| RNF-USA-07 | La satisfacción se mide con el SUS en cada ronda de usabilidad y en el piloto, y no baja entre versiones. | SUS de 0 a 100 (ver `docs/tesis/06-plan-de-usabilidad.md`). Meta inicial ≥ 68, a acordar. | Should | TUT 26/11 |
 
 ### Accesibilidad (ACC)
 
@@ -265,6 +293,7 @@ Se muestran para medir interés: cada uno tiene un hito de uso real y la encuest
 | RNF-CLI-03 | Todo lo que propone la IA muestra su fuente y se confirma antes de crearse. | No hay creación sin el paso de revisión. | Must | DEC |
 | RNF-CLI-04 | Lo que la IA no puede leer se marca como ilegible; nunca se inventa. | Prueba con un documento con datos ilegibles. | Must | DEC |
 | RNF-CLI-05 | Honestidad: registrar un turno no es reservarlo; marcar «Tomada» no prueba que la persona la tomó. Se dice una vez, con poco texto. | Revisión de textos. | Must | DEC |
+| RNF-CLI-06 | Antes de usar datos reales, cada versión que toque el asistente pasa la batería de pruebas de la IA (OWASP Top 10 para LLM): inyección de prompt directa e indirecta, fuga entre usuarios, alucinaciones, consejo clínico, agencia excesiva. | 100 % de los casos críticos (ver `docs/tesis/05-seguridad-ia-y-datos.md`). | Must | TUT 26/11 |
 
 ### Privacidad y seguridad de la información (PRI)
 
@@ -276,6 +305,7 @@ Se muestran para medir interés: cada uno tiene un hito de uso real y la encuest
 | RNF-PRI-04 | Datos de salud cifrados en tránsito y en reposo. | Pendiente para el producto real. | Must | EXP |
 | RNF-PRI-05 | Cumplir la Ley 18.331 de protección de datos personales: los de salud son datos sensibles. El alcance (consentimiento, finalidad, registro) hay que confirmarlo con asesoría. | Pendiente de revisión legal. | Must | DEC |
 | RNF-PRI-06 | La analítica del prototipo es anónima: no guarda lo que se escribe ni la IP, y permite no participar. | Ver `docs/insights/`. | Must | DEC 18/11 |
+| RNF-PRI-07 | El asistente solo recupera fragmentos que quien pregunta puede ver: el filtro de permisos se aplica antes de buscar en el índice, con la identidad de la sesión y no la del texto. | 0 fragmentos no autorizados en el contexto del modelo (pruebas SEC-03 y SEC-10); ADR-0003. | Must | TUT 26/11 |
 
 ### Trazabilidad (TRA)
 
@@ -343,3 +373,5 @@ Cada pedido evaluado queda acá, sea o no requerimiento.
 | 29/11 | Crear este documento. | — | Versión 1, armada a partir de `CONTEXT.md`, `IDEA.md`, las entrevistas del 11/11, la investigación de apps y el prototipo v2. |
 | 29/11 | Editar y reprogramar actividades (siguiente prioridad elegida). | Pedido explícito del FB2 («editar resulta difícil»). Es un hueco Must: hoy no se puede editar una actividad creada. Riesgo: cambiar la hora de una toma sin que el responsable se entere, por eso el aviso y los permisos según el tipo. Mismo patrón que Calendario de iOS, que la gente ya conoce. | RF-ACT-03 y 04 modificados. RF-ACT-08, RF-ACT-09 y RF-AVI-08 nuevos. Pendiente de implementar. |
 | 04/12 | Implementar «Editar y reprogramar». | Al probarlo, «Deshacer» volvía a la pantalla de edición en lugar de quedarse en el detalle: se corrigió. El texto de «¿A qué aplica el cambio?» se reescribió para que se entienda sin pensar («Cambia solo la de hoy. Las próximas quedan como estaban.»). Una excepción de «solo esta vez» queda marcada en el detalle («normalmente a las 08:00») para que nadie crea que cambió el plan. | RF-ACT-09 y RF-AVI-08 ✅. RF-ACT-08 ◐: falta cambiar la repetición desde Editar. RF-ACT-03 y 04 siguen ◐ (falta «hasta una fecha» y el historial de cancelar y reabrir). 8 tests nuevos en `tests/editar.spec.js`. |
+| 04/12 | Comentarios del tutor en la revisión del 26/11 (T1 a T11). | Ninguno cambia lo que hace el prototipo hoy, pero cuatro son requerimientos del producto: medir la utilidad del asistente (RF), medir la satisfacción (RNF), probar la seguridad de la IA antes de usar datos reales y filtrar el RAG por permisos (RNF, Must por el riesgo de fuga de datos de salud). El indicador «% de tareas a tiempo» pasa a ser secundario y el riesgo «no tener familias que usen Nido» se suma como el principal. | RF-ASI-06, RNF-USA-07, RNF-CLI-06 y RNF-PRI-07 nuevos. Detalle en `docs/tesis/`. |
+| 07/12 | Respuestas del equipo a las preguntas pendientes de la documentación. | Hay un solo catálogo: los 16 RF de la presentación pasan a ser épicas que agrupan los requerimientos detallados. Se ratifica el canal: asistente en la app y WhatsApp solo para avisos (ADR-0002); hay que actualizar las diapositivas 10 y 12. El piloto arranca ya, en su etapa 0, con el prototipo y datos ficticios. Se proponen metas iniciales que se ajustan con la línea de base. | Sección «Épicas» nueva (mapa a validar). Metas iniciales en `docs/tesis/04` y `07`. Modelos de consentimiento en `docs/tesis/10-consentimiento.md`. Ningún requerimiento cambia de estado. |
