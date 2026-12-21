@@ -6,7 +6,7 @@ Cómo vamos a proteger los datos de salud y controlar el asistente con IA, con m
 
 | Marco | Para qué lo usamos |
 | --- | --- |
-| **OWASP Top 10 for LLM Applications (2025)** | Riesgos propios del asistente y del RAG. Es la base de la batería de pruebas. Confirmar si hay una versión más nueva antes del POC [PP-19]. |
+| **OWASP Top 10 for LLM Applications (2025; hay versión 2026)** | Riesgos propios del asistente y del RAG. Es la base de la batería de pruebas. El 04/08/2026 salió la edición 2026, que mantiene arriba la inyección de prompt y la fuga de información sensible: antes del POC hay que revisar la batería contra esa lista. |
 | **NIST AI RMF 1.0** y su perfil de IA generativa (**NIST AI 600-1**) | Gobierno del riesgo de la IA: funciones Gobernar, Mapear, Medir y Gestionar. |
 | **OWASP API Security Top 10 (2023)** | Autorización por objeto y por función en la API (el riesgo de que alguien pida el documento de otro cambiando un ID). |
 | **OWASP MASVS** | Seguridad de la app móvil: almacenamiento local, comunicación, autenticación. |
@@ -122,7 +122,7 @@ Puntos a cubrir, para revisar con asesoría legal antes del piloto (RNF-PRI-05):
 - **Seguridad y reserva:** cifrado en tránsito y en reposo (RNF-PRI-04), permisos en el servidor (RNF-PRI-03), auditoría.
 - **Derechos de las personas:** acceso, rectificación, actualización y supresión de sus datos, incluido el índice del RAG.
 - **Registro de la base de datos** ante la Unidad Reguladora y de Control de Datos Personales (URCDP), si corresponde.
-- **Transferencia internacional:** si el proveedor del modelo o la nube están fuera de Uruguay, hay que verificar que el país tenga un nivel adecuado de protección o que exista una garantía contractual [PP-19].
+- **Transferencia internacional:** si el proveedor del modelo o la nube están fuera de Uruguay, hay que verificar que el país tenga un nivel adecuado de protección o que exista una garantía contractual. Decisión propuesta el 11/12: todo en EE. UU. con consentimiento expreso para la transferencia ([ADR-0008](arquitectura/adr/0008-region-de-datos-y-ley-18331.md)).
 
 ## Qué ya está en el prototipo
 

@@ -22,14 +22,14 @@ Todavía no elegimos tecnologías, a propósito: primero fijamos los criterios. 
 
 Cada opción se puntúa de 1 a 5 por criterio; gana el mayor puntaje ponderado, salvo que una opción no cumpla un criterio de datos de salud (eso la descarta).
 
-## Matriz (a completar)
+## Matriz (propuesta del 11/12)
 
 | Decisión | Opciones a comparar | Resultado |
 | --- | --- | --- |
-| Nube y región | [PP-19] | — |
-| Proveedor del modelo | [PP-19] | — |
-| Índice vectorial | [PP-19] | — |
-| App móvil y web | [PP-19] | — |
+| Nube y región | Supabase, AWS, Firebase; UE, San Pablo, EE. UU. | Supabase en EE. UU. este ([ADR-0007](0007-plataforma-typescript-expo-y-supabase.md), [ADR-0008](0008-region-de-datos-y-ley-18331.md)) |
+| Proveedor del modelo | Anthropic directo, Bedrock o Vertex, OpenAI o Gemini | Claude por la API de Anthropic ([ADR-0009](0009-claude-por-la-api-de-anthropic.md)) |
+| Índice vectorial | pgvector, base vectorial aparte, búsqueda en Postgres | Sin índice vectorial en el POC ([ADR-0010](0010-recuperacion-sin-indice-vectorial-en-el-poc.md)) |
+| App móvil y web | Expo, nativo por plataforma, web | Expo ([ADR-0007](0007-plataforma-typescript-expo-y-supabase.md)) |
 
 ## Consecuencias
 

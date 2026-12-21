@@ -9,6 +9,8 @@ Borrador para la revisión de arquitectura (con Gastón Mousqués; fecha a defin
 3. **Dos canales sobre la misma información:** la app y WhatsApp para avisos (QS9).
 4. **Equipo de tres personas, unas 15 horas por semana cada una:** la operación tiene que ser simple.
 5. **Ley 18.331:** región de los datos, consentimiento y auditoría.
+6. **El código lo escriben agentes de IA** y lo revisa el equipo: stack muy conocido, tipos estrictos y controles automáticos en cada PR ([ADR-0013](adr/0013-repositorio-y-trabajo-con-agentes.md)).
+7. **Solo Uruguay, piloto de 10 a 50 familias en 3 o 4 meses**, con presupuesto a definir: costo bajo y pocos proveedores.
 
 ## Vista de contexto
 
@@ -31,40 +33,77 @@ flowchart TB
     NIDO -->|avisos en el celular| PUSH
 ```
 
-## Vista de contenedores (propuesta)
+## Vista de contenedores (propuesta del 11/12)
 
 ```mermaid
 flowchart TB
     subgraph Clientes
-        APP["App móvil y web"]
-        WAH["Webhook de WhatsApp"]
+        APP["App Expo<br/>iOS, Android y web"]
+        WAU["WhatsApp del adulto mayor"]
     end
-    subgraph Nido
-        API["API del núcleo<br/>autorización en cada solicitud<br/>calendario, tareas, medicación, permisos"]
-        AVI["Avisos y recordatorios<br/>(trabajos programados)"]
-        ASI["Servicio del asistente<br/>orquestador, guardas clínicas, extracción"]
-        DB[("Base de datos relacional")]
-        OBJ[("Almacenamiento de documentos<br/>cifrado")]
-        IDX[("Índice vectorial<br/>separado por familia")]
-        AUD[("Auditoría<br/>solo agregar")]
+    subgraph SUPA["Supabase · EE. UU. este"]
+        AUTH["Supabase Auth<br/>código por WhatsApp"]
+        API["Edge Function api<br/>Hono, monolito modular<br/>calendario, tareas, medicación, permisos"]
+        WHK["Edge Function whatsapp-webhook"]
+        REC["Recordatorios<br/>pg_cron + Queues"]
+        ASI["Edge Function asistente<br/>orquestador, guardas clínicas, extracción"]
+        DB[("Postgres con RLS<br/>datos, búsqueda de texto, auditoría")]
+        OBJ[("Storage privado<br/>fotos y documentos")]
     end
+    LLM["Claude · API de Anthropic<br/>inference_geo us"]
+    STT["Transcripción de audio<br/>(a elegir con prueba)"]
+    META["WhatsApp Cloud API<br/>Meta"]
+    PUSH["Expo Push<br/>APNs / FCM"]
+    APP --> AUTH
     APP --> API
-    WAH --> API
     API --> DB
     API --> OBJ
-    API --> AUD
     API --> ASI
-    API --> AVI
-    AVI --> WAH
-    ASI -->|filtro de permisos de la API| IDX
-    ASI --> LLM["Modelo de lenguaje"]
+    ASI -->|solo registros que la API autorizó| DB
+    ASI --> LLM
+    ASI --> STT
+    REC --> DB
+    REC --> META
+    REC --> PUSH
+    META --> WAU
+    WAU -->|botones| META
+    META --> WHK
+    WHK --> DB
 ```
 
-La regla central: **el asistente nunca decide permisos**. Recibe de la API la identidad y el filtro, y solo puede recuperar lo que ese filtro permite ([ADR-0003](adr/0003-autorizacion-antes-de-recuperar-en-el-rag.md)).
+La regla central no cambia: **el asistente nunca decide permisos**. La consulta de recuperación corre con la identidad de la sesión y bajo RLS, y el asistente solo recibe lo que esa consulta devuelve ([ADR-0003](adr/0003-autorizacion-antes-de-recuperar-en-el-rag.md), [ADR-0010](adr/0010-recuperacion-sin-indice-vectorial-en-el-poc.md)).
 
-## Vista de despliegue (a definir)
+## Vista de despliegue (propuesta del 11/12)
 
-Depende de la nube y la región elegidas con la matriz de [ADR-0005](adr/0005-criterios-para-elegir-tecnologias.md) [PP-19]. Ambientes: local, preview por PR, staging y producción ([gestión de la configuración](../07-gestion-del-proyecto.md#gestión-de-la-configuración)).
+| Ambiente | Dónde | Datos |
+| --- | --- | --- |
+| Local | Supabase CLI en la máquina (Docker) y Expo Go | Semilla ficticia |
+| Preview por PR | CI de GitHub con Supabase local; build interna de Expo | Semilla ficticia |
+| Staging | Proyecto Supabase aparte, misma región | Ficticios |
+| Producción | Proyecto Supabase en `us-east-1`, plan Pro; app en las tiendas | Reales, con consentimiento ([ADR-0008](adr/0008-region-de-datos-y-ley-18331.md)) |
+
+Todo en EE. UU., costa este, para que haya una sola transferencia internacional que explicar y consentir.
+
+## Costo estimado del piloto (50 familias, USD por mes)
+
+| Rubro | Estimado | Fuente |
+| --- | --- | --- |
+| Supabase Pro | 25 | Precio publicado |
+| Claude (extracción y asistente) | 140 a 310 | [ADR-0009](adr/0009-claude-por-la-api-de-anthropic.md) |
+| WhatsApp | 30 a 60 | [ADR-0012](adr/0012-whatsapp-con-la-cloud-api-de-meta.md) |
+| Transcripción de audio | menos de 10 | [ADR-0011](adr/0011-transcripcion-de-audio.md) |
+| Expo (EAS), Sentry, PostHog | 0 a 20 | Planes gratuitos o de entrada |
+| Cuentas de tienda | unos 10 | Apple USD 99 por año; Google USD 25 una vez |
+| **Total** | **unos 200 a 430** | Se reemplaza por el costo medido en la etapa 1 |
+
+El rubro que más pesa es la IA. Si el presupuesto no alcanza, el equipo decide si prueba un modelo más barato con el set de evaluación (ADR-0009).
+
+## Pendiente de verificar antes de la etapa 1 del piloto
+
+- Que Anthropic y Supabase no estén en la lista del Data Privacy Framework (fuente secundaria), en dataprivacyframework.gov.
+- La tarifa oficial de Meta para Uruguay y los límites de mensajes antes de verificar el negocio.
+- El checklist legal de [ADR-0008](adr/0008-region-de-datos-y-ley-18331.md), con un asesor; entre otras cosas, constituir la empresa.
+- Los límites actuales de las Edge Functions de Supabase (las fuentes no coinciden en el tiempo de CPU).
 
 ## Decisiones (ADR)
 
@@ -77,12 +116,19 @@ Depende de la nube y la región elegidas con la matriz de [ADR-0005](adr/0005-cr
 | [0004](adr/0004-la-ia-propone-y-una-persona-confirma.md) | La IA propone y una persona confirma | Aceptada |
 | [0005](adr/0005-criterios-para-elegir-tecnologias.md) | Criterios y matriz para elegir tecnologías | Propuesta |
 | [0006](adr/0006-monolito-modular-y-asistente-aparte.md) | Monolito modular, con el asistente como servicio aparte | Propuesta |
+| [0007](adr/0007-plataforma-typescript-expo-y-supabase.md) | TypeScript de punta a punta, Expo para la app y Supabase como plataforma | Propuesta |
+| [0008](adr/0008-region-de-datos-y-ley-18331.md) | Datos en EE. UU., con consentimiento expreso para la transferencia | Propuesta (validación legal pendiente) |
+| [0009](adr/0009-claude-por-la-api-de-anthropic.md) | Claude por la API de Anthropic para la extracción y el asistente | Propuesta |
+| [0010](adr/0010-recuperacion-sin-indice-vectorial-en-el-poc.md) | Recuperación con filtros en Postgres, sin índice vectorial en el POC | Propuesta |
+| [0011](adr/0011-transcripcion-de-audio.md) | Audios transcritos por un servicio externo, elegido con una prueba | Propuesta |
+| [0012](adr/0012-whatsapp-con-la-cloud-api-de-meta.md) | WhatsApp con la Cloud API de Meta, sin intermediarios | Propuesta |
+| [0013](adr/0013-repositorio-y-trabajo-con-agentes.md) | Monorepo con controles automáticos para trabajar con agentes de IA | Propuesta |
 
 ## Trazabilidad requisito → componente → prueba
 
 | Requerimiento | Componente | Prueba |
 | --- | --- | --- |
-| RF-PER-02, RF-PER-07, RNF-PRI-01, RNF-PRI-03 | API del núcleo (permisos), índice vectorial | QS1, QS2, SEC-03, SEC-04, SEC-10 |
+| RF-PER-02, RF-PER-07, RNF-PRI-01, RNF-PRI-03 | API del núcleo (permisos), políticas RLS y consulta de recuperación | QS1, QS2, SEC-03, SEC-04, SEC-10 |
 | RF-ASI-01, RF-ASI-03, RNF-CLI-02 | Servicio del asistente | QS4, SEC-06, SEC-07, SEC-14 |
 | RF-DOC-04, RNF-CLI-03, RNF-CLI-04 | Servicio del asistente (extracción) + API | QS5, SEC-05, SEC-08 |
 | RF-AVI-01 a 05 | Avisos y recordatorios, webhook de WhatsApp | QS9 |
